@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Star, Quote, Phone } from "lucide-react";
+import ScrollElement from "@/components/ui/scroll-animation";
 
 const testimonials = [
   {
@@ -71,40 +72,49 @@ const testimonials = [
   },
 ];
 
-function TestimonialCard({ t }: { t: (typeof testimonials)[0] }) {
+function TestimonialCard({ t, i }: { t: (typeof testimonials)[0]; i: number }) {
   return (
-    <div
-      className="flex-shrink-0 w-[340px] sm:w-[380px] mx-3 rounded-2xl bg-surface border border-border hover:border-primary/25 p-7 flex flex-col transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/8 group"
-      style={{ willChange: "transform" }}
+    <ScrollElement
+      direction="up"
+      viewport={{ amount: 0.1, once: true }}
+      delay={0.1 + (i % 4) * 0.1}
     >
-      {/* Quote */}
-      <Quote className="w-7 h-7 text-primary/25 mb-4 group-hover:text-primary/40 transition-colors" />
+      <div
+        className="flex-shrink-0 w-[340px] sm:w-[380px] mx-3 rounded-2xl bg-surface border border-border hover:border-primary/25 p-7 flex flex-col transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/8 group"
+        style={{ willChange: "transform" }}
+      >
+        {/* Quote */}
+        <Quote className="w-7 h-7 text-primary/25 mb-4 group-hover:text-primary/40 transition-colors" />
 
-      {/* Stars */}
-      <div className="flex gap-0.5 mb-4">
-        {[...Array(5)].map((_, j) => (
-          <Star key={j} className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-        ))}
-      </div>
-
-      {/* Content */}
-      <p className="text-muted text-sm leading-relaxed mb-6 flex-1 italic">
-        &quot;{t.content}&quot;
-      </p>
-
-      {/* Author */}
-      <div className="flex items-center gap-3 pt-5 border-t border-border">
-        <div
-          className={`w-10 h-10 rounded-full bg-gradient-to-br ${t.gradient} flex items-center justify-center text-[0.5rem] font-extrabold text-white shadow-md`}
-        >
-          {t.avatar}
+        {/* Stars */}
+        <div className="flex gap-0.5 mb-4">
+          {[...Array(5)].map((_, j) => (
+            <Star
+              key={j}
+              className="w-3.5 h-3.5 text-amber-400 fill-amber-400"
+            />
+          ))}
         </div>
-        <div>
-          <div className="text-sm font-bold text-foreground">{t.name}</div>
-          <div className="text-[0.6rem] text-muted font-medium">{t.role}</div>
+
+        {/* Content */}
+        <p className="text-muted text-sm leading-relaxed mb-6 flex-1 italic">
+          &quot;{t.content}&quot;
+        </p>
+
+        {/* Author */}
+        <div className="flex items-center gap-3 pt-5 border-t border-border">
+          <div
+            className={`w-10 h-10 rounded-full bg-gradient-to-br ${t.gradient} flex items-center justify-center text-[0.5rem] font-extrabold text-white shadow-md`}
+          >
+            {t.avatar}
+          </div>
+          <div>
+            <div className="text-sm font-bold text-foreground">{t.name}</div>
+            <div className="text-[0.6rem] text-muted font-medium">{t.role}</div>
+          </div>
         </div>
       </div>
-    </div>
+    </ScrollElement>
   );
 }
 
@@ -167,7 +177,7 @@ export default function Testimonials() {
           {/* Duplicate for seamless loop */}
           {[...testimonials.slice(0, 4), ...testimonials.slice(0, 4)].map(
             (t, i) => (
-              <TestimonialCard key={`row1-${i}`} t={t} />
+              <TestimonialCard key={`row1-${i}`} t={t} i={i} />
             ),
           )}
         </div>
@@ -183,7 +193,7 @@ export default function Testimonials() {
           style={{ animationDirection: "reverse", animationDuration: "40s" }}
         >
           {[...testimonials.slice(4), ...testimonials.slice(4)].map((t, i) => (
-            <TestimonialCard key={`row2-${i}`} t={t} />
+            <TestimonialCard key={`row2-${i}`} t={t} i={i} />
           ))}
         </div>
       </div>

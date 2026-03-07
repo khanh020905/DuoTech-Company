@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Brain, Workflow, KeyRound, Code2, ArrowUpRight } from "lucide-react";
+import ScrollElement from "@/components/ui/scroll-animation";
 
 const services = [
   {
@@ -79,78 +80,78 @@ const services = [
 ];
 
 function ServiceCard({ service }: { service: (typeof services)[0] }) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
-
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 50, scale: 0.95 }}
-      animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-      transition={{
-        duration: 0.7,
-        delay: service.delay,
-        type: "spring",
-        stiffness: 80,
-      }}
-      className={`group relative rounded-3xl bg-white/[0.06] border border-white/[0.08] ${service.borderGlow} p-7 sm:p-8 overflow-hidden transition-colors duration-500 hover:bg-white/[0.1]`}
-      style={{ willChange: "opacity", transform: "translateZ(0)" }}
+    <ScrollElement
+      direction="up"
+      viewport={{ amount: 0.1, once: true }}
+      delay={service.delay}
     >
-      {/* Card inner glow on hover */}
-      <div
-        className={`absolute -top-20 -right-20 w-48 h-48 rounded-full bg-gradient-to-br ${service.glowFrom} ${service.glowTo} opacity-0 group-hover:opacity-[0.08] blur-[60px] transition-opacity duration-700 pointer-events-none`}
-      />
-      <div className="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-white/[0.02] blur-[40px] group-hover:bg-white/[0.04] transition-colors duration-700 pointer-events-none" />
+      <motion.div
+        whileHover={{ scale: 1.02 }}
+        transition={{ duration: 0.4, type: "spring", stiffness: 100 }}
+        className={`group relative rounded-3xl bg-white/[0.06] border border-white/[0.08] ${service.borderGlow} p-7 sm:p-8 overflow-hidden transition-colors duration-500 hover:bg-white/[0.1] h-full`}
+        style={{ transform: "translateZ(0)" }}
+      >
+        {/* Card inner glow on hover */}
+        <div
+          className={`absolute -top-20 -right-20 w-48 h-48 rounded-full bg-gradient-to-br ${service.glowFrom} ${service.glowTo} opacity-0 group-hover:opacity-[0.08] blur-[60px] transition-opacity duration-700 pointer-events-none`}
+        />
+        <div className="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-white/[0.02] blur-[40px] group-hover:bg-white/[0.04] transition-colors duration-700 pointer-events-none" />
+        <div className="absolute top-7 right-7 opacity-[0.03] group-hover:opacity-[0.08] transition-opacity duration-500 pointer-events-none">
+          <service.icon className="w-24 h-24" />
+        </div>
 
-      <div className="relative z-10">
-        {/* Top: Num + Icon + Arrow */}
-        <div className="flex items-start justify-between mb-6">
-          <div className="flex items-center gap-4">
-            <div
-              className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.glowFrom} ${service.glowTo} p-[1px] ${service.iconGlow} transition-shadow duration-500`}
-            >
-              <div className="w-full h-full rounded-2xl bg-black/60 flex items-center justify-center">
-                <service.icon className="w-7 h-7 text-white" />
+        <div className="relative z-10">
+          {/* Top: Num + Icon + Arrow */}
+          <div className="flex items-start justify-between mb-6">
+            <div className="flex items-center gap-4">
+              <div
+                className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.glowFrom} ${service.glowTo} p-[1px] ${service.iconGlow} transition-shadow duration-500`}
+              >
+                <div className="w-full h-full rounded-2xl bg-black/60 flex items-center justify-center">
+                  <service.icon className="w-7 h-7 text-white" />
+                </div>
+              </div>
+              <div>
+                <h3
+                  className="text-lg font-bold text-white"
+                  style={{ fontFamily: "var(--font-display)" }}
+                >
+                  {service.title}
+                </h3>
+                <p className="text-xs text-white/50">{service.subtitle}</p>
               </div>
             </div>
-            <div>
-              <h3
-                className="text-lg font-bold text-white"
+            <div className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center group-hover:bg-white/[0.1] transition-colors duration-300">
+              <span
+                className="text-[0.6rem] font-bold text-white/30 tracking-widest"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                {service.title}
-              </h3>
-              <p className="text-[0.65rem] text-white/50 font-medium">
-                {service.subtitle}
-              </p>
+                {service.num}
+              </span>
+              <ArrowUpRight className="w-4 h-4 text-white/20 group-hover:text-white/70 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-300" />
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <span className="text-[0.6rem] font-extrabold text-white/20 tracking-widest">
-              {service.num}
-            </span>
-            <ArrowUpRight className="w-4 h-4 text-white/20 group-hover:text-white/70 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all duration-300" />
+
+          {/* Description */}
+          <p className="text-white/55 text-sm leading-relaxed mb-6">
+            {service.description}
+          </p>
+
+          {/* Tags */}
+          <div className="flex flex-wrap gap-2">
+            {service.features.map((f) => (
+              <span
+                key={f}
+                className="px-3 py-1.5 text-[0.6rem] font-bold tracking-wider uppercase rounded-full bg-white/[0.06] text-white/50 border border-white/[0.06] group-hover:bg-white/[0.1] group-hover:text-white/70 group-hover:border-white/[0.12] transition-all duration-300"
+              >
+                {f}
+              </span>
+            ))}
           </div>
         </div>
-
-        {/* Description */}
-        <p className="text-white/55 text-sm leading-relaxed mb-6">
-          {service.description}
-        </p>
-
-        {/* Tags */}
-        <div className="flex flex-wrap gap-2">
-          {service.features.map((f) => (
-            <span
-              key={f}
-              className="px-3 py-1.5 text-[0.6rem] font-bold tracking-wider uppercase rounded-full bg-white/[0.06] text-white/50 border border-white/[0.06] group-hover:bg-white/[0.1] group-hover:text-white/70 group-hover:border-white/[0.12] transition-all duration-300"
-            >
-              {f}
-            </span>
-          ))}
-        </div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </ScrollElement>
   );
 }
 
