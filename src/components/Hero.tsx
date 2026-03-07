@@ -12,7 +12,32 @@ export default function Hero() {
   const isHovering = useRef(false);
   const previousMousePosition = useRef({ x: 0, y: 0 });
 
+  const [mounted, setMounted] = useState(false);
+  const [stars, setStars] = useState<
+    {
+      width: number;
+      height: number;
+      top: number;
+      left: number;
+      duration: number;
+    }[]
+  >([]);
+
   useEffect(() => {
+    setMounted(true);
+    // Fewer stars on mobile for better performance
+    const isMobile = window.innerWidth < 1024;
+    const starCount = isMobile ? 8 : 20;
+    setStars(
+      [...Array(starCount)].map(() => ({
+        width: Math.random() * 3 + 1,
+        height: Math.random() * 3 + 1,
+        top: Math.random() * 100,
+        left: Math.random() * 100,
+        duration: Math.random() * 10 + 10,
+      })),
+    );
+
     const animate = () => {
       if (!isHovering.current) {
         // Auto rotate slowly
@@ -58,6 +83,39 @@ export default function Hero() {
     isHovering.current = false;
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    // Prevent interfering with multi-touch
+    if (e.touches.length > 1) return;
+
+    isHovering.current = true;
+    previousMousePosition.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+    };
+    if (cubeRef.current) {
+      cubeRef.current.style.transition = "none";
+    }
+  };
+
+  const handleTouchMove = (e: React.TouchEvent) => {
+    if (!isHovering.current || e.touches.length > 1) return;
+
+    const deltaX = e.touches[0].clientX - previousMousePosition.current.x;
+    const deltaY = e.touches[0].clientY - previousMousePosition.current.y;
+
+    rotation.current.y += deltaX * 0.6;
+    rotation.current.x -= deltaY * 0.6;
+
+    previousMousePosition.current = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+    };
+  };
+
+  const handleTouchEnd = () => {
+    isHovering.current = false;
+  };
+
   return (
     <section
       id="hero"
@@ -65,25 +123,26 @@ export default function Hero() {
     >
       {/* --- BACKGROUND METEORS / STARS --- */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute bg-white rounded-full opacity-60"
-            style={{
-              width: Math.random() * 3 + 1 + "px",
-              height: Math.random() * 3 + 1 + "px",
-              top: Math.random() * 100 + "%",
-              left: Math.random() * 100 + "%",
-              boxShadow: "0 0 10px 2px rgba(14, 165, 233, 0.4)",
-              animation: `float-star ${Math.random() * 10 + 10}s linear infinite`,
-            }}
-          />
-        ))}
+        {mounted &&
+          stars.map((star, i) => (
+            <div
+              key={i}
+              className="absolute bg-white rounded-full opacity-60"
+              style={{
+                width: star.width + "px",
+                height: star.height + "px",
+                top: star.top + "%",
+                left: star.left + "%",
+                boxShadow: "0 0 10px 2px rgba(14, 165, 233, 0.4)",
+                animation: `float-star ${star.duration}s linear infinite`,
+              }}
+            />
+          ))}
       </div>
 
       {/* --- 3D ROTATING CUBE --- */}
       {/* Added pointer events to make the scene interactive, and z-30 so it renders in front of the bottom mask if it overlaps */}
-      <div className="absolute inset-0 flex items-center justify-center z-30 pb-16 lg:pb-24 pointer-events-none perspective-[1000px]">
+      <div className="absolute inset-0 flex items-center justify-center z-10 lg:z-30 pb-[25vh] sm:pb-48 lg:pb-24 pointer-events-none perspective-[1000px]">
         {/* Solid Ground Plane for Reflection */}
         <div
           className="absolute bottom-[20%] w-[150vw] h-[150vw] max-w-[1200px] max-h-[1200px] rounded-full"
@@ -97,11 +156,15 @@ export default function Hero() {
         />
 
         <div
-          className="scene"
-          style={{ pointerEvents: "auto", zIndex: 10 }}
+          className="scene scale-[0.6] sm:scale-75 lg:scale-100"
+          style={{ pointerEvents: "auto", zIndex: 10, touchAction: "none" }}
           onPointerEnter={handlePointerEnter}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
         >
           <div
             ref={cubeRef}
@@ -311,7 +374,7 @@ export default function Hero() {
             className="relative z-10"
           >
             <h1
-              className="text-white tracking-wide mb-3 leading-tight font-extralight whitespace-nowrap"
+              className="text-white tracking-wide mb-3 leading-tight font-extralight whitespace-normal sm:whitespace-nowrap"
               style={{
                 fontSize: "clamp(1.5rem, 4.5vw, 4.5rem)",
                 fontFamily: "Arial, sans-serif",
@@ -334,20 +397,19 @@ export default function Hero() {
               className="group relative flex flex-col items-center justify-center w-32 h-32 md:w-40 md:h-40 bg-[#0ea5e9] hover:bg-[#0284c7] transition-colors duration-300"
             >
               <svg
-                className="w-12 h-12 text-white mb-3 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform duration-300"
+                className="w-11 h-11 md:w-12 md:h-12 text-white mb-2 md:mb-3 group-hover:-translate-y-1 group-hover:translate-x-1 transition-transform duration-300"
                 viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="square"
-                strokeLinejoin="miter"
+                fill="currentColor"
               >
-                <path d="M7 17l9.2-9.2M17 17V7H7" />
-                {/* Add standard arrow head thick style */}
-                <path d="M8 7h9v9" />
+                {/* Shape 1: Top-Right Chevron */}
+                <polygon points="8.25,5.75 18.25,5.75 18.25,15.75 14.25,11.75 14.25,9.75 12.25,9.75" />
+                {/* Shape 2: Middle Diamond */}
+                <polygon points="10.25,10.75 13.25,13.75 10.25,16.75 7.25,13.75" />
+                {/* Shape 3: Bottom-Left Triangle */}
+                <polygon points="5.75,15.25 8.75,18.25 5.75,18.25" />
               </svg>
-              <span className="text-white text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase">
-                Discover
+              <span className="text-white text-[11px] md:text-sm font-extrabold tracking-widest md:tracking-[0.15em] uppercase">
+                DISCOVER
               </span>
             </motion.a>
           </div>
