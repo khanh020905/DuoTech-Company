@@ -2,13 +2,22 @@
 
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
-import { ExternalLink, Globe, Bot, GraduationCap, Gamepad2, Search } from "lucide-react";
+import {
+  ExternalLink,
+  Globe,
+  Bot,
+  GraduationCap,
+  Gamepad2,
+  Search,
+} from "lucide-react";
+import ScrollElement from "@/components/ui/scroll-animation";
 
 const projects = [
   {
     title: "EZTravel",
     url: "http://eztravel.site/",
-    description: "Nền tảng đặt tour Đà Nẵng tích hợp AI Chatbot đa ngôn ngữ, đề xuất lịch trình thông minh.",
+    description:
+      "Nền tảng đặt tour Đà Nẵng tích hợp AI Chatbot đa ngôn ngữ, đề xuất lịch trình thông minh.",
     tags: ["AI Chatbot", "Booking", "Next.js"],
     icon: Globe,
     accent: "text-emerald-400",
@@ -17,7 +26,8 @@ const projects = [
   {
     title: "UniBuddy Campus",
     url: "https://uni-buddy-campus.vercel.app/",
-    description: "Công cụ hỗ trợ sinh viên: tra cứu lịch học, quản lý deadline, kết nối cộng đồng.",
+    description:
+      "Công cụ hỗ trợ sinh viên: tra cứu lịch học, quản lý deadline, kết nối cộng đồng.",
     tags: ["AI Assistant", "Education", "React"],
     icon: GraduationCap,
     accent: "text-primary-light",
@@ -26,7 +36,8 @@ const projects = [
   {
     title: "Finder Campus",
     url: "https://finder-campus.lovable.app/",
-    description: "Tìm kiếm campus thông minh, tích hợp bản đồ và AI khám phá tiện ích xung quanh.",
+    description:
+      "Tìm kiếm campus thông minh, tích hợp bản đồ và AI khám phá tiện ích xung quanh.",
     tags: ["AI Search", "Maps", "UX"],
     icon: Search,
     accent: "text-violet-400",
@@ -35,7 +46,8 @@ const projects = [
   {
     title: "EZ Luyện Thi",
     url: "https://ezluyenthi.id.vn",
-    description: "Nền tảng luyện thi tích hợp AI Tutor, phân tích kết quả và đề thi thực chiến.",
+    description:
+      "Nền tảng luyện thi tích hợp AI Tutor, phân tích kết quả và đề thi thực chiến.",
     tags: ["AI Tutor", "EdTech", "Analytics"],
     icon: Bot,
     accent: "text-amber-400",
@@ -44,7 +56,8 @@ const projects = [
   {
     title: "FPT Game",
     url: "https://fpt-game.vercel.app/",
-    description: "Nền tảng game tương tác gamification, giúp sinh viên vừa chơi vừa học hiệu quả.",
+    description:
+      "Nền tảng game tương tác gamification, giúp sinh viên vừa chơi vừa học hiệu quả.",
     tags: ["Gamification", "Interactive", "Fun"],
     icon: Gamepad2,
     accent: "text-rose-400",
@@ -73,13 +86,16 @@ export default function Portfolio() {
               <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
               PORTFOLIO
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-4" style={{ fontFamily: "var(--font-display)" }}>
-              Dự án{" "}
-              <span className="text-gradient">đã thực hiện</span>
+            <h2
+              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-4"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              Dự án <span className="text-gradient">đã thực hiện</span>
             </h2>
           </div>
           <p className="text-muted text-sm max-w-md leading-relaxed">
-            Những sản phẩm thực tế chúng tôi đã xây dựng và triển khai cho khách hàng.
+            Những sản phẩm thực tế chúng tôi đã xây dựng và triển khai cho khách
+            hàng.
           </p>
         </motion.div>
 
@@ -87,47 +103,64 @@ export default function Portfolio() {
         <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
           {projects.map((p, i) => {
             // First project spans 4 cols, second spans 2, etc.
-            const spanClass = i === 0
-              ? "md:col-span-4"
-              : i === 1
-              ? "md:col-span-2"
-              : i === 2
-              ? "md:col-span-2"
-              : i === 3
-              ? "md:col-span-2"
-              : "md:col-span-2";
+            const spanClass =
+              i === 0
+                ? "md:col-span-4"
+                : i === 1
+                  ? "md:col-span-2"
+                  : i === 2
+                    ? "md:col-span-2"
+                    : i === 3
+                      ? "md:col-span-2"
+                      : "md:col-span-2";
 
             return (
-              <motion.a
+              <ScrollElement
                 key={p.title}
-                href={p.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 40 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className={`group relative rounded-2xl bg-surface border border-border hover:border-primary/25 card-lift p-7 flex flex-col ${spanClass}`}
+                direction="up"
+                viewport={{ amount: 0.1, once: true }}
+                delay={i * 0.1}
+                className={spanClass}
               >
-                <div className="flex items-start justify-between mb-5">
-                  <div className={`w-11 h-11 rounded-xl ${p.accentBg} flex items-center justify-center`}>
-                    <p.icon className={`w-5 h-5 ${p.accent}`} />
+                <motion.a
+                  href={p.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ duration: 0.2 }}
+                  className="group relative rounded-2xl bg-surface border border-border hover:border-primary/25 card-lift p-7 flex flex-col h-full"
+                >
+                  <div className="flex items-start justify-between mb-5">
+                    <div
+                      className={`w-11 h-11 rounded-xl ${p.accentBg} flex items-center justify-center`}
+                    >
+                      <p.icon className={`w-5 h-5 ${p.accent}`} />
+                    </div>
+                    <ExternalLink className="w-4 h-4 text-muted/30 group-hover:text-foreground group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
                   </div>
-                  <ExternalLink className="w-4 h-4 text-muted/30 group-hover:text-foreground group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
-                </div>
 
-                <h3 className="text-lg font-bold mb-2 group-hover:text-primary-light transition-colors" style={{ fontFamily: "var(--font-display)" }}>
-                  {p.title}
-                </h3>
-                <p className="text-muted text-sm leading-relaxed mb-5 flex-1">{p.description}</p>
+                  <h3
+                    className="text-lg font-bold mb-2 group-hover:text-primary-light transition-colors"
+                    style={{ fontFamily: "var(--font-display)" }}
+                  >
+                    {p.title}
+                  </h3>
+                  <p className="text-muted text-sm leading-relaxed mb-5 flex-1">
+                    {p.description}
+                  </p>
 
-                <div className="flex flex-wrap gap-2">
-                  {p.tags.map((t) => (
-                    <span key={t} className="px-2.5 py-1 text-[0.6rem] font-semibold rounded-full bg-surface-lighter text-muted tracking-wider uppercase">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-              </motion.a>
+                  <div className="flex flex-wrap gap-2">
+                    {p.tags.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2.5 py-1 text-[0.6rem] font-semibold rounded-full bg-surface-lighter text-muted tracking-wider uppercase"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </motion.a>
+              </ScrollElement>
             );
           })}
         </div>

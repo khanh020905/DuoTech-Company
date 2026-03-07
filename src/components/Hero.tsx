@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { RandomizedTextEffect } from "@/components/ui/text-randomized";
 
 export default function Hero() {
   const cubeRef = useRef<HTMLDivElement>(null);
@@ -380,10 +381,10 @@ export default function Hero() {
                 fontFamily: "Arial, sans-serif",
               }}
             >
-              GO BEYOND LIMITS
+              <RandomizedTextEffect text="GO BEYOND LIMITS" />
             </h1>
             <p className="text-gray-400 max-w-lg text-xs md:text-sm leading-relaxed font-light">
-              Đột phá công nghệ cùng DuoTech Company
+              <RandomizedTextEffect text="Đột phá công nghệ cùng DUO TECH Company" />
             </p>
           </motion.div>
 

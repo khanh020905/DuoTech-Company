@@ -18,6 +18,7 @@ import {
   Bot,
   Zap,
 } from "lucide-react";
+import ScrollElement from "@/components/ui/scroll-animation";
 
 const plans = [
   {
@@ -184,84 +185,87 @@ export default function PricingSection() {
         {/* Pricing Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
           {plans.map((plan, i) => (
-            <motion.div
+            <ScrollElement
               key={plan.name}
-              initial={{ opacity: 0, y: 40 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.2 + i * 0.1 }}
-              className={`group relative rounded-2xl bg-surface border ${plan.accent} ${plan.accentHover} card-lift p-7 sm:p-8 flex flex-col ${
-                plan.popular ? "ring-1 ring-primary/30" : ""
-              }`}
+              direction="up"
+              viewport={{ amount: 0.1, once: true }}
+              delay={0.2 + i * 0.1}
             >
-              {/* Popular badge */}
-              {plan.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="px-4 py-1.5 text-[0.6rem] font-extrabold tracking-[0.15em] uppercase bg-primary text-background rounded-full shadow-lg shadow-primary/30">
-                    PHỔ BIẾN NHẤT
-                  </span>
-                </div>
-              )}
-
-              {/* Icon + Name */}
-              <div className="flex items-center gap-3 mb-5">
-                <div
-                  className={`w-11 h-11 rounded-xl ${plan.iconBg} flex items-center justify-center`}
-                >
-                  <plan.icon className={`w-5 h-5 ${plan.iconColor}`} />
-                </div>
-                <div>
-                  <h3
-                    className="text-lg font-bold"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    {plan.name}
-                  </h3>
-                  <p className="text-[0.6rem] font-semibold text-muted tracking-wider uppercase">
-                    Giao trong {plan.delivery}
-                  </p>
-                </div>
-              </div>
-
-              {/* Price */}
-              <div className="mb-5">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="text-xs text-muted font-medium">Từ</span>
-                  <span
-                    className="text-2xl sm:text-3xl font-extrabold text-gradient"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    {plan.price}
-                  </span>
-                </div>
-                <span className="text-xs text-muted font-semibold">
-                  {plan.priceNote}
-                </span>
-              </div>
-
-              {/* Description */}
-              <p className="text-muted text-sm leading-relaxed mb-6">
-                {plan.description}
-              </p>
-
-              {/* Features */}
-              <ul className="space-y-3 mb-8 flex-1">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5">
-                    <Check className="w-4 h-4 text-accent-light shrink-0 mt-0.5" />
-                    <span className="text-sm text-muted-light">{f}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* CTA button */}
-              <a
-                href="tel:0335111783"
-                className={`w-full py-3.5 px-6 text-[0.7rem] font-bold tracking-[0.1em] uppercase rounded-full text-center transition-all duration-300 ${plan.btnClass} flex items-center justify-center gap-2`}
+              <div
+                className={`group relative rounded-2xl bg-surface border ${plan.accent} ${plan.accentHover} card-lift p-7 sm:p-8 flex flex-col h-full ${
+                  plan.popular ? "ring-1 ring-primary/30" : ""
+                }`}
               >
-                <Phone className="w-3.5 h-3.5" />
-                LIÊN HỆ NGAY
-              </a>
-            </motion.div>
+                {/* Popular badge */}
+                {plan.popular && (
+                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                    <span className="px-4 py-1.5 text-[0.6rem] font-extrabold tracking-[0.15em] uppercase bg-primary text-background rounded-full shadow-lg shadow-primary/30">
+                      PHỔ BIẾN NHẤT
+                    </span>
+                  </div>
+                )}
+
+                {/* Icon + Name */}
+                <div className="flex items-center gap-3 mb-5">
+                  <div
+                    className={`w-11 h-11 rounded-xl ${plan.iconBg} flex items-center justify-center`}
+                  >
+                    <plan.icon className={`w-5 h-5 ${plan.iconColor}`} />
+                  </div>
+                  <div>
+                    <h3
+                      className="text-lg font-bold"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {plan.name}
+                    </h3>
+                    <p className="text-[0.6rem] font-semibold text-muted tracking-wider uppercase">
+                      Giao trong {plan.delivery}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Price */}
+                <div className="mb-5">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="text-xs text-muted font-medium">Từ</span>
+                    <span
+                      className="text-2xl sm:text-3xl font-extrabold text-gradient"
+                      style={{ fontFamily: "var(--font-display)" }}
+                    >
+                      {plan.price}
+                    </span>
+                  </div>
+                  <span className="text-xs text-muted font-semibold">
+                    {plan.priceNote}
+                  </span>
+                </div>
+
+                {/* Description */}
+                <p className="text-muted text-sm leading-relaxed mb-6">
+                  {plan.description}
+                </p>
+
+                {/* Features */}
+                <ul className="space-y-3 mb-8 flex-1">
+                  {plan.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2.5">
+                      <Check className="w-4 h-4 text-accent-light shrink-0 mt-0.5" />
+                      <span className="text-sm text-muted-light">{f}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* CTA button */}
+                <a
+                  href="tel:0335111783"
+                  className={`w-full py-3.5 px-6 text-[0.7rem] font-bold tracking-[0.1em] uppercase rounded-full text-center transition-all duration-300 ${plan.btnClass} flex items-center justify-center gap-2`}
+                >
+                  <Phone className="w-3.5 h-3.5" />
+                  LIÊN HỆ NGAY
+                </a>
+              </div>
+            </ScrollElement>
           ))}
         </div>
 
