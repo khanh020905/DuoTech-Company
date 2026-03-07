@@ -1,7 +1,13 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useInView, MotionValue } from "framer-motion";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useInView,
+  MotionValue,
+} from "framer-motion";
 import {
   Zap,
   DollarSign,
@@ -196,14 +202,18 @@ export default function WhyUs() {
   const yFeatureContent = useTransform(scrollYProgress, [0, 1], [20, -30]);
   const yBgOrb1 = useTransform(scrollYProgress, [0, 1], [0, -180]);
   const yBgOrb2 = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const opacityOrb = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.3, 0.6, 0.6, 0.3]);
+  const opacityOrb = useTransform(
+    scrollYProgress,
+    [0, 0.3, 0.7, 1],
+    [0.3, 0.6, 0.6, 0.3],
+  );
 
   return (
     <section
       id="why-us"
       className="relative py-24 sm:py-36 overflow-hidden"
       ref={sectionRef}
-      aria-label="Tại sao chọn EZGROUP"
+      aria-label="Tại sao chọn DuoTechCompany"
     >
       <div className="absolute top-0 left-0 right-0 divider" />
 
@@ -237,12 +247,11 @@ export default function WhyUs() {
             className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold mt-4 max-w-2xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
-            Tại sao chọn{" "}
-            <span className="text-gradient">EZGROUP?</span>
+            Tại sao chọn <span className="text-gradient">DuoTechCompany?</span>
           </h2>
           <p className="text-muted text-base mt-4 max-w-lg leading-relaxed">
-            Chúng tôi không chỉ code — chúng tôi là đối tác công nghệ đồng
-            hành cùng sự phát triển bền vững của doanh nghiệp bạn.
+            Chúng tôi không chỉ code — chúng tôi là đối tác công nghệ đồng hành
+            cùng sự phát triển bền vững của doanh nghiệp bạn.
           </p>
         </motion.div>
 

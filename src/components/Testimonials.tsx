@@ -9,7 +9,7 @@ const testimonials = [
     name: "Nguyễn Minh Tuấn",
     role: "CEO, TravelTech Startup",
     content:
-      "EZGROUP đã giúp chúng tôi xây dựng nền tảng booking tích hợp AI chatbot trong vòng 3 tuần. Chất lượng vượt kỳ vọng, team support rất nhanh và nhiệt tình.",
+      "DuoTechCompany đã giúp chúng tôi xây dựng nền tảng booking tích hợp AI chatbot trong vòng 3 tuần. Chất lượng vượt kỳ vọng, team support rất nhanh và nhiệt tình.",
     avatar: "NMT",
     gradient: "from-sky-500 to-cyan-400",
   },
@@ -41,7 +41,7 @@ const testimonials = [
     name: "Sophia Lee",
     role: "Marketing Lead, International Agency",
     content:
-      "The custom AI workflow with N8N saved us thousands in manual work every month. EZGROUP is reliable, innovative and very responsive to feedback.",
+      "The custom AI workflow with N8N saved us thousands in manual work every month. DuoTechCompany is reliable, innovative and very responsive to feedback.",
     avatar: "SL",
     gradient: "from-pink-500 to-rose-400",
   },
@@ -57,7 +57,7 @@ const testimonials = [
     name: "Emma Wong",
     role: "Product Manager, Global EdTech",
     content:
-      "Deep understanding of AI agents and automation workflows. Delivered beyond our expectations. Will definitely work with EZGROUP again on future projects.",
+      "Deep understanding of AI agents and automation workflows. Delivered beyond our expectations. Will definitely work with DuoTechCompany again on future projects.",
     avatar: "EW",
     gradient: "from-teal-500 to-green-400",
   },
@@ -65,7 +65,7 @@ const testimonials = [
     name: "Trần Văn Nam",
     role: "Owner, Agency Digital Marketing",
     content:
-      "Tích hợp chatbot AI đa ngôn ngữ cho khách hàng, tăng chuyển đổi 40% chỉ sau 1 tháng. Team EZGROUP cực kỳ chuyên nghiệp và tận tâm.",
+      "Tích hợp chatbot AI đa ngôn ngữ cho khách hàng, tăng chuyển đổi 40% chỉ sau 1 tháng. Team DuoTechCompany cực kỳ chuyên nghiệp và tận tâm.",
     avatar: "TVN",
     gradient: "from-red-500 to-pink-400",
   },
@@ -73,7 +73,8 @@ const testimonials = [
 
 function TestimonialCard({ t }: { t: (typeof testimonials)[0] }) {
   return (
-    <div className="flex-shrink-0 w-[340px] sm:w-[380px] mx-3 rounded-2xl bg-surface border border-border hover:border-primary/25 p-7 flex flex-col transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/8 group"
+    <div
+      className="flex-shrink-0 w-[340px] sm:w-[380px] mx-3 rounded-2xl bg-surface border border-border hover:border-primary/25 p-7 flex flex-col transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/8 group"
       style={{ willChange: "transform" }}
     >
       {/* Quote */}
@@ -140,14 +141,15 @@ export default function Testimonials() {
               className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-4"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              Khách hàng{" "}
-              <span className="text-gradient">nói gì?</span>
+              Khách hàng <span className="text-gradient">nói gì?</span>
             </h2>
           </div>
           <p className="text-muted text-sm max-w-md leading-relaxed">
             Hơn{" "}
-            <span className="text-foreground font-semibold">50+ khách hàng</span>{" "}
-            đã tin tưởng và thành công cùng EZGROUP.
+            <span className="text-foreground font-semibold">
+              50+ khách hàng
+            </span>{" "}
+            đã tin tưởng và thành công cùng DuoTechCompany.
           </p>
         </motion.div>
       </div>
@@ -166,7 +168,7 @@ export default function Testimonials() {
           {[...testimonials.slice(0, 4), ...testimonials.slice(0, 4)].map(
             (t, i) => (
               <TestimonialCard key={`row1-${i}`} t={t} />
-            )
+            ),
           )}
         </div>
       </div>

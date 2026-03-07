@@ -1,13 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useInView,
-  MotionValue,
-} from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Brain, Workflow, KeyRound, Code2, ArrowUpRight } from "lucide-react";
 
 const services = [
@@ -75,12 +69,7 @@ const services = [
     subtitle: "Phát triển Web/App tùy chỉnh",
     description:
       "Phát triển website, ứng dụng di động tích hợp AI theo yêu cầu, tối ưu hiệu suất và trải nghiệm người dùng.",
-    features: [
-      "Next.js & React",
-      "Mobile App",
-      "UI/UX Design",
-      "Tích hợp AI",
-    ],
+    features: ["Next.js & React", "Mobile App", "UI/UX Design", "Tích hợp AI"],
     glowFrom: "from-amber-500",
     glowTo: "to-rose-400",
     iconGlow: "group-hover:shadow-amber-500/30",
@@ -89,13 +78,7 @@ const services = [
   },
 ];
 
-function ServiceCard({
-  service,
-  yContent,
-}: {
-  service: (typeof services)[0];
-  yContent: MotionValue<number>;
-}) {
+function ServiceCard({ service }: { service: (typeof services)[0] }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-60px" });
 
@@ -110,8 +93,8 @@ function ServiceCard({
         type: "spring",
         stiffness: 80,
       }}
-      className={`group relative rounded-3xl bg-white/[0.06] backdrop-blur-xl border border-white/[0.08] ${service.borderGlow} p-7 sm:p-8 overflow-hidden transition-all duration-500 hover:scale-[1.03] hover:bg-white/[0.1] hover:shadow-2xl`}
-      style={{ willChange: "transform" }}
+      className={`group relative rounded-3xl bg-white/[0.06] border border-white/[0.08] ${service.borderGlow} p-7 sm:p-8 overflow-hidden transition-colors duration-500 hover:bg-white/[0.1]`}
+      style={{ willChange: "opacity", transform: "translateZ(0)" }}
     >
       {/* Card inner glow on hover */}
       <div
@@ -119,15 +102,14 @@ function ServiceCard({
       />
       <div className="absolute -bottom-16 -left-16 w-40 h-40 rounded-full bg-white/[0.02] blur-[40px] group-hover:bg-white/[0.04] transition-colors duration-700 pointer-events-none" />
 
-      {/* Parallax content */}
-      <motion.div style={{ y: yContent }} className="relative z-10">
+      <div className="relative z-10">
         {/* Top: Num + Icon + Arrow */}
         <div className="flex items-start justify-between mb-6">
           <div className="flex items-center gap-4">
             <div
               className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.glowFrom} ${service.glowTo} p-[1px] ${service.iconGlow} transition-shadow duration-500`}
             >
-              <div className="w-full h-full rounded-2xl bg-black/60 backdrop-blur-sm flex items-center justify-center">
+              <div className="w-full h-full rounded-2xl bg-black/60 flex items-center justify-center">
                 <service.icon className="w-7 h-7 text-white" />
               </div>
             </div>
@@ -167,7 +149,7 @@ function ServiceCard({
             </span>
           ))}
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   );
 }
@@ -177,28 +159,15 @@ export default function Services() {
   const headerRef = useRef(null);
   const isHeaderInView = useInView(headerRef, { once: true, margin: "-80px" });
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Parallax
-  const yBg = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const yContent = useTransform(scrollYProgress, [0, 1], [15, -20]);
-  const yOrb1 = useTransform(scrollYProgress, [0, 1], [40, -160]);
-  const yOrb2 = useTransform(scrollYProgress, [0, 1], [20, -100]);
-
   return (
     <section
       id="services"
       className="relative py-28 sm:py-36 overflow-hidden"
       ref={sectionRef}
+      style={{ transform: "translateZ(0)" }}
     >
       {/* === VIBRANT GRADIENT BACKGROUND === */}
-      <motion.div
-        style={{ y: yBg }}
-        className="absolute inset-0 -top-20 -bottom-20 pointer-events-none"
-      >
+      <div className="absolute inset-0 pointer-events-none">
         {/* Main gradient */}
         <div
           className="absolute inset-0"
@@ -211,23 +180,11 @@ export default function Services() {
         />
         {/* Dark overlay for readability */}
         <div className="absolute inset-0 bg-black/50" />
-        {/* Noise texture */}
-        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")" }} />
-      </motion.div>
+      </div>
 
-      {/* Parallax floating orbs */}
-      <motion.div
-        style={{ y: yOrb1 }}
-        className="absolute top-[15%] -left-32 w-[500px] h-[500px] bg-violet-500/15 rounded-full blur-[120px] pointer-events-none"
-      />
-      <motion.div
-        style={{ y: yOrb2 }}
-        className="absolute bottom-[10%] -right-40 w-[450px] h-[450px] bg-cyan-500/12 rounded-full blur-[100px] pointer-events-none"
-      />
-      <motion.div
-        style={{ y: yOrb1 }}
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-pink-500/8 rounded-full blur-[140px] pointer-events-none"
-      />
+      {/* Floating orbs — static position, no parallax */}
+      <div className="absolute top-[15%] -left-32 w-[500px] h-[500px] bg-violet-500/15 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-[10%] -right-40 w-[450px] h-[450px] bg-cyan-500/12 rounded-full blur-[80px] pointer-events-none" />
 
       {/* Dot grid overlay */}
       <div
@@ -273,15 +230,15 @@ export default function Services() {
             </h2>
           </div>
           <p className="text-white/50 text-sm max-w-md leading-relaxed">
-            Từ AI thông minh đến Automation mạnh mẽ — chúng tôi cung cấp mọi
-            thứ bạn cần để số hóa, tối ưu hóa và dẫn đầu kinh doanh.
+            Từ AI thông minh đến Automation mạnh mẽ — chúng tôi cung cấp mọi thứ
+            bạn cần để số hóa, tối ưu hóa và dẫn đầu kinh doanh.
           </p>
         </motion.div>
 
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {services.map((s) => (
-            <ServiceCard key={s.num} service={s} yContent={yContent} />
+            <ServiceCard key={s.num} service={s} />
           ))}
         </div>
       </div>

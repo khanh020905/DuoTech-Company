@@ -2,7 +2,16 @@
 
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { Send, Mail, Phone, MessageCircle, MapPin, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import {
+  Send,
+  Mail,
+  Phone,
+  MessageCircle,
+  MapPin,
+  ArrowRight,
+  CheckCircle2,
+  Loader2,
+} from "lucide-react";
 
 const serviceOptions = [
   "AI Solutions & AI Agents",
@@ -16,7 +25,12 @@ export default function Contact() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
   const [state, setState] = useState<"idle" | "sending" | "sent">("idle");
-  const [form, setForm] = useState({ name: "", contact: "", service: "", message: "" });
+  const [form, setForm] = useState({
+    name: "",
+    contact: "",
+    service: "",
+    message: "",
+  });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,13 +56,16 @@ export default function Contact() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4" style={{ fontFamily: "var(--font-display)" }}>
-            Sẵn sàng{" "}
-            <span className="text-gradient">nâng tầm</span>
-            {" "}doanh nghiệp?
+          <h2
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4"
+            style={{ fontFamily: "var(--font-display)" }}
+          >
+            Sẵn sàng <span className="text-gradient">nâng tầm</span> doanh
+            nghiệp?
           </h2>
           <p className="text-muted text-sm max-w-lg mx-auto">
-            Để lại thông tin, chúng tôi sẽ liên hệ tư vấn miễn phí trong vòng 24 giờ.
+            Để lại thông tin, chúng tôi sẽ liên hệ tư vấn miễn phí trong vòng 24
+            giờ.
           </p>
         </motion.div>
 
@@ -60,10 +77,16 @@ export default function Contact() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="lg:col-span-3"
           >
-            <form onSubmit={handleSubmit} className="rounded-2xl bg-surface border border-border p-8 sm:p-10">
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-2xl bg-surface border border-border p-8 sm:p-10"
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
                 <div>
-                  <label htmlFor="name" className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2">
+                  <label
+                    htmlFor="name"
+                    className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2"
+                  >
                     Họ và tên <span className="text-primary">*</span>
                   </label>
                   <input
@@ -77,7 +100,10 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label htmlFor="contact-info" className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2">
+                  <label
+                    htmlFor="contact-info"
+                    className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2"
+                  >
                     Email / Zalo / SĐT <span className="text-primary">*</span>
                   </label>
                   <input
@@ -85,7 +111,9 @@ export default function Contact() {
                     type="text"
                     required
                     value={form.contact}
-                    onChange={(e) => setForm({ ...form, contact: e.target.value })}
+                    onChange={(e) =>
+                      setForm({ ...form, contact: e.target.value })
+                    }
                     placeholder="email@example.com"
                     className="w-full px-4 py-3 rounded-xl bg-surface-light border border-border focus:border-primary focus:ring-1 focus:ring-primary/50 text-foreground placeholder:text-muted/40 transition-all outline-none text-sm"
                   />
@@ -93,31 +121,43 @@ export default function Contact() {
               </div>
 
               <div className="mb-5">
-                <label htmlFor="service" className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2">
+                <label
+                  htmlFor="service"
+                  className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2"
+                >
                   Dịch vụ quan tâm
                 </label>
                 <select
                   id="service"
                   value={form.service}
-                  onChange={(e) => setForm({ ...form, service: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, service: e.target.value })
+                  }
                   className="w-full px-4 py-3 rounded-xl bg-surface-light border border-border focus:border-primary focus:ring-1 focus:ring-primary/50 text-foreground transition-all outline-none text-sm appearance-none cursor-pointer"
                 >
                   <option value="">— Chọn dịch vụ —</option>
                   {serviceOptions.map((o) => (
-                    <option key={o} value={o}>{o}</option>
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
                   ))}
                 </select>
               </div>
 
               <div className="mb-6">
-                <label htmlFor="message" className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2"
+                >
                   Tin nhắn
                 </label>
                 <textarea
                   id="message"
                   rows={4}
                   value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
+                  onChange={(e) =>
+                    setForm({ ...form, message: e.target.value })
+                  }
                   placeholder="Mô tả ngắn về nhu cầu..."
                   className="w-full px-4 py-3 rounded-xl bg-surface-light border border-border focus:border-primary focus:ring-1 focus:ring-primary/50 text-foreground placeholder:text-muted/40 transition-all outline-none text-sm resize-none"
                 />
@@ -128,9 +168,21 @@ export default function Contact() {
                 disabled={state !== "idle"}
                 className="w-full sm:w-auto px-8 py-4 bg-primary text-background text-[0.7rem] font-bold tracking-[0.1em] uppercase rounded-full hover:bg-primary-light hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2 justify-center"
               >
-                {state === "idle" && (<>GỬI YÊU CẦU TƯ VẤN <Send className="w-4 h-4" /></>)}
-                {state === "sending" && (<>ĐANG GỬI... <Loader2 className="w-4 h-4 animate-spin" /></>)}
-                {state === "sent" && (<>ĐÃ GỬI THÀNH CÔNG <CheckCircle2 className="w-4 h-4" /></>)}
+                {state === "idle" && (
+                  <>
+                    GỬI YÊU CẦU TƯ VẤN <Send className="w-4 h-4" />
+                  </>
+                )}
+                {state === "sending" && (
+                  <>
+                    ĐANG GỬI... <Loader2 className="w-4 h-4 animate-spin" />
+                  </>
+                )}
+                {state === "sent" && (
+                  <>
+                    ĐÃ GỬI THÀNH CÔNG <CheckCircle2 className="w-4 h-4" />
+                  </>
+                )}
               </button>
             </form>
           </motion.div>
@@ -143,27 +195,66 @@ export default function Contact() {
             className="lg:col-span-2 flex flex-col gap-5"
           >
             <div className="rounded-2xl bg-surface border border-border p-8">
-              <h3 className="text-base font-bold mb-6" style={{ fontFamily: "var(--font-display)" }}>Liên hệ nhanh — Trần Văn Thuần</h3>
+              <h3
+                className="text-base font-bold mb-6"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Liên hệ nhanh — Trần Văn Thuần
+              </h3>
               <div className="space-y-5">
                 {[
-                  { icon: Mail, label: "Email", value: "ezgroup@gmail.com", href: "mailto:ezgroup@gmail.com", color: "bg-primary/8 text-primary" },
-                  { icon: Phone, label: "Hotline", value: "0335 111 783", href: "tel:0335111783", color: "bg-emerald-500/8 text-emerald-400" },
-                  { icon: MessageCircle, label: "Zalo", value: "0335 111 783", href: "https://zalo.me/0335111783", color: "bg-blue-500/8 text-blue-400" },
-                  { icon: MapPin, label: "Địa chỉ", value: "Khu đô thị FPT, Đà Nẵng", href: undefined, color: "bg-amber-500/8 text-amber-400" },
+                  {
+                    icon: Mail,
+                    label: "Email",
+                    value: "duotechcompany@gmail.com",
+                    href: "mailto:duotechcompany@gmail.com",
+                    color: "bg-primary/8 text-primary",
+                  },
+                  {
+                    icon: Phone,
+                    label: "Hotline",
+                    value: "0335 111 783",
+                    href: "tel:0335111783",
+                    color: "bg-emerald-500/8 text-emerald-400",
+                  },
+                  {
+                    icon: MessageCircle,
+                    label: "Zalo",
+                    value: "0335 111 783",
+                    href: "https://zalo.me/0335111783",
+                    color: "bg-blue-500/8 text-blue-400",
+                  },
+                  {
+                    icon: MapPin,
+                    label: "Địa chỉ",
+                    value: "Khu đô thị FPT, Đà Nẵng",
+                    href: undefined,
+                    color: "bg-amber-500/8 text-amber-400",
+                  },
                 ].map((c) => (
                   <a
                     key={c.label}
                     href={c.href || "#"}
                     target={c.href?.startsWith("http") ? "_blank" : undefined}
-                    rel={c.href?.startsWith("http") ? "noopener noreferrer" : undefined}
+                    rel={
+                      c.href?.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
                     className="flex items-center gap-4 group"
                   >
-                    <div className={`w-10 h-10 rounded-xl ${c.color} flex items-center justify-center`}>
+                    <div
+                      className={`w-10 h-10 rounded-xl ${c.color} flex items-center justify-center`}
+                    >
                       <c.icon className="w-4.5 h-4.5" />
                     </div>
                     <div>
-                      <div className="text-[0.6rem] font-bold text-muted uppercase tracking-wider">{c.label}</div>
-                      <div className="text-sm font-semibold group-hover:text-primary-light transition-colors">{c.value}</div>
+                      <div className="text-[0.6rem] font-bold text-muted uppercase tracking-wider">
+                        {c.label}
+                      </div>
+                      <div className="text-sm font-semibold group-hover:text-primary-light transition-colors">
+                        {c.value}
+                      </div>
                     </div>
                   </a>
                 ))}
@@ -171,7 +262,12 @@ export default function Contact() {
             </div>
 
             <div className="rounded-2xl bg-gradient-to-br from-primary/12 to-accent/8 border border-primary/15 p-8">
-              <h3 className="text-base font-bold mb-3" style={{ fontFamily: "var(--font-display)" }}>Cần tư vấn ngay?</h3>
+              <h3
+                className="text-base font-bold mb-3"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
+                Cần tư vấn ngay?
+              </h3>
               <p className="text-sm text-muted leading-relaxed mb-5">
                 Gọi hoặc nhắn Zalo trực tiếp cho Thuần — phản hồi trong 30 phút.
               </p>

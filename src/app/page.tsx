@@ -5,7 +5,7 @@ import Portfolio from "@/components/Portfolio";
 import PricingSection from "@/components/PricingSection";
 import WhyUs from "@/components/WhyUs";
 import Testimonials from "@/components/Testimonials";
-import TechStack from "@/components/TechStack";
+
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
@@ -19,7 +19,7 @@ export default function Home() {
       <PricingSection />
       <WhyUs />
       <Testimonials />
-      <TechStack />
+
       <Contact />
       <Footer />
     </main>

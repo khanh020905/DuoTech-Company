@@ -16,24 +16,32 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "EZGROUP – Dịch vụ AI, Automation & Tài khoản số | Giải pháp công nghệ hàng đầu",
+  title:
+    "DuoTechCompany – Dịch vụ AI, Automation & Web Development | Sinh viên FPT University",
   description:
-    "EZGROUP cung cấp giải pháp AI thông minh, tự động hóa quy trình N8N, tài khoản số premium và phát triển web/app tùy chỉnh. Đối tác công nghệ tin cậy cho doanh nghiệp Việt Nam và quốc tế.",
+    "DuoTechCompany cung cấp giải pháp AI thông minh, tự động hóa quy trình N8N, tài khoản số premium và phát triển web/app tùy chỉnh. Đội ngũ sinh viên FPT University đầy nhiệt huyết.",
   keywords: [
-    "EZGROUP", "AI solutions", "N8N automation", "tài khoản số",
-    "phát triển web", "AI agents", "chatbot", "tự động hóa", "Việt Nam",
+    "DuoTechCompany",
+    "AI solutions",
+    "N8N automation",
+    "tài khoản số",
+    "phát triển web",
+    "AI agents",
+    "chatbot",
+    "tự động hóa",
+    "FPT University",
   ],
-  authors: [{ name: "EZGROUP" }],
+  authors: [{ name: "DuoTechCompany" }],
   openGraph: {
-    title: "EZGROUP – Dịch vụ AI, Automation & Tài khoản số",
+    title: "DuoTechCompany – Dịch vụ AI, Automation & Web Development",
     description: "Đưa doanh nghiệp Việt vươn tầm quốc tế với AI & Automation.",
     type: "website",
     locale: "vi_VN",
-    siteName: "EZGROUP",
+    siteName: "DuoTechCompany",
   },
   twitter: {
     card: "summary_large_image",
-    title: "EZGROUP – Dịch vụ AI, Automation & Tài khoản số",
+    title: "DuoTechCompany – Dịch vụ AI, Automation & Web Development",
     description: "Đưa doanh nghiệp Việt vươn tầm quốc tế với AI & Automation.",
   },
   robots: { index: true, follow: true },
@@ -48,7 +56,9 @@ export default function RootLayout({
         <meta name="theme-color" content="#020617" />
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
+      <body
+        className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}
+      >
         {children}
       </body>
     </html>

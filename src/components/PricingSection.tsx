@@ -27,7 +27,8 @@ const plans = [
     priceNote: "VNĐ",
     popular: false,
     delivery: "7-10 ngày",
-    description: "Website giới thiệu chuyên nghiệp, phù hợp cá nhân & startup muốn hiện diện online nhanh chóng.",
+    description:
+      "Website giới thiệu chuyên nghiệp, phù hợp cá nhân & startup muốn hiện diện online nhanh chóng.",
     features: [
       "Landing page / Website giới thiệu",
       "5-7 trang nội dung",
@@ -53,7 +54,8 @@ const plans = [
     priceNote: "VNĐ",
     popular: true,
     delivery: "10-15 ngày",
-    description: "Web bán hàng / doanh nghiệp đầy đủ tính năng, tích hợp thanh toán & quản trị nội dung.",
+    description:
+      "Web bán hàng / doanh nghiệp đầy đủ tính năng, tích hợp thanh toán & quản trị nội dung.",
     features: [
       "Website bán hàng / doanh nghiệp",
       "Thiết kế UI/UX riêng theo yêu cầu",
@@ -72,7 +74,8 @@ const plans = [
     accentHover: "hover:border-primary",
     iconBg: "bg-primary/15",
     iconColor: "text-primary-light",
-    btnClass: "bg-primary text-background hover:bg-primary-light hover:shadow-lg hover:shadow-primary/25",
+    btnClass:
+      "bg-primary text-background hover:bg-primary-light hover:shadow-lg hover:shadow-primary/25",
   },
   {
     name: "Gói Nâng Cao",
@@ -81,7 +84,8 @@ const plans = [
     priceNote: "VNĐ",
     popular: false,
     delivery: "15-21 ngày",
-    description: "Web tùy chỉnh full-stack, tích hợp AI/Chatbot/N8N, API phức tạp, bảo mật cao cấp.",
+    description:
+      "Web tùy chỉnh full-stack, tích hợp AI/Chatbot/N8N, API phức tạp, bảo mật cao cấp.",
     features: [
       "Web tùy chỉnh full-stack (Next.js / React)",
       "Tích hợp AI Chatbot thông minh",
@@ -146,11 +150,11 @@ export default function PricingSection() {
           </h2>
           <p className="text-muted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
             Bạn cần website chuyên nghiệp nhưng ngân sách hạn chế?{" "}
-            <span className="text-foreground font-semibold">EZGROUP</span> nhận
-            code web trọn gói giá tốt nhất —{" "}
-            <span className="text-primary-light font-semibold">
-              từ 2 triệu
+            <span className="text-foreground font-semibold">
+              DuoTechCompany
             </span>{" "}
+            nhận code web trọn gói giá tốt nhất —{" "}
+            <span className="text-primary-light font-semibold">từ 2 triệu</span>{" "}
             đã có web đẹp, nhanh, chuẩn SEO!
           </p>
         </motion.div>
@@ -167,8 +171,8 @@ export default function PricingSection() {
             style={{ fontFamily: "var(--font-display)" }}
           >
             🔥 Nhận code web thuê{" "}
-            <span className="text-primary-light">giá từ 2 TRIỆU</span> —
-            Hosting + Tên miền + Bảo hành 12 tháng + Tích hợp{" "}
+            <span className="text-primary-light">giá từ 2 TRIỆU</span> — Hosting
+            + Tên miền + Bảo hành 12 tháng + Tích hợp{" "}
             <span className="text-accent-light">Chatbot AI</span> nếu yêu cầu
           </p>
           <p className="text-muted text-sm mt-2">

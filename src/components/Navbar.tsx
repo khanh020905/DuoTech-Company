@@ -9,7 +9,6 @@ const navLinks = [
   { href: "#portfolio", label: "DỰ ÁN" },
   { href: "#pricing", label: "BẢNG GIÁ WEB" },
   { href: "#why-us", label: "VỀ CHÚNG TÔI" },
-  { href: "#tech-stack", label: "CÔNG NGHỆ" },
   { href: "#contact", label: "LIÊN HỆ" },
 ];
 
@@ -36,13 +35,16 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a href="#" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
-              <svg viewBox="0 0 24 24" className="w-5 h-5 text-background" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
-              </svg>
-            </div>
-            <span className="text-lg font-extrabold tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
-              EZGROUP
+            <img
+              src="/duotech-logo.png"
+              alt="DuoTech Logo"
+              className="w-9 h-9 rounded-lg object-cover"
+            />
+            <span
+              className="text-lg font-extrabold tracking-tight"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              DuoTech
             </span>
           </a>
 
