@@ -51,13 +51,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" className="dark w-full max-w-[100vw] overflow-x-hidden">
+    <html lang="vi" className="dark w-full">
       <head>
         <meta name="theme-color" content="#020617" />
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} antialiased w-full max-w-[100vw] overflow-x-hidden`}
+        className={`${inter.variable} ${spaceGrotesk.variable} antialiased w-full`}
       >
         {children}
       </body>

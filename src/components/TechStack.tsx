@@ -1,78 +1,122 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import React, { useRef } from "react";
 
-const techItems = [
-  "Next.js", "React", "TypeScript", "Tailwind CSS", "Node.js",
-  "Python", "N8N", "OpenAI", "Claude AI", "Midjourney",
-  "Vercel", "AWS", "Docker", "PostgreSQL", "MongoDB",
-  "Supabase", "Firebase", "Figma", "GitHub", "Stripe",
-];
+import { AnimatedBeam, Circle } from "@/components/ui/animated-beam";
+import { Icons } from "@/components/ui/animated-beam";
 
 export default function TechStack() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-80px" });
-
-  const row1 = techItems.slice(0, 10);
-  const row2 = techItems.slice(10);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const div1Ref = useRef<HTMLDivElement>(null);
+  const div2Ref = useRef<HTMLDivElement>(null);
+  const div3Ref = useRef<HTMLDivElement>(null);
+  const div4Ref = useRef<HTMLDivElement>(null);
+  const div5Ref = useRef<HTMLDivElement>(null);
+  const div6Ref = useRef<HTMLDivElement>(null);
+  const div7Ref = useRef<HTMLDivElement>(null);
 
   return (
-    <section id="tech-stack" className="relative py-24 sm:py-32 overflow-hidden" ref={ref}>
-      <div className="absolute top-0 left-0 right-0 divider" />
-
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 mb-12">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4" style={{ fontFamily: "var(--font-display)" }}>
-            Công nghệ{" "}
-            <span className="text-gradient">chúng tôi sử dụng</span>
-          </h2>
-          <p className="text-muted text-sm max-w-lg mx-auto">
-            Luôn cập nhật công nghệ mới nhất để mang lại giải pháp tối ưu cho khách hàng.
-          </p>
-        </motion.div>
+    <div className="w-full max-w-4xl mx-auto mt-12 mb-8">
+      <div className="text-center mb-8">
+        <h3 className="text-3xl font-extrabold text-white mb-2">
+          Our Tech Stack
+        </h3>
+        <p className="text-gray-400">
+          Những công nghệ hiện đại được chúng tôi sử dụng
+        </p>
       </div>
-
-      {/* Marquee Row 1 */}
-      <div className="relative mb-4">
-        <div className="absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-background to-transparent z-10" />
-        <div className="absolute inset-y-0 right-0 w-40 bg-gradient-to-l from-background to-transparent z-10" />
-        <div className="flex animate-marquee">
-          {[...row1, ...row1].map((tech, i) => (
-            <div
-              key={`${tech}-${i}`}
-              className="flex-shrink-0 mx-2.5 px-7 py-4 rounded-xl bg-surface border border-border hover:border-primary/25 transition-all group"
-            >
-              <div className="text-sm font-bold whitespace-nowrap group-hover:text-primary-light transition-colors" style={{ fontFamily: "var(--font-display)" }}>
-                {tech}
-              </div>
-            </div>
-          ))}
+      <div
+        className="relative flex w-full max-w-[500px] mx-auto items-center justify-center overflow-hidden rounded-lg border border-white/10 dark:bg-neutral-800 bg-[#0a0a0a] lg:p-10 sm:p-4 p-4 md:shadow-xl"
+        ref={containerRef}
+      >
+        <div className="flex h-full w-full flex-col items-stretch justify-between gap-10">
+          <div className="flex flex-row items-center justify-between">
+            <Circle ref={div1Ref}>
+              <Icons.typescript />
+            </Circle>
+            <Circle ref={div5Ref} className="p-2">
+              <Icons.tailwindcss />
+            </Circle>
+          </div>
+          <div className="flex flex-row items-center justify-between">
+            <Circle ref={div2Ref} className="p-2">
+              <Icons.framer />
+            </Circle>
+            <Circle ref={div4Ref} className="h-16 w-16 p-3">
+              <Icons.logo />
+            </Circle>
+            <Circle ref={div6Ref} className="p-2">
+              <Icons.gsap />
+            </Circle>
+          </div>
+          <div className="flex flex-row items-center justify-between">
+            <Circle ref={div3Ref} className="p-2">
+              <Icons.nextjs />
+            </Circle>
+            <Circle ref={div7Ref} className="p-2">
+              <Icons.reactjs />
+            </Circle>
+          </div>
         </div>
-      </div>
 
-      {/* Marquee Row 2 */}
-      <div className="relative">
-        <div className="absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-background to-transparent z-10" />
-        <div className="absolute inset-y-0 right-0 w-40 bg-gradient-to-l from-background to-transparent z-10" />
-        <div className="flex animate-marquee" style={{ animationDirection: "reverse", animationDuration: "30s" }}>
-          {[...row2, ...row2].map((tech, i) => (
-            <div
-              key={`${tech}-${i}`}
-              className="flex-shrink-0 mx-2.5 px-7 py-4 rounded-xl bg-surface border border-border hover:border-accent/25 transition-all group"
-            >
-              <div className="text-sm font-bold whitespace-nowrap group-hover:text-accent-light transition-colors" style={{ fontFamily: "var(--font-display)" }}>
-                {tech}
-              </div>
-            </div>
-          ))}
-        </div>
+        <AnimatedBeam
+          containerRef={containerRef}
+          fromRef={div1Ref}
+          toRef={div4Ref}
+          curvature={-75}
+          endYOffset={-10}
+          dotted
+          gradientStartColor="#00ac47"
+          gradientStopColor="#ffba00"
+        />
+        <AnimatedBeam
+          containerRef={containerRef}
+          fromRef={div2Ref}
+          toRef={div4Ref}
+          dotted
+          gradientStartColor="#d948ae"
+          gradientStopColor="#5b60ff"
+        />
+        <AnimatedBeam
+          containerRef={containerRef}
+          fromRef={div3Ref}
+          toRef={div4Ref}
+          curvature={75}
+          endYOffset={10}
+          dotted
+        />
+        <AnimatedBeam
+          containerRef={containerRef}
+          fromRef={div5Ref}
+          toRef={div4Ref}
+          curvature={-75}
+          endYOffset={-10}
+          reverse
+          gradientStartColor="#48b0d9"
+          gradientStopColor="#67aeff"
+          dotted
+        />
+        <AnimatedBeam
+          containerRef={containerRef}
+          fromRef={div6Ref}
+          toRef={div4Ref}
+          reverse
+          dotted
+          gradientStartColor="#00ac47"
+          gradientStopColor="#4fcc5d"
+        />
+        <AnimatedBeam
+          containerRef={containerRef}
+          fromRef={div7Ref}
+          toRef={div4Ref}
+          curvature={75}
+          endYOffset={10}
+          reverse
+          dotted
+          gradientStartColor="#48b0d9"
+          gradientStopColor="#67aeff"
+        />
       </div>
-    </section>
+    </div>
   );
 }

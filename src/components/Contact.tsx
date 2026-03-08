@@ -44,7 +44,11 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-24 sm:py-32" ref={ref}>
+    <section
+      id="contact"
+      className="relative py-12 sm:py-16 overflow-hidden"
+      ref={ref}
+    >
       <div className="absolute top-0 left-0 right-0 divider" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-primary/4 rounded-full blur-[160px]" />
 
