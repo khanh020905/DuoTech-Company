@@ -70,7 +70,11 @@ export default function Portfolio() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="portfolio" className="relative py-24 sm:py-32" ref={ref}>
+    <section
+      id="portfolio"
+      className="relative py-8 sm:py-10 flex flex-col justify-center min-h-full"
+      ref={ref}
+    >
       <div className="absolute top-0 left-0 right-0 divider" />
 
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
@@ -79,7 +83,7 @@ export default function Portfolio() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16"
+          className="flex flex-col md:flex-row md:items-end md:justify-between gap-4 mb-8"
         >
           <div>
             <span className="pill mb-4">
@@ -87,20 +91,19 @@ export default function Portfolio() {
               PORTFOLIO
             </span>
             <h2
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-4"
+              className="text-2xl sm:text-3xl lg:text-4xl font-extrabold mt-3"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Dự án <span className="text-gradient">đã thực hiện</span>
             </h2>
           </div>
-          <p className="text-muted text-sm max-w-md leading-relaxed">
-            Những sản phẩm thực tế chúng tôi đã xây dựng và triển khai cho khách
-            hàng.
+          <p className="text-muted text-xs sm:text-sm max-w-sm leading-relaxed hidden sm:block">
+            Những sản phẩm thực tế chúng tôi đã xây dựng cho khách hàng.
           </p>
         </motion.div>
 
         {/* Bento Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-6 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-6 gap-3 sm:gap-4">
           {projects.map((p, i) => {
             // First project spans 4 cols, second spans 2, etc.
             const spanClass =
@@ -128,19 +131,19 @@ export default function Portfolio() {
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.02 }}
                   transition={{ duration: 0.2 }}
-                  className="group relative rounded-2xl bg-surface border border-border hover:border-primary/25 card-lift p-7 flex flex-col h-full"
+                  className="group relative rounded-2xl bg-surface border border-border hover:border-primary/25 card-lift p-5 sm:p-6 flex flex-col h-full"
                 >
-                  <div className="flex items-start justify-between mb-5">
+                  <div className="flex items-start justify-between mb-4">
                     <div
-                      className={`w-11 h-11 rounded-xl ${p.accentBg} flex items-center justify-center`}
+                      className={`w-10 h-10 rounded-xl ${p.accentBg} flex items-center justify-center`}
                     >
-                      <p.icon className={`w-5 h-5 ${p.accent}`} />
+                      <p.icon className={`w-4 h-4 ${p.accent}`} />
                     </div>
                     <ExternalLink className="w-4 h-4 text-muted/30 group-hover:text-foreground group-hover:-translate-y-0.5 group-hover:translate-x-0.5 transition-all" />
                   </div>
 
                   <h3
-                    className="text-lg font-bold mb-2 group-hover:text-primary-light transition-colors"
+                    className="text-base font-bold mb-1.5 group-hover:text-primary-light transition-colors"
                     style={{ fontFamily: "var(--font-display)" }}
                   >
                     {p.title}

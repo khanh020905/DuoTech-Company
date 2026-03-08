@@ -20,13 +20,6 @@ import {
   Phone,
 } from "lucide-react";
 
-const stats = [
-  { icon: TrendingUp, value: "100+", label: "Dự án hoàn thành", delay: 0 },
-  { icon: Users, value: "50+", label: "Khách hàng", delay: 0.08 },
-  { icon: Clock, value: "5+", label: "Năm kinh nghiệm", delay: 0.16 },
-  { icon: Award, value: "99.99%", label: "Tỷ lệ hài lòng", delay: 0.24 },
-];
-
 const features = [
   {
     icon: Zap,
@@ -78,50 +71,6 @@ const features = [
   },
 ];
 
-function ParallaxStatCard({
-  stat,
-  progress,
-}: {
-  stat: (typeof stats)[0];
-  progress: MotionValue<number>;
-}) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 40, scale: 0.95 }}
-      animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-      transition={{
-        duration: 0.6,
-        delay: stat.delay,
-        type: "spring",
-        stiffness: 100,
-      }}
-      style={{ y: progress }}
-      className="relative rounded-2xl bg-surface/80 border border-border p-6 sm:p-7 text-center group hover:border-primary/25 transition-all duration-400 hover:shadow-lg hover:shadow-primary/5 hover:scale-[1.04]"
-      aria-label={`${stat.value} ${stat.label}`}
-    >
-      {/* Background glow on hover */}
-      <div className="absolute inset-0 rounded-2xl bg-gradient-to-b from-primary/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-
-      <div className="relative z-10">
-        <stat.icon className="w-5 h-5 text-primary mx-auto mb-3 opacity-50 group-hover:opacity-80 transition-opacity" />
-        <div
-          className="text-3xl sm:text-4xl font-extrabold text-gradient mb-1.5"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          {stat.value}
-        </div>
-        <div className="text-[0.6rem] font-bold text-muted tracking-[0.12em] uppercase">
-          {stat.label}
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
 function ParallaxFeatureCard({
   feature,
   progressBg,
@@ -145,7 +94,7 @@ function ParallaxFeatureCard({
         type: "spring",
         stiffness: 80,
       }}
-      className={`group relative rounded-2xl bg-surface/80 border border-border ${feature.borderHover} p-7 sm:p-8 overflow-hidden transition-all duration-400 hover:shadow-xl hover:shadow-primary/8 hover:scale-[1.03]`}
+      className={`group relative rounded-2xl bg-surface/80 border border-border ${feature.borderHover} p-4 sm:p-5 overflow-hidden transition-all duration-400 hover:shadow-xl hover:shadow-primary/8 h-full`}
       style={{ willChange: "transform" }}
     >
       {/* Parallax background layer */}
@@ -159,11 +108,11 @@ function ParallaxFeatureCard({
 
       {/* Parallax content layer */}
       <motion.div style={{ y: progressContent }} className="relative z-10">
-        <div className="flex items-start justify-between mb-5">
+        <div className="flex items-start justify-between mb-3">
           <div
-            className={`w-12 h-12 rounded-xl ${feature.iconBg} border border-white/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
+            className={`w-8 h-8 rounded-xl ${feature.iconBg} border border-white/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
           >
-            <feature.icon className={`w-6 h-6 ${feature.iconColor}`} />
+            <feature.icon className={`w-4 h-4 ${feature.iconColor}`} />
           </div>
           <span
             className={`px-3 py-1 text-[0.55rem] font-extrabold tracking-[0.12em] uppercase rounded-full border ${feature.badgeColor}`}
@@ -173,12 +122,12 @@ function ParallaxFeatureCard({
         </div>
 
         <h3
-          className="text-lg font-bold mb-2 text-foreground group-hover:text-primary-light transition-colors"
+          className="text-base font-bold mb-1.5 text-foreground group-hover:text-primary-light transition-colors"
           style={{ fontFamily: "var(--font-display)" }}
         >
           {feature.title}
         </h3>
-        <p className="text-muted text-sm leading-relaxed">
+        <p className="text-muted text-[0.8rem] leading-snug">
           {feature.description}
         </p>
       </motion.div>
@@ -197,7 +146,6 @@ export default function WhyUs() {
   });
 
   // Parallax transforms — different speeds for depth
-  const yStatCards = useTransform(scrollYProgress, [0, 1], [40, -40]);
   const yFeatureBg = useTransform(scrollYProgress, [0, 1], [60, -100]);
   const yFeatureContent = useTransform(scrollYProgress, [0, 1], [20, -30]);
   const yBgOrb1 = useTransform(scrollYProgress, [0, 1], [0, -180]);
@@ -211,7 +159,7 @@ export default function WhyUs() {
   return (
     <section
       id="why-us"
-      className="relative py-24 sm:py-36 overflow-hidden"
+      className="relative py-4 sm:py-6 overflow-hidden flex flex-col justify-center min-h-full"
       ref={sectionRef}
       aria-label="Tại sao chọn DuoTechCompany"
     >
@@ -237,37 +185,26 @@ export default function WhyUs() {
           initial={{ opacity: 0, y: 40 }}
           animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          className="mb-16"
+          className="mb-5"
         >
           <span className="pill mb-4">
             <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
             TẠI SAO CHỌN CHÚNG TÔI
           </span>
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold mt-4 max-w-2xl"
+            className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-extrabold mt-2 max-w-2xl"
             style={{ fontFamily: "var(--font-display)" }}
           >
             Tại sao chọn <span className="text-gradient">DuoTechCompany?</span>
           </h2>
-          <p className="text-muted text-base mt-4 max-w-lg leading-relaxed">
+          <p className="text-muted text-xs sm:text-sm mt-3 max-w-lg leading-relaxed">
             Chúng tôi không chỉ code — chúng tôi là đối tác công nghệ đồng hành
             cùng sự phát triển bền vững của doanh nghiệp bạn.
           </p>
         </motion.div>
 
-        {/* Stats Row — parallax */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 mb-14">
-          {stats.map((stat) => (
-            <ParallaxStatCard
-              key={stat.label}
-              stat={stat}
-              progress={yStatCards}
-            />
-          ))}
-        </div>
-
         {/* Features Grid — parallax layers */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
           {features.map((feature) => (
             <ParallaxFeatureCard
               key={feature.title}
@@ -284,14 +221,11 @@ export default function WhyUs() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-16 text-center"
+          className="mt-6 text-center"
         >
-          <p className="text-muted text-sm mb-5">
-            Sẵn sàng hợp tác với đội ngũ chuyên gia?
-          </p>
           <a
             href="tel:0335111783"
-            className="inline-flex items-center gap-2.5 px-8 py-4 bg-primary text-background text-[0.7rem] font-bold tracking-[0.1em] uppercase rounded-full hover:bg-primary-light hover:shadow-xl hover:shadow-primary/25 transition-all duration-300 group"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-background text-[0.65rem] font-bold tracking-[0.1em] uppercase rounded-full hover:bg-primary-light hover:shadow-xl hover:shadow-primary/25 transition-all duration-300 group"
           >
             <Phone className="w-4 h-4" />
             LIÊN HỆ NGAY: 0335 111 783

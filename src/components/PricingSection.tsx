@@ -19,6 +19,7 @@ import {
   Zap,
 } from "lucide-react";
 import ScrollElement from "@/components/ui/scroll-animation";
+import TechStack from "@/components/TechStack";
 
 const plans = [
   {
@@ -124,7 +125,11 @@ export default function PricingSection() {
   const isInView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="pricing" className="relative py-24 sm:py-32" ref={ref}>
+    <section
+      id="pricing"
+      className="relative py-4 sm:py-6 flex flex-col justify-center min-h-full"
+      ref={ref}
+    >
       <div className="absolute top-0 left-0 right-0 divider" />
 
       {/* Background glow */}
@@ -136,14 +141,14 @@ export default function PricingSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-8"
+          className="text-center mb-4"
         >
           <span className="pill mb-4">
             <Sparkles className="w-3 h-3 text-primary" />
             BẢNG GIÁ WEBSITE
           </span>
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-4 mb-5"
+            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold mt-3 mb-4"
             style={{ fontFamily: "var(--font-display)" }}
           >
             Nhận Code Website{" "}
@@ -165,7 +170,7 @@ export default function PricingSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.15 }}
-          className="rounded-2xl bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 border border-primary/15 p-5 sm:p-6 mb-14 text-center"
+          className="rounded-xl bg-gradient-to-r from-primary/10 via-primary/5 to-accent/10 border border-primary/15 p-4 sm:p-5 mb-8 text-center"
         >
           <p
             className="text-base sm:text-lg font-bold"
@@ -176,14 +181,14 @@ export default function PricingSection() {
             + Tên miền + Bảo hành 12 tháng + Tích hợp{" "}
             <span className="text-accent-light">Chatbot AI</span> nếu yêu cầu
           </p>
-          <p className="text-muted text-sm mt-2">
+          <p className="text-muted text-[0.65rem] mt-1.5 hidden sm:block">
             Hơn <span className="text-foreground font-semibold">10+ dự án</span>{" "}
             đã hoàn thành thành công — Xem portfolio bên trên ↑
           </p>
         </motion.div>
 
         {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
           {plans.map((plan, i) => (
             <ScrollElement
               key={plan.name}
@@ -192,7 +197,7 @@ export default function PricingSection() {
               delay={0.2 + i * 0.1}
             >
               <div
-                className={`group relative rounded-2xl bg-surface border ${plan.accent} ${plan.accentHover} card-lift p-7 sm:p-8 flex flex-col h-full ${
+                className={`group relative rounded-2xl bg-surface border ${plan.accent} ${plan.accentHover} card-lift p-4 flex flex-col h-full ${
                   plan.popular ? "ring-1 ring-primary/30" : ""
                 }`}
               >
@@ -206,29 +211,31 @@ export default function PricingSection() {
                 )}
 
                 {/* Icon + Name */}
-                <div className="flex items-center gap-3 mb-5">
+                <div className="flex items-center gap-3 mb-4">
                   <div
-                    className={`w-11 h-11 rounded-xl ${plan.iconBg} flex items-center justify-center`}
+                    className={`w-8 h-8 rounded-xl ${plan.iconBg} flex items-center justify-center`}
                   >
-                    <plan.icon className={`w-5 h-5 ${plan.iconColor}`} />
+                    <plan.icon className={`w-4 h-4 ${plan.iconColor}`} />
                   </div>
                   <div>
                     <h3
-                      className="text-lg font-bold"
+                      className="text-xl font-bold leading-tight mb-1"
                       style={{ fontFamily: "var(--font-display)" }}
                     >
                       {plan.name}
                     </h3>
-                    <p className="text-[0.6rem] font-semibold text-muted tracking-wider uppercase">
+                    <p className="text-[0.65rem] font-semibold text-muted tracking-wider uppercase">
                       Giao trong {plan.delivery}
                     </p>
                   </div>
                 </div>
 
                 {/* Price */}
-                <div className="mb-5">
+                <div className="mb-4">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="text-xs text-muted font-medium">Từ</span>
+                    <span className="text-[0.65rem] text-muted font-medium">
+                      Từ
+                    </span>
                     <span
                       className="text-2xl sm:text-3xl font-extrabold text-gradient"
                       style={{ fontFamily: "var(--font-display)" }}
@@ -242,16 +249,18 @@ export default function PricingSection() {
                 </div>
 
                 {/* Description */}
-                <p className="text-muted text-sm leading-relaxed mb-6">
+                <p className="text-muted text-[0.8rem] leading-snug mb-3">
                   {plan.description}
                 </p>
 
                 {/* Features */}
-                <ul className="space-y-3 mb-8 flex-1">
+                <ul className="space-y-2 mb-4 flex-1">
                   {plan.features.map((f) => (
                     <li key={f} className="flex items-start gap-2.5">
                       <Check className="w-4 h-4 text-accent-light shrink-0 mt-0.5" />
-                      <span className="text-sm text-muted-light">{f}</span>
+                      <span className="text-sm text-muted-light leading-snug">
+                        {f}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -259,7 +268,7 @@ export default function PricingSection() {
                 {/* CTA button */}
                 <a
                   href="tel:0335111783"
-                  className={`w-full py-3.5 px-6 text-[0.7rem] font-bold tracking-[0.1em] uppercase rounded-full text-center transition-all duration-300 ${plan.btnClass} flex items-center justify-center gap-2`}
+                  className={`w-full py-3 px-4 text-[0.65rem] font-bold tracking-[0.1em] uppercase rounded-full text-center transition-all duration-300 ${plan.btnClass} flex items-center justify-center gap-2`}
                 >
                   <Phone className="w-3.5 h-3.5" />
                   LIÊN HỆ NGAY
@@ -269,12 +278,21 @@ export default function PricingSection() {
           ))}
         </div>
 
+        {/* Tech Stack Animated Beam */}
+        <ScrollElement
+          direction="up"
+          viewport={{ amount: 0.1, once: true }}
+          delay={0.2}
+        >
+          <TechStack />
+        </ScrollElement>
+
         {/* Highlights grid */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.5 }}
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-14"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-4"
         >
           {highlights.map((h) => (
             <div

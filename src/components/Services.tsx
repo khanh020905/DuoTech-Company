@@ -89,7 +89,7 @@ function ServiceCard({ service }: { service: (typeof services)[0] }) {
       <motion.div
         whileHover={{ scale: 1.02 }}
         transition={{ duration: 0.4, type: "spring", stiffness: 100 }}
-        className={`group relative rounded-3xl bg-white/[0.06] border border-white/[0.08] ${service.borderGlow} p-7 sm:p-8 overflow-hidden transition-colors duration-500 hover:bg-white/[0.1] h-full`}
+        className={`group relative rounded-3xl bg-white/[0.06] border border-white/[0.08] ${service.borderGlow} p-4 sm:p-5 overflow-hidden transition-colors duration-500 hover:bg-white/[0.1] h-full`}
         style={{ transform: "translateZ(0)" }}
       >
         {/* Card inner glow on hover */}
@@ -103,23 +103,25 @@ function ServiceCard({ service }: { service: (typeof services)[0] }) {
 
         <div className="relative z-10">
           {/* Top: Num + Icon + Arrow */}
-          <div className="flex items-start justify-between mb-6">
-            <div className="flex items-center gap-4">
+          <div className="flex items-start justify-between mb-3">
+            <div className="flex items-center gap-3">
               <div
-                className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${service.glowFrom} ${service.glowTo} p-[1px] ${service.iconGlow} transition-shadow duration-500`}
+                className={`w-10 h-10 rounded-2xl bg-gradient-to-br ${service.glowFrom} ${service.glowTo} p-[1px] ${service.iconGlow} transition-shadow duration-500`}
               >
                 <div className="w-full h-full rounded-2xl bg-black/60 flex items-center justify-center">
-                  <service.icon className="w-7 h-7 text-white" />
+                  <service.icon className="w-5 h-5 text-white" />
                 </div>
               </div>
               <div>
                 <h3
-                  className="text-lg font-bold text-white"
+                  className="text-base font-bold text-white mb-0.5"
                   style={{ fontFamily: "var(--font-display)" }}
                 >
                   {service.title}
                 </h3>
-                <p className="text-xs text-white/50">{service.subtitle}</p>
+                <p className="text-[0.65rem] text-white/50">
+                  {service.subtitle}
+                </p>
               </div>
             </div>
             <div className="w-10 h-10 rounded-full bg-white/[0.04] border border-white/[0.08] flex items-center justify-center group-hover:bg-white/[0.1] transition-colors duration-300">
@@ -134,12 +136,12 @@ function ServiceCard({ service }: { service: (typeof services)[0] }) {
           </div>
 
           {/* Description */}
-          <p className="text-white/55 text-sm leading-relaxed mb-6">
+          <p className="text-white/55 text-[0.8rem] leading-snug mb-3 max-w-[90%]">
             {service.description}
           </p>
 
           {/* Tags */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {service.features.map((f) => (
               <span
                 key={f}
@@ -163,7 +165,7 @@ export default function Services() {
   return (
     <section
       id="services"
-      className="relative py-28 sm:py-36 overflow-hidden"
+      className="relative py-4 lg:py-6 overflow-hidden min-h-full flex flex-col justify-center"
       ref={sectionRef}
       style={{ transform: "translateZ(0)" }}
     >
@@ -205,7 +207,7 @@ export default function Services() {
           initial={{ opacity: 0, y: 40 }}
           animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7 }}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-16"
+          className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-6"
         >
           <div>
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/[0.1] text-[0.65rem] font-bold tracking-[0.15em] text-white/70 uppercase mb-5">
@@ -213,7 +215,7 @@ export default function Services() {
               DỊCH VỤ CỦA CHÚNG TÔI
             </span>
             <h2
-              className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold"
+              className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-extrabold"
               style={{ fontFamily: "var(--font-display)" }}
             >
               <span className="text-white">Giải pháp </span>
@@ -230,14 +232,14 @@ export default function Services() {
               <span className="text-white"> cho doanh nghiệp</span>
             </h2>
           </div>
-          <p className="text-white/50 text-sm max-w-md leading-relaxed">
+          <p className="text-white/50 text-xs sm:text-sm max-w-sm leading-relaxed hidden sm:block">
             Từ AI thông minh đến Automation mạnh mẽ — chúng tôi cung cấp mọi thứ
-            bạn cần để số hóa, tối ưu hóa và dẫn đầu kinh doanh.
+            bạn cần để số hóa.
           </p>
         </motion.div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
           {services.map((s) => (
             <ServiceCard key={s.num} service={s} />
           ))}

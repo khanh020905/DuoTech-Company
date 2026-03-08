@@ -11,6 +11,7 @@ interface ScrollElementProps {
   direction?: Direction;
   viewport?: {
     amount?: "some" | "all" | number;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     margin?: any;
     once?: boolean;
   };

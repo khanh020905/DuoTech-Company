@@ -32,7 +32,7 @@ export default function Navbar() {
       }`}
     >
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between relative">
           {/* Logo */}
           <a href="#" className="flex items-center gap-2.5 group">
             <img
@@ -49,7 +49,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-1">
+          <nav className="hidden lg:flex absolute left-1/2 -translate-x-1/2 items-center gap-1">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -62,14 +62,8 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* CTA + Toggle */}
+          {/* Toggle */}
           <div className="flex items-center gap-3">
-            <a
-              href="#contact"
-              className="hidden sm:inline-flex px-5 py-2.5 text-[0.7rem] font-bold tracking-[0.1em] text-background bg-primary rounded-full hover:bg-primary-light transition-all duration-300 hover:shadow-lg hover:shadow-primary/25"
-            >
-              BẮT ĐẦU NGAY
-            </a>
             <button
               onClick={() => setOpen(!open)}
               className="lg:hidden p-2 text-foreground"
@@ -101,13 +95,6 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="mt-2 px-5 py-3 text-[0.7rem] font-bold tracking-[0.1em] text-background bg-primary rounded-xl text-center"
-              >
-                BẮT ĐẦU NGAY
-              </a>
             </nav>
           </motion.div>
         )}

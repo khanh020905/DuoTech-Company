@@ -34,7 +34,6 @@ body {
     system-ui,
     -apple-system,
     sans-serif;
-  overflow-x: hidden;
 }
 
 /* Scrollbar */
@@ -123,14 +122,7 @@ body {
   perspective: 1000px;
   position: relative;
   will-change: transform;
-  contain: layout style paint;
-  -webkit-box-reflect: below -280px
-    linear-gradient(
-      to bottom,
-      transparent 10%,
-      rgba(255, 255, 255, 0.45) 25%,
-      transparent 55%
-    );
+  contain: layout style;
 }
 
 .scene::after {
@@ -172,14 +164,18 @@ body {
   transform-style: preserve-3d;
 }
 
+/* Make reflection faces transparent so the black box doesn't obscure the background */
+.reflection-cube .cube__face {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
 /* Disable expensive backdrop-filter on mobile for smooth scrolling */
 @media (max-width: 1023px) {
   .cube__face {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-  }
-  .scene {
-    -webkit-box-reflect: none;
   }
 }
 

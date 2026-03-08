@@ -80,14 +80,14 @@ function TestimonialCard({ t, i }: { t: (typeof testimonials)[0]; i: number }) {
       delay={0.1 + (i % 4) * 0.1}
     >
       <div
-        className="flex-shrink-0 w-[340px] sm:w-[380px] mx-3 rounded-2xl bg-surface border border-border hover:border-primary/25 p-7 flex flex-col transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/8 group"
+        className="flex-shrink-0 w-[280px] sm:w-[320px] mx-2 rounded-2xl bg-surface border border-border hover:border-primary/25 p-4 flex flex-col transition-all duration-300 hover:scale-[1.03] hover:shadow-lg hover:shadow-primary/8 group"
         style={{ willChange: "transform" }}
       >
         {/* Quote */}
-        <Quote className="w-7 h-7 text-primary/25 mb-4 group-hover:text-primary/40 transition-colors" />
+        <Quote className="w-5 h-5 text-primary/25 mb-3 group-hover:text-primary/40 transition-colors" />
 
         {/* Stars */}
-        <div className="flex gap-0.5 mb-4">
+        <div className="flex gap-0.5 mb-2">
           {[...Array(5)].map((_, j) => (
             <Star
               key={j}
@@ -97,12 +97,12 @@ function TestimonialCard({ t, i }: { t: (typeof testimonials)[0]; i: number }) {
         </div>
 
         {/* Content */}
-        <p className="text-muted text-sm leading-relaxed mb-6 flex-1 italic">
+        <p className="text-muted text-[0.8rem] leading-snug mb-3 flex-1 italic">
           &quot;{t.content}&quot;
         </p>
 
         {/* Author */}
-        <div className="flex items-center gap-3 pt-5 border-t border-border">
+        <div className="flex items-center gap-2 pt-3 border-t border-border">
           <div
             className={`w-10 h-10 rounded-full bg-gradient-to-br ${t.gradient} flex items-center justify-center text-[0.5rem] font-extrabold text-white shadow-md`}
           >
@@ -125,7 +125,7 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="relative py-24 sm:py-32 overflow-hidden"
+      className="relative py-4 sm:py-6 min-h-full flex flex-col justify-center"
       ref={ref}
       aria-label="Đánh giá từ khách hàng"
     >
@@ -135,12 +135,12 @@ export default function Testimonials() {
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-primary/4 rounded-full blur-[150px] pointer-events-none" />
 
       {/* Header */}
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 mb-14">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 mb-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="flex flex-col md:flex-row md:items-end md:justify-between gap-6"
+          className="flex flex-col md:flex-row md:items-end md:justify-between gap-3"
         >
           <div>
             <span className="pill mb-4">
@@ -148,13 +148,13 @@ export default function Testimonials() {
               ĐÁNH GIÁ TỪ KHÁCH HÀNG
             </span>
             <h2
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-4"
+              className="text-xl sm:text-2xl lg:text-3xl font-extrabold mt-2"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Khách hàng <span className="text-gradient">nói gì?</span>
             </h2>
           </div>
-          <p className="text-muted text-sm max-w-md leading-relaxed">
+          <p className="text-muted text-xs max-w-sm leading-relaxed hidden sm:block">
             Hơn{" "}
             <span className="text-foreground font-semibold">
               50+ khách hàng
@@ -203,9 +203,9 @@ export default function Testimonials() {
         initial={{ opacity: 0, y: 20 }}
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         transition={{ duration: 0.5, delay: 0.4 }}
-        className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 mt-14 text-center"
+        className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 mt-6 text-center"
       >
-        <p className="text-muted text-sm mb-5">
+        <p className="text-muted text-xs mb-3">
           Bạn muốn trở thành khách hàng tiếp theo?
         </p>
         <a
