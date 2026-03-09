@@ -197,25 +197,6 @@ export default function Testimonials() {
           ))}
         </div>
       </div>
-
-      {/* Bottom CTA */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={isInView ? { opacity: 1, y: 0 } : {}}
-        transition={{ duration: 0.5, delay: 0.4 }}
-        className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 mt-6 text-center"
-      >
-        <p className="text-muted text-xs mb-3">
-          Bạn muốn trở thành khách hàng tiếp theo?
-        </p>
-        <a
-          href="tel:0335111783"
-          className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-primary text-background text-[0.7rem] font-bold tracking-[0.1em] uppercase rounded-full hover:bg-primary-light hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 group"
-        >
-          <Phone className="w-4 h-4" />
-          LIÊN HỆ NGAY: 0335 111 783
-        </a>
-      </motion.div>
     </section>
   );
 }

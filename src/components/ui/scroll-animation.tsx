@@ -26,26 +26,27 @@ export default function ScrollElement({
   delay = 0,
 }: ScrollElementProps) {
   const ref = useRef<HTMLDivElement>(null);
-  // Default to running once so it doesn't constantly re-animate when scrolling up/down
   const isInView = useInView(ref, {
     once: viewport.once !== false,
     amount: viewport.amount ?? 0.2,
     margin: viewport.margin ?? "0px",
   });
 
+  const offset = 30; // Reduced from 50 for subtler, faster reveals
+
   const variants: Variants = {
     hidden: {
       opacity: 0,
-      x: direction === "left" ? -50 : direction === "right" ? 50 : 0,
-      y: direction === "up" ? 50 : direction === "down" ? -50 : 0,
+      x: direction === "left" ? -offset : direction === "right" ? offset : 0,
+      y: direction === "up" ? offset : direction === "down" ? -offset : 0,
     },
     visible: {
       opacity: 1,
       x: 0,
       y: 0,
       transition: {
-        duration: 0.8,
-        ease: [0.16, 1, 0.3, 1], // Custom smooth easing
+        duration: 0.6, // Reduced from 0.8 for snappier feel
+        ease: [0.25, 0.1, 0.25, 1], // Smoother cubic-bezier
         delay: delay,
       },
     },
@@ -58,6 +59,10 @@ export default function ScrollElement({
       animate={isInView ? "visible" : "hidden"}
       variants={variants}
       className={className}
+      style={{
+        willChange: "transform, opacity",
+        transform: "translateZ(0)", // Force GPU layer
+      }}
     >
       {children}
     </motion.div>

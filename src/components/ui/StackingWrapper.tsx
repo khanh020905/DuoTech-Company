@@ -1,8 +1,13 @@
 "use client";
 
-import { useScroll, useTransform, motion } from "framer-motion";
-
-import React, { useRef, ReactNode } from "react";
+import React, { useRef, useEffect, useState, ReactNode } from "react";
+import {
+  useScroll,
+  useTransform,
+  motion,
+  useSpring,
+  MotionValue,
+} from "framer-motion";
 
 interface StackingWrapperProps {
   children: ReactNode[];
@@ -11,18 +16,17 @@ interface StackingWrapperProps {
 export default function StackingWrapper({ children }: StackingWrapperProps) {
   const container = useRef<HTMLDivElement>(null);
 
-  // Track scroll progress across the entire wrapper of sections
   const { scrollYProgress } = useScroll({
     target: container,
     offset: ["start start", "end end"],
   });
 
+  const totalChildren = React.Children.count(children);
+
   return (
     <div ref={container} className="relative w-full bg-background">
       {React.Children.map(children, (child, i) => {
-        // Calculate scale per snippet: 1 - (total - index) * 0.05
-        const totalChildren = React.Children.count(children);
-        const targetScale = 1 - (totalChildren - i) * 0.05;
+        const targetScale = 1 - (totalChildren - i) * 0.04;
         const rangeStart = i * (1 / totalChildren);
         const rangeEnd = 1;
 
@@ -46,10 +50,10 @@ export default function StackingWrapper({ children }: StackingWrapperProps) {
 interface StackCardProps {
   i: number;
   children: ReactNode;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  progress: any;
+  progress: MotionValue<number>;
   range: [number, number];
   targetScale: number;
+  isLast?: boolean;
 }
 
 function StackCard({
@@ -59,10 +63,60 @@ function StackCard({
   range,
   targetScale,
   isLast,
-}: StackCardProps & { isLast?: boolean }) {
-  // Compute the scale based on the parent's scroll progress over this section's range
-  const scale = useTransform(progress, range, [1, targetScale]);
+}: StackCardProps) {
+  const rawScale = useTransform(progress, range, [1, targetScale]);
+  const innerRef = useRef<HTMLDivElement>(null);
+  const [hasOverflow, setHasOverflow] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(true); // Assume desktop initially
 
+  // Detect screen size for responsive behavior
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1024px)");
+    setIsDesktop(media.matches);
+    const listener = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    media.addEventListener("change", listener);
+    return () => media.removeEventListener("change", listener);
+  }, []);
+
+  // Spring-smoothed scale for buttery stacking transitions
+  const scale = useSpring(rawScale, {
+    stiffness: 200,
+    damping: 40,
+    mass: 0.5,
+    restDelta: 0.0001,
+  });
+
+  // Detect if content overflows the card container (only relevant on desktop)
+  useEffect(() => {
+    if (!isDesktop) return; // Not needed on mobile since it's normal flow
+
+    const el = innerRef.current;
+    if (!el) return;
+
+    const check = () => {
+      setHasOverflow(el.scrollHeight > el.clientHeight + 5);
+    };
+
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isDesktop]);
+
+  if (!isDesktop) {
+    // Mobile/Tablet Layout: Normal document flow, no sticky, no expensive stacking shadows
+    return (
+      <div className="w-full flex items-start justify-center pt-6 pb-6 px-4">
+        <div className="w-full relative mx-auto bg-[#0a0f1c] border border-white/5 rounded-[24px] overflow-hidden z-10">
+          <div className="w-full h-full relative overflow-visible">
+            {children}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Desktop Layout: Stacking cards
   return (
     <div
       className={`h-[100vh] w-full flex items-start justify-center pt-8 ${
@@ -74,9 +128,15 @@ function StackCard({
           scale,
           top: `calc(10vh + ${i * 30}px)`,
         }}
-        className="relative w-[95vw] sm:w-[calc(100vw-4rem)] lg:w-[calc(100vw-6rem)] xl:max-w-[1400px] h-[85vh] mx-auto origin-top bg-[#0a0f1c] border border-white/10 shadow-[0_-20px_60px_rgba(0,0,0,0.8)] rounded-[30px] sm:rounded-[40px] overflow-hidden z-10"
+        className="relative w-[calc(100vw-6rem)] xl:max-w-[1400px] h-[85vh] mx-auto origin-top bg-[#0a0f1c] border border-white/10 shadow-[0_-20px_60px_rgba(0,0,0,0.8)] rounded-[40px] overflow-hidden z-10 will-change-transform"
+        initial={false}
       >
-        <div className="w-full h-full overflow-y-auto custom-scrollbar relative">
+        <div
+          ref={innerRef}
+          className={`w-full h-full relative ${
+            hasOverflow ? "overflow-y-auto custom-scrollbar" : "overflow-clip"
+          }`}
+        >
           {children}
         </div>
       </motion.div>

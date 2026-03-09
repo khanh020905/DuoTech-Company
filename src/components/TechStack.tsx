@@ -26,7 +26,7 @@ export default function TechStack() {
         </p>
       </div>
       <div
-        className="relative flex w-full max-w-[500px] mx-auto items-center justify-center overflow-hidden rounded-lg border border-white/10 dark:bg-neutral-800 bg-[#0a0a0a] lg:p-10 sm:p-4 p-4 md:shadow-xl"
+        className="relative flex w-full max-w-[500px] mx-auto items-center justify-center overflow-hidden rounded-lg border border-white/10 dark:bg-neutral-800 bg-[#0a0a0a] p-8 sm:p-10 lg:p-12 md:shadow-xl"
         ref={containerRef}
       >
         <div className="flex h-full w-full flex-col items-stretch justify-between gap-10">
@@ -42,7 +42,7 @@ export default function TechStack() {
             <Circle ref={div2Ref} className="p-2">
               <Icons.framer />
             </Circle>
-            <Circle ref={div4Ref} className="h-16 w-16 p-3">
+            <Circle ref={div4Ref} className="h-16 w-16 p-2">
               <Icons.logo />
             </Circle>
             <Circle ref={div6Ref} className="p-2">
