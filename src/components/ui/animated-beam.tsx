@@ -43,11 +43,19 @@ export const Icons = {
   ),
   framer: () => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="Docker" className="w-[80%] h-[80%] object-contain" />
+    <img
+      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"
+      alt="Docker"
+      className="w-[80%] h-[80%] object-contain"
+    />
   ),
   logo: () => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/duotech-logo.png" alt="DuoTech Logo" className="w-[125%] h-[125%] object-contain scale-[1.25] drop-shadow-md" />
+    <img
+      src="/duotech-logo.png"
+      alt="DuoTech Logo"
+      className="w-full h-full object-contain scale-110 drop-shadow-md"
+    />
   ),
   typescript: () => (
     <svg
@@ -108,7 +116,11 @@ export const Icons = {
   ),
   gsap: () => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="Java" className="w-[80%] h-[80%] object-contain scale-110" />
+    <img
+      src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
+      alt="Java"
+      className="w-[80%] h-[80%] object-contain scale-110"
+    />
   ),
   reactjs: () => (
     <svg

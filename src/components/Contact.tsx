@@ -46,34 +46,34 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative py-12 sm:py-16 overflow-hidden"
+      className="relative py-4 sm:py-6 overflow-hidden flex flex-col justify-center min-h-full"
       ref={ref}
     >
       <div className="absolute top-0 left-0 right-0 divider" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-primary/4 rounded-full blur-[160px]" />
 
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
-        {/* Header */}
+      <div className="max-w-[1400px] w-full mx-auto px-5 sm:px-8 lg:px-12 relative z-10 flex-col flex justify-center">
+        {/* Header — compact */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-4 sm:mb-6"
         >
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4"
+            className="text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-1.5"
             style={{ fontFamily: "var(--font-display)" }}
           >
             Sẵn sàng <span className="text-gradient">nâng tầm</span> doanh
             nghiệp?
           </h2>
-          <p className="text-muted text-sm max-w-lg mx-auto">
+          <p className="text-muted text-[0.8rem] max-w-lg mx-auto">
             Để lại thông tin, chúng tôi sẽ liên hệ tư vấn miễn phí trong vòng 24
             giờ.
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-4 lg:gap-6">
           {/* Form */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
@@ -83,13 +83,13 @@ export default function Contact() {
           >
             <form
               onSubmit={handleSubmit}
-              className="rounded-2xl bg-surface border border-border p-8 sm:p-10"
+              className="rounded-2xl bg-surface border border-border p-5 sm:p-6"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-3 sm:mb-4">
                 <div>
                   <label
                     htmlFor="name"
-                    className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2"
+                    className="block text-[0.65rem] font-bold tracking-wider text-muted-light uppercase mb-1.5"
                   >
                     Họ và tên <span className="text-primary">*</span>
                   </label>
@@ -100,13 +100,13 @@ export default function Contact() {
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
                     placeholder="Nguyễn Văn A"
-                    className="w-full px-4 py-3 rounded-xl bg-surface-light border border-border focus:border-primary focus:ring-1 focus:ring-primary/50 text-foreground placeholder:text-muted/40 transition-all outline-none text-sm"
+                    className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-border focus:border-primary focus:ring-1 focus:ring-primary/50 text-foreground placeholder:text-muted/40 transition-all outline-none text-sm"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="contact-info"
-                    className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2"
+                    className="block text-[0.65rem] font-bold tracking-wider text-muted-light uppercase mb-1.5"
                   >
                     Email / Zalo / SĐT <span className="text-primary">*</span>
                   </label>
@@ -119,15 +119,15 @@ export default function Contact() {
                       setForm({ ...form, contact: e.target.value })
                     }
                     placeholder="email@example.com"
-                    className="w-full px-4 py-3 rounded-xl bg-surface-light border border-border focus:border-primary focus:ring-1 focus:ring-primary/50 text-foreground placeholder:text-muted/40 transition-all outline-none text-sm"
+                    className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-border focus:border-primary focus:ring-1 focus:ring-primary/50 text-foreground placeholder:text-muted/40 transition-all outline-none text-sm"
                   />
                 </div>
               </div>
 
-              <div className="mb-5">
+              <div className="mb-3 sm:mb-4">
                 <label
                   htmlFor="service"
-                  className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2"
+                  className="block text-[0.65rem] font-bold tracking-wider text-muted-light uppercase mb-1.5"
                 >
                   Dịch vụ quan tâm
                 </label>
@@ -137,7 +137,7 @@ export default function Contact() {
                   onChange={(e) =>
                     setForm({ ...form, service: e.target.value })
                   }
-                  className="w-full px-4 py-3 rounded-xl bg-surface-light border border-border focus:border-primary focus:ring-1 focus:ring-primary/50 text-foreground transition-all outline-none text-sm appearance-none cursor-pointer"
+                  className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-border focus:border-primary focus:ring-1 focus:ring-primary/50 text-foreground transition-all outline-none text-sm appearance-none cursor-pointer"
                 >
                   <option value="">— Chọn dịch vụ —</option>
                   {serviceOptions.map((o) => (
@@ -148,43 +148,43 @@ export default function Contact() {
                 </select>
               </div>
 
-              <div className="mb-6">
+              <div className="mb-4 sm:mb-5">
                 <label
                   htmlFor="message"
-                  className="block text-[0.7rem] font-bold tracking-wider text-muted-light uppercase mb-2"
+                  className="block text-[0.65rem] font-bold tracking-wider text-muted-light uppercase mb-1.5"
                 >
                   Tin nhắn
                 </label>
                 <textarea
                   id="message"
-                  rows={4}
+                  rows={2}
                   value={form.message}
                   onChange={(e) =>
                     setForm({ ...form, message: e.target.value })
                   }
                   placeholder="Mô tả ngắn về nhu cầu..."
-                  className="w-full px-4 py-3 rounded-xl bg-surface-light border border-border focus:border-primary focus:ring-1 focus:ring-primary/50 text-foreground placeholder:text-muted/40 transition-all outline-none text-sm resize-none"
+                  className="w-full px-3 py-2.5 rounded-xl bg-surface-light border border-border focus:border-primary focus:ring-1 focus:ring-primary/50 text-foreground placeholder:text-muted/40 transition-all outline-none text-sm resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={state !== "idle"}
-                className="w-full sm:w-auto px-8 py-4 bg-primary text-background text-[0.7rem] font-bold tracking-[0.1em] uppercase rounded-full hover:bg-primary-light hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2 justify-center"
+                className="w-full sm:w-auto px-6 py-3 bg-primary text-background text-[0.65rem] font-bold tracking-[0.1em] uppercase rounded-full hover:bg-primary-light hover:shadow-lg hover:shadow-primary/25 transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed flex items-center gap-2 justify-center"
               >
                 {state === "idle" && (
                   <>
-                    GỬI YÊU CẦU TƯ VẤN <Send className="w-4 h-4" />
+                    GỬI YÊU CẦU TƯ VẤN <Send className="w-3.5 h-3.5" />
                   </>
                 )}
                 {state === "sending" && (
                   <>
-                    ĐANG GỬI... <Loader2 className="w-4 h-4 animate-spin" />
+                    ĐANG GỬI... <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   </>
                 )}
                 {state === "sent" && (
                   <>
-                    ĐÃ GỬI THÀNH CÔNG <CheckCircle2 className="w-4 h-4" />
+                    ĐÃ GỬI THÀNH CÔNG <CheckCircle2 className="w-3.5 h-3.5" />
                   </>
                 )}
               </button>
@@ -196,16 +196,16 @@ export default function Contact() {
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
-            className="lg:col-span-2 flex flex-col gap-5"
+            className="lg:col-span-2 flex flex-col gap-3 lg:gap-4"
           >
-            <div className="rounded-2xl bg-surface border border-border p-8">
+            <div className="rounded-2xl bg-surface border border-border p-5 sm:p-6">
               <h3
-                className="text-base font-bold mb-6"
+                className="text-sm font-bold mb-3 sm:mb-4"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 Liên hệ nhanh — Trần Văn Thuần
               </h3>
-              <div className="space-y-5">
+              <div className="space-y-2.5 sm:space-y-3">
                 {[
                   {
                     icon: Mail,
@@ -245,18 +245,18 @@ export default function Contact() {
                         ? "noopener noreferrer"
                         : undefined
                     }
-                    className="flex items-center gap-4 group"
+                    className="flex items-center gap-3 group"
                   >
                     <div
-                      className={`w-10 h-10 rounded-xl ${c.color} flex items-center justify-center`}
+                      className={`w-8 h-8 rounded-lg ${c.color} flex items-center justify-center shrink-0`}
                     >
-                      <c.icon className="w-4.5 h-4.5" />
+                      <c.icon className="w-3.5 h-3.5" />
                     </div>
                     <div>
-                      <div className="text-[0.6rem] font-bold text-muted uppercase tracking-wider">
+                      <div className="text-[0.55rem] font-bold text-muted uppercase tracking-wider">
                         {c.label}
                       </div>
-                      <div className="text-sm font-semibold group-hover:text-primary-light transition-colors">
+                      <div className="text-xs font-semibold group-hover:text-primary-light transition-colors">
                         {c.value}
                       </div>
                     </div>
@@ -265,32 +265,32 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="rounded-2xl bg-gradient-to-br from-primary/12 to-accent/8 border border-primary/15 p-8">
+            <div className="rounded-2xl bg-gradient-to-br from-primary/12 to-accent/8 border border-primary/15 p-5 sm:p-6">
               <h3
-                className="text-base font-bold mb-3"
+                className="text-sm font-bold mb-2"
                 style={{ fontFamily: "var(--font-display)" }}
               >
                 Cần tư vấn ngay?
               </h3>
-              <p className="text-sm text-muted leading-relaxed mb-5">
-                Gọi hoặc nhắn Zalo trực tiếp cho Thuần — phản hồi trong 30 phút.
+              <p className="text-xs text-muted leading-snug mb-3 sm:mb-4">
+                Gọi hoặc nhắn Zalo trực tiếp — phản hồi trong 30 phút.
               </p>
-              <div className="flex flex-col gap-3">
+              <div className="flex flex-col gap-2">
                 <a
                   href="tel:0335111783"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-foreground text-background text-[0.7rem] font-bold tracking-[0.08em] uppercase rounded-full hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-foreground text-background text-[0.65rem] font-bold tracking-[0.08em] uppercase rounded-full hover:opacity-90 transition-opacity"
                 >
-                  GỌI NGAY: 0335 111 783
-                  <Phone className="w-4 h-4" />
+                  GỌI: 0335 111 783
+                  <Phone className="w-3.5 h-3.5" />
                 </a>
                 <a
                   href="https://zalo.me/0335111783"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-primary/15 text-primary-light text-[0.7rem] font-bold tracking-[0.08em] uppercase rounded-full hover:bg-primary/25 transition-colors"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-primary/15 text-primary-light text-[0.65rem] font-bold tracking-[0.08em] uppercase rounded-full hover:bg-primary/25 transition-colors"
                 >
                   CHAT QUA ZALO
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>

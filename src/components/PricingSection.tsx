@@ -19,7 +19,6 @@ import {
   Zap,
 } from "lucide-react";
 import ScrollElement from "@/components/ui/scroll-animation";
-import TechStack from "@/components/TechStack";
 
 const plans = [
   {
@@ -154,15 +153,6 @@ export default function PricingSection() {
             Nhận Code Website{" "}
             <span className="text-gradient">Theo Yêu Cầu</span>
           </h2>
-          <p className="text-muted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            Bạn cần website chuyên nghiệp nhưng ngân sách hạn chế?{" "}
-            <span className="text-foreground font-semibold">
-              DuoTechCompany
-            </span>{" "}
-            nhận code web trọn gói giá tốt nhất —{" "}
-            <span className="text-primary-light font-semibold">từ 2 triệu</span>{" "}
-            đã có web đẹp, nhanh, chuẩn SEO!
-          </p>
         </motion.div>
 
         {/* Highlight banner */}
@@ -277,15 +267,6 @@ export default function PricingSection() {
             </ScrollElement>
           ))}
         </div>
-
-        {/* Tech Stack Animated Beam */}
-        <ScrollElement
-          direction="up"
-          viewport={{ amount: 0.1, once: true }}
-          delay={0.2}
-        >
-          <TechStack />
-        </ScrollElement>
 
         {/* Highlights grid */}
         <motion.div

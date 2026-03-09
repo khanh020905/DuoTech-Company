@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
@@ -15,7 +14,6 @@ import StackingWrapper from "@/components/ui/StackingWrapper";
 export default function Home() {
   return (
     <main className="relative">
-      {/* Spotlight Cursor removed */}
       <Navbar />
       <Hero />
       <StackingWrapper>
