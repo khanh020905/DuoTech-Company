@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { RandomizedTextEffect } from "@/components/ui/text-randomized";
 import { LiquidDiscoverButton } from "@/components/ui/liquid-button";
+import FloatingLines from "./FloatingLines";
 
 const CubeFaces = () => (
   <>
@@ -168,7 +169,10 @@ const CubeFaces = () => (
 export default function Hero() {
   const cubeRef = useRef<HTMLDivElement>(null);
   const reflectionRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const requestRef = useRef<number>(0);
+  const isVisible = useRef(true);
+  const lastTimeRef = useRef<number>(0);
 
   // Rotation state
   const rotation = useRef({ x: 0, y: 0, z: 0 });
@@ -201,16 +205,25 @@ export default function Hero() {
       })),
     );
 
-    const animate = () => {
-      if (!isHovering.current) {
-        // Auto rotate slowly
-        rotation.current.x += 0.2;
-        rotation.current.y += 0.3;
-        rotation.current.z += 0.1;
+    const animate = (time: DOMHighResTimeStamp) => {
+      if (!isVisible.current) {
+        // Stop requesting frames if not visible
+        return;
       }
 
-      if (cubeRef.current) {
-        cubeRef.current.style.transform = `rotateX(${rotation.current.x}deg) rotateY(${rotation.current.y}deg) rotateZ(${rotation.current.z}deg)`;
+      if (!lastTimeRef.current) lastTimeRef.current = time;
+      const deltaTime = time - lastTimeRef.current;
+      lastTimeRef.current = time;
+
+      // Calculate how many 60fps frames this time spans (16.666ms per frame)
+      // Cap at 3 frames max to avoid huge single jumps
+      const timeScale = Math.min(deltaTime / 16.666, 3);
+
+      if (!isHovering.current) {
+        // Auto rotate based on consistent time intervals
+        rotation.current.x += 0.2 * timeScale;
+        rotation.current.y += 0.3 * timeScale;
+        rotation.current.z += 0.1 * timeScale;
       }
 
       if (cubeRef.current) {
@@ -224,9 +237,41 @@ export default function Hero() {
       requestRef.current = requestAnimationFrame(animate);
     };
 
-    requestRef.current = requestAnimationFrame(animate);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isVisible.current = entry.isIntersecting;
+          if (entry.isIntersecting) {
+            // Resume animation if not running
+            if (!requestRef.current) {
+              lastTimeRef.current = 0; // Reset time to avoid jump on resume
+              requestRef.current = requestAnimationFrame(animate);
+            }
+          } else {
+            // Pause animation
+            if (requestRef.current) {
+              cancelAnimationFrame(requestRef.current);
+              requestRef.current = 0;
+            }
+          }
+        });
+      },
+      { threshold: 0 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    } else {
+      // Fallback if ref is not attached for some reason
+      requestRef.current = requestAnimationFrame(animate);
+    }
+
     return () => {
-      if (requestRef.current) cancelAnimationFrame(requestRef.current);
+      if (requestRef.current) {
+        cancelAnimationFrame(requestRef.current);
+        requestRef.current = 0;
+      }
+      observer.disconnect();
     };
   }, []);
 
@@ -290,10 +335,26 @@ export default function Hero() {
   return (
     <section
       id="hero"
+      ref={sectionRef}
       className="relative min-h-screen w-full bg-[#020b14] overflow-hidden flex flex-col justify-end"
     >
+      {/* --- FLOATING LINES BACKGROUND --- */}
+      <div className="absolute inset-0 z-0">
+        <FloatingLines
+          linesGradient={["#47b2f5", "#2F4BC0", "#4764f5"]}
+          animationSpeed={1.2}
+          interactive={false}
+          bendRadius={5}
+          bendStrength={-0.5}
+          mouseDamping={0.05}
+          parallax={true}
+          parallaxStrength={0.2}
+          mixBlendMode="normal"
+        />
+      </div>
+
       {/* --- BACKGROUND METEORS / STARS --- */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <div className="absolute inset-0 z-[1] pointer-events-none overflow-hidden">
         {mounted &&
           stars.map((star, i) => (
             <div
@@ -314,17 +375,6 @@ export default function Hero() {
       {/* --- 3D ROTATING CUBE --- */}
       {/* Added pointer events to make the scene interactive, and z-30 so it renders in front of the bottom mask if it overlaps */}
       <div className="absolute inset-0 flex items-center justify-center z-10 lg:z-30 pb-[25vh] sm:pb-48 lg:pb-24 pointer-events-none perspective-[1000px]">
-        {/* Solid Ground Plane for Reflection */}
-        <div
-          className="absolute bottom-[20%] w-[150vw] h-[150vw] max-w-[1200px] max-h-[1200px] rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle at center, rgba(14, 165, 233, 0.15) 0%, rgba(14, 165, 233, 0.05) 30%, transparent 60%)",
-            transform: "translateY(50%) rotateX(80deg)",
-            pointerEvents: "none",
-            zIndex: 0,
-          }}
-        />
 
         <div
           className="scene shrink-0 scale-[0.45] min-[400px]:scale-50 sm:scale-75 lg:scale-100"
