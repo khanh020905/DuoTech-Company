@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { Facebook, Mail, MessageCircle, Github, Rocket } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
+import GridScan from "./GridScan";
 
 export default function Footer() {
   const containerRef = useRef<HTMLElement>(null);
@@ -29,10 +30,32 @@ export default function Footer() {
       ref={containerRef}
       className="relative bg-[#010609] pt-24 md:pt-32 pb-8 overflow-hidden flex flex-col items-center border-t border-white/5"
     >
+      {/* GridScan Background Animation */}
+      <div className="absolute inset-0 z-0 pointer-events-none opacity-100">
+        <GridScan
+          sensitivity={0.55}
+          lineThickness={1}
+          linesColor="#312d4d"
+          scanColor="#796be1"
+          scanOpacity={0.5}
+          gridScale={0.1}
+          lineStyle="solid"
+          lineJitter={0.1}
+          scanDirection="pingpong"
+          noiseIntensity={0.01}
+          scanGlow={0.6}
+          scanSoftness={2}
+          scanDuration={2}
+          scanDelay={2}
+          scanOnClick={false}
+          mouseTargetRef={containerRef}
+        />
+      </div>
+
       {/* Animated Glowing Orb */}
       <motion.div
         style={{ scale: glowScale, opacity: glowOpacity }}
-        className="absolute bottom-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-[100%] bg-primary blur-[160px] pointer-events-none z-0 mix-blend-screen"
+        className="absolute bottom-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-[100%] bg-primary blur-[160px] pointer-events-none z-[1] mix-blend-screen"
       />
 
       <motion.div
