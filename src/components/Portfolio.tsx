@@ -9,6 +9,12 @@ import {
   GraduationCap,
   Gamepad2,
   Search,
+  BookOpen,
+  Languages,
+  Building2,
+  Sparkles,
+  MapPin,
+  HeartPulse,
 } from "lucide-react";
 import ScrollElement from "@/components/ui/scroll-animation";
 
@@ -63,6 +69,66 @@ const projects = [
     accent: "text-rose-400",
     accentBg: "bg-rose-400/8",
   },
+  {
+    title: "Web Khóa Học",
+    url: "https://thuanlailaptrinh.lovable.app/",
+    description:
+      "Nền tảng khóa học lập trình trực tuyến, hỗ trợ học viên tiếp cận kiến thức công nghệ.",
+    tags: ["Education", "E-Learning", "Web App"],
+    icon: BookOpen,
+    accent: "text-sky-400",
+    accentBg: "bg-sky-400/8",
+  },
+  {
+    title: "Web Ngoại Ngữ",
+    url: "https://jpd.lovable.app/",
+    description:
+      "Ứng dụng học ngoại ngữ tương tác, hỗ trợ luyện tập từ vựng và ngữ pháp hiệu quả.",
+    tags: ["Language", "Interactive", "Education"],
+    icon: Languages,
+    accent: "text-teal-400",
+    accentBg: "bg-teal-400/8",
+  },
+  {
+    title: "Web Công Ty",
+    url: "https://duotechcompany.vercel.app/",
+    description:
+      "Website giới thiệu công ty chuyên nghiệp, thiết kế hiện đại và tối ưu trải nghiệm.",
+    tags: ["Corporate", "Branding", "Next.js"],
+    icon: Building2,
+    accent: "text-indigo-400",
+    accentBg: "bg-indigo-400/8",
+  },
+  {
+    title: "Web Tool AI",
+    url: "https://fpt-tool-pro-prf-csd-r8xn.vercel.app/",
+    description:
+      "Công cụ AI hỗ trợ tự động hóa, tối ưu quy trình làm việc và nâng cao năng suất.",
+    tags: ["AI Tools", "Automation", "SaaS"],
+    icon: Sparkles,
+    accent: "text-yellow-400",
+    accentBg: "bg-yellow-400/8",
+  },
+  {
+    title: "Hexa Land",
+    url: "https://hexa-land.onrender.com",
+    description:
+      "Nền tảng bất động sản tích hợp bản đồ, tìm kiếm thông minh và chatbot hỗ trợ.",
+    tags: ["Real Estate", "Maps", "Java EE"],
+    icon: MapPin,
+    accent: "text-orange-400",
+    accentBg: "bg-orange-400/8",
+  },
+  {
+    title: "Medical Tech",
+    url: "https://medical-sell.vercel.app/",
+    description:
+      "Nền tảng y tế công nghệ, hỗ trợ quản lý và bán thiết bị y tế trực tuyến.",
+    tags: ["Healthcare", "E-Commerce", "React"],
+    icon: HeartPulse,
+    accent: "text-pink-400",
+    accentBg: "bg-pink-400/8",
+  },
 ];
 
 export default function Portfolio() {
@@ -105,7 +171,7 @@ export default function Portfolio() {
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-6 gap-3 sm:gap-4">
           {projects.map((p, i) => {
-            // First project spans 4 cols, second spans 2, etc.
+            // Bento grid pattern: row1(4+2), row2(2+2+2), row3(4+2), row4(3+3), row5(2+2+2)
             const spanClass =
               i === 0
                 ? "md:col-span-4"
@@ -115,7 +181,19 @@ export default function Portfolio() {
                     ? "md:col-span-2"
                     : i === 3
                       ? "md:col-span-2"
-                      : "md:col-span-2";
+                      : i === 4
+                        ? "md:col-span-2"
+                        : i === 5
+                          ? "md:col-span-2"
+                          : i === 6
+                            ? "md:col-span-4"
+                            : i === 7
+                              ? "md:col-span-3"
+                              : i === 8
+                                ? "md:col-span-3"
+                                : i === 9
+                                  ? "md:col-span-3"
+                                  : "md:col-span-3";
 
             return (
               <ScrollElement
