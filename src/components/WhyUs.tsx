@@ -1,236 +1,145 @@
 "use client";
 
 import { useRef } from "react";
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useInView,
-  MotionValue,
-} from "framer-motion";
-import {
-  Zap,
-  DollarSign,
-  HeadphonesIcon,
-  ShieldCheck,
-  TrendingUp,
-  Users,
-  Clock,
-  Award,
-  Phone,
-} from "lucide-react";
+import { motion, useInView } from "framer-motion";
+import { Zap, DollarSign, HeadphonesIcon, ShieldCheck, Phone, ArrowRight } from "lucide-react";
+import { useI18n } from "@/lib/i18n";
 
-const features = [
-  {
-    icon: Zap,
-    title: "Phát triển nhanh chóng",
-    description:
-      "Quy trình Agile linh hoạt, sprint review liên tục. MVP hoàn chỉnh chỉ trong 1 tuần, sẵn sàng test với khách hàng thực.",
-    badge: "< 1 TUẦN CHO MVP",
-    badgeColor: "bg-amber-500/12 text-amber-400 border-amber-500/20",
-    iconColor: "text-amber-400",
-    iconBg: "bg-amber-500/8",
-    borderHover: "hover:border-amber-500/30",
-    delay: 0,
-  },
-  {
-    icon: DollarSign,
-    title: "Chi phí tối ưu cao",
-    description:
-      "Không phí ẩn, báo giá minh bạch ngay từ đầu. Tiết kiệm 40-60% so với mặt bằng thị trường mà vẫn đảm bảo chất lượng.",
-    badge: "40-60% TIẾT KIỆM",
-    badgeColor: "bg-emerald-500/12 text-emerald-400 border-emerald-500/20",
-    iconColor: "text-emerald-400",
-    iconBg: "bg-emerald-500/8",
-    borderHover: "hover:border-emerald-500/30",
-    delay: 0.08,
-  },
-  {
-    icon: HeadphonesIcon,
-    title: "Hỗ trợ 24/7 Premium",
-    description:
-      "Team Việt Nam & quốc tế sẵn sàng nhiều múi giờ. Phản hồi nhanh qua Zalo, Telegram, Email — không bao giờ để bạn chờ lâu.",
-    badge: "< 15 PHÚT PHẢN HỒI",
-    badgeColor: "bg-sky-500/12 text-sky-400 border-sky-500/20",
-    iconColor: "text-sky-400",
-    iconBg: "bg-sky-500/8",
-    borderHover: "hover:border-sky-500/30",
-    delay: 0.16,
-  },
-  {
-    icon: ShieldCheck,
-    title: "Bảo mật tuyệt đối",
-    description:
-      "Code review nghiêm ngặt, testing tự động, CI/CD pipeline hoàn chỉnh. Uptime cam kết 99.99% với monitoring 24/7.",
-    badge: "99.99% UPTIME",
-    badgeColor: "bg-violet-500/12 text-violet-400 border-violet-500/20",
-    iconColor: "text-violet-400",
-    iconBg: "bg-violet-500/8",
-    borderHover: "hover:border-violet-500/30",
-    delay: 0.24,
-  },
+const featuresMeta = [
+  { icon: Zap, color: "text-amber-500" },
+  { icon: DollarSign, color: "text-green-500" },
+  { icon: HeadphonesIcon, color: "text-primary" },
+  { icon: ShieldCheck, color: "text-purple-500" },
 ];
 
-function ParallaxFeatureCard({
-  feature,
-  progressBg,
-  progressContent,
-}: {
-  feature: (typeof features)[0];
-  progressBg: MotionValue<number>;
-  progressContent: MotionValue<number>;
-}) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 50 }}
-      animate={isInView ? { opacity: 1, y: 0 } : {}}
-      transition={{
-        duration: 0.6,
-        delay: feature.delay,
-        type: "spring",
-        stiffness: 80,
-      }}
-      className={`group relative rounded-2xl bg-surface/80 border border-border ${feature.borderHover} p-4 sm:p-5 overflow-hidden transition-all duration-400 hover:shadow-xl hover:shadow-primary/8 h-full`}
-      style={{ willChange: "transform" }}
-    >
-      {/* Parallax background layer */}
-      <motion.div
-        style={{ y: progressBg }}
-        className="absolute inset-0 pointer-events-none"
-      >
-        <div className="absolute -top-10 -right-10 w-40 h-40 bg-primary/[0.03] rounded-full blur-[60px] group-hover:bg-primary/[0.06] transition-colors duration-700" />
-        <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-accent/[0.02] rounded-full blur-[50px] group-hover:bg-accent/[0.04] transition-colors duration-700" />
-      </motion.div>
-
-      {/* Parallax content layer */}
-      <motion.div style={{ y: progressContent }} className="relative z-10">
-        <div className="flex items-start justify-between mb-3">
-          <div
-            className={`w-8 h-8 rounded-xl ${feature.iconBg} border border-white/5 flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
-          >
-            <feature.icon className={`w-4 h-4 ${feature.iconColor}`} />
-          </div>
-          <span
-            className={`px-3 py-1 text-[0.55rem] font-extrabold tracking-[0.12em] uppercase rounded-full border ${feature.badgeColor}`}
-          >
-            {feature.badge}
-          </span>
-        </div>
-
-        <h3
-          className="text-base font-bold mb-1.5 text-foreground group-hover:text-primary-light transition-colors"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          {feature.title}
-        </h3>
-        <p className="text-muted text-[0.8rem] leading-snug">
-          {feature.description}
-        </p>
-      </motion.div>
-    </motion.div>
-  );
-}
-
 export default function WhyUs() {
-  const sectionRef = useRef(null);
+  const { t } = useI18n();
   const headerRef = useRef(null);
   const isHeaderInView = useInView(headerRef, { once: true, margin: "-80px" });
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  // Parallax transforms — different speeds for depth
-  const yFeatureBg = useTransform(scrollYProgress, [0, 1], [60, -100]);
-  const yFeatureContent = useTransform(scrollYProgress, [0, 1], [20, -30]);
-  const yBgOrb1 = useTransform(scrollYProgress, [0, 1], [0, -180]);
-  const yBgOrb2 = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const opacityOrb = useTransform(
-    scrollYProgress,
-    [0, 0.3, 0.7, 1],
-    [0.3, 0.6, 0.6, 0.3],
-  );
-
   return (
-    <section
-      id="why-us"
-      className="relative py-4 sm:py-6 overflow-hidden flex flex-col justify-center min-h-full"
-      ref={sectionRef}
-      aria-label="Tại sao chọn DuoTechCompany"
-    >
-      <div className="absolute top-0 left-0 right-0 divider" />
-
-      {/* Parallax background orbs */}
-      <motion.div
-        style={{ y: yBgOrb1, opacity: opacityOrb }}
-        className="absolute top-[10%] -left-32 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[140px] pointer-events-none"
-      />
-      <motion.div
-        style={{ y: yBgOrb2, opacity: opacityOrb }}
-        className="absolute bottom-[10%] -right-40 w-[400px] h-[400px] bg-accent/4 rounded-full blur-[120px] pointer-events-none"
-      />
-
-      {/* Subtle dot grid */}
-      <div className="absolute inset-0 dots-pattern opacity-20 pointer-events-none" />
-
-      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
-        {/* Header */}
-        <motion.div
-          ref={headerRef}
-          initial={{ opacity: 0, y: 40 }}
-          animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7 }}
-          className="mb-5"
-        >
-          <span className="pill mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-            TẠI SAO CHỌN CHÚNG TÔI
-          </span>
-          <h2
-            className="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-extrabold mt-2 max-w-2xl"
-            style={{ fontFamily: "var(--font-display)" }}
+    <section id="why-us" className="relative py-24 lg:py-40 bg-[#16191e]">
+      <div className="max-w-[1240px] mx-auto px-6">
+        {/* Founders Achievement Section - Modernized */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-40">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="relative"
           >
-            Tại sao chọn <span className="text-gradient">DuoTechCompany?</span>
+            <div className="relative z-10 rounded-[32px] overflow-hidden shadow-[0_40px_80px_rgba(0,0,0,0.5)] border border-white/5">
+              <img 
+                src="/achievement.jpg" 
+                alt="DuoTech FPT Achievement" 
+                className="w-full h-auto object-cover grayscale hover:grayscale-0 transition-all duration-700" 
+              />
+            </div>
+            {/* Decoration - Yellow Glow */}
+            <div className="absolute -bottom-10 -right-10 w-40 h-40 bg-[#f5c542]/10 rounded-full blur-[80px] -z-0"></div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="bg-[#f5c542] text-black text-[11px] font-black uppercase tracking-[0.3em] px-4 py-1.5 rounded-full inline-block mb-8">
+              {t.whyUs.founders.achievement}
+            </div>
+            <h2 className="text-4xl lg:text-6xl font-black text-white mb-10 leading-[1.05] tracking-tighter uppercase">
+              {t.whyUs.founders.title}
+            </h2>
+            
+            <div className="space-y-8 mb-12">
+              {t.whyUs.founders.foundersList.map((founder, i) => (
+                <div key={i} className="group border-b border-white/5 pb-8 last:border-0 hover:border-[#f5c542]/30 transition-all">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-2xl font-black text-white group-hover:text-[#f5c542] transition-colors tracking-tight">
+                      {founder.name}
+                    </h3>
+                    <p className="text-[#f5c542] text-[10px] font-black uppercase tracking-[0.3em]">
+                      {founder.role}
+                    </p>
+                  </div>
+                  <p className="text-white/50 text-base leading-relaxed max-w-md">
+                    {founder.bio}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-[#1a1d23] p-8 rounded-3xl border border-white/5 shadow-2xl mb-12 relative overflow-hidden group">
+              <div className="absolute top-0 left-0 w-1.5 h-full bg-[#f5c542]"></div>
+              <h4 className="text-[10px] font-black text-[#f5c542] uppercase tracking-[0.4em] mb-4">
+                {t.whyUs.founders.missionTitle}
+              </h4>
+              <p className="text-white font-medium italic text-xl leading-relaxed opacity-80 group-hover:opacity-100 transition-opacity">
+                "{t.whyUs.founders.missionDesc}"
+              </p>
+            </div>
+
+            <a 
+              href="https://www.facebook.com/share/p/1Au2FSm7KE/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-4 text-white/50 font-black hover:text-[#f5c542] transition-all text-xs uppercase tracking-widest"
+            >
+              <span>{t.whyUs.founders.articleLink}</span>
+              <div className="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center group-hover:border-[#f5c542] transition-colors">
+                <ArrowRight className="w-4 h-4" />
+              </div>
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Features Minimalist Overhaul */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-24"
+        >
+          <div className="text-[11px] font-black uppercase tracking-[0.5em] text-[#f5c542] mb-6">
+            {t.whyUs.badge}
+          </div>
+          <h2 className="text-4xl md:text-7xl font-black text-white mb-8 tracking-tighter uppercase leading-[0.95]">
+            {t.whyUs.title} <br className="hidden md:block" />
+            <span className="text-[#f5c542]">{t.whyUs.titleHighlight}</span>
           </h2>
-          <p className="text-muted text-xs sm:text-sm mt-3 max-w-lg leading-relaxed">
-            Chúng tôi không chỉ code — chúng tôi là đối tác công nghệ đồng hành
-            cùng sự phát triển bền vững của doanh nghiệp bạn.
+          <p className="text-white/40 text-xl max-w-2xl mx-auto font-medium tracking-tight">
+            {t.whyUs.subtitle}
           </p>
         </motion.div>
 
-        {/* Features Grid — parallax layers */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
-          {features.map((feature) => (
-            <ParallaxFeatureCard
-              key={feature.title}
-              feature={feature}
-              progressBg={yFeatureBg}
-              progressContent={yFeatureContent}
-            />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {t.whyUs.features.map((f, i) => (
+            <motion.div
+              key={f.title}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.1 }}
+              whileHover={{ scale: 1.02, y: -5 }}
+              className="bg-[#1a1d23] border border-white/5 p-10 rounded-[40px] flex flex-col items-center text-center group hover:border-[#f5c542]/20 transition-all hover:shadow-[0_40px_80px_rgba(0,0,0,0.4)]"
+            >
+              <div className="text-[#f5c542] font-black text-5xl mb-8 opacity-10 group-hover:opacity-40 transition-opacity">0{i + 1}</div>
+              <h3 className="text-2xl font-black text-white mb-4 tracking-tighter uppercase">{f.title}</h3>
+              <p className="text-white/40 text-[14px] leading-relaxed mb-8 flex-1">{f.description}</p>
+              <div className="bg-white/5 text-[#f5c542] text-[10px] font-black uppercase tracking-[0.3em] px-5 py-2 rounded-full border border-white/5 group-hover:bg-[#f5c542] group-hover:text-black transition-all">
+                {f.badge}
+              </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="mt-6 text-center"
-        >
-          <a
-            href="tel:0335111783"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-background text-[0.65rem] font-bold tracking-[0.1em] uppercase rounded-full hover:bg-primary-light hover:shadow-xl hover:shadow-primary/25 transition-all duration-300 group"
-          >
-            <Phone className="w-4 h-4" />
-            LIÊN HỆ NGAY: 0335 111 783
+        <div className="mt-32 text-center">
+          <a href="tel:0335111783" className="bg-white text-black px-12 py-5 rounded-full text-lg font-black tracking-tighter hover:bg-[#f5c542] transition-all transform hover:-translate-y-2 shadow-[0_20px_50px_rgba(255,255,255,0.05)]">
+            {t.whyUs.cta}
           </a>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DUO TECH — Creative Technology Studio</title>
+    <meta name="description" content="DUO TECH — Giải pháp lập trình web, AI & phần mềm doanh nghiệp chuyên nghiệp.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <style>
+        /* === RESET & BASE === */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        :root {
+            --bg: #E8DED1;
+            --bg-dark: #0A1628;
+            --text: #1a1a2e;
+            --accent: #2563EB;
+            --accent-light: #60A5FA;
+            --warm: #F4A261;
+            --coral: #E76F51;
+            --mint: #2A9D8F;
+            --purple: #7C3AED;
+        }
+
+        html { scroll-behavior: auto; }
+        body {
+            font-family: 'Urbanist', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        /* === CUSTOM CURSOR === */
+        .cursor {
+            width: 20px; height: 20px;
+            border: 2px solid var(--accent);
+            border-radius: 50%;
+            position: fixed; top: 0; left: 0;
+            pointer-events: none;
+            z-index: 99999;
+            transition: transform 0.15s ease, background 0.2s;
+            mix-blend-mode: difference;
+        }
+        .cursor-dot {
+            width: 6px; height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: fixed; top: 0; left: 0;
+            pointer-events: none;
+            z-index: 99999;
+        }
+        .cursor.is-hover { transform: scale(3); background: rgba(37, 99, 235, 0.1); }
+
+        /* === PRELOADER === */
+        .preloader {
+            position: fixed; inset: 0;
+            background: var(--bg-dark);
+            z-index: 100000;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column; gap: 24px;
+        }
+        .preloader-logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 48px; font-weight: 700;
+            color: white; letter-spacing: -2px;
+        }
+        .preloader-logo span { color: var(--accent); }
+        .preloader-bar {
+            width: 200px; height: 3px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px; overflow: hidden;
+        }
+        .preloader-bar-fill {
+            height: 100%; width: 0;
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        /* === NAVIGATION (David Heckhoff Style) === */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0;
+            padding: 24px 48px;
+            display: flex; justify-content: center; align-items: center;
+            z-index: 1000;
+        }
+        .nav-center {
+            display: flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(20px);
+            padding: 8px 8px;
+            border-radius: 100px;
+            border: 1px solid rgba(0,0,0,0.06);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+        }
+        .nav-center a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 14px; font-weight: 600;
+            padding: 10px 24px;
+            border-radius: 100px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .nav-center a:hover { background: rgba(0,0,0,0.05); }
+        .nav-right {
+            position: fixed; top: 24px; right: 48px;
+            display: flex; align-items: center; gap: 12px;
+            z-index: 1001;
+        }
+        .nav-cta {
+            background: var(--warm); color: white;
+            padding: 12px 28px; border-radius: 100px;
+            font-size: 13px; font-weight: 800;
+            text-decoration: none; text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(244, 162, 97, 0.3);
+        }
+        .nav-cta:hover { transform: scale(1.05); box-shadow: 0 8px 25px rgba(244, 162, 97, 0.4); }
+        .nav-audio {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: var(--text);
+            color: white;
+            display: flex; align-items: center; justify-content: center;
+            border: none; cursor: pointer;
+            transition: transform 0.3s;
+            font-size: 18px;
+        }
+        .nav-audio:hover { transform: scale(1.1); }
+
+        /* === HERO (David Heckhoff Style) === */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: end;
+            position: relative; overflow: hidden;
+            background: var(--bg);
+            padding: 0 48px;
+            padding-top: 100px;
+        }
+        .hero-text {
+            position: relative; z-index: 10;
+            padding-bottom: 15vh;
+            align-self: center;
+        }
+        .hero h1 {
+            font-size: clamp(56px, 9vw, 130px);
+            font-weight: 900; line-height: 0.92;
+            color: var(--text); letter-spacing: -5px;
+            margin-bottom: 20px;
+        }
+        .hero h1 .line { display: block; overflow: hidden; }
+        .hero h1 .line-inner { display: block; transform: translateY(100%); }
+        .hero-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 8px;
+            font-size: 16px; font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            transform: rotate(-2deg);
+            margin-top: 8px;
+        }
+        /* 3D Interactive Scene */
+        .hero-3d-scene {
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 5;
+            perspective: 1200px;
+            transform-style: preserve-3d;
+        }
+        .hero-3d-container {
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+        }
+        .hero-3d-container img {
+            width: 100%;
+            max-width: 750px;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0 30px 60px rgba(0,0,0,0.2));
+            border-radius: 20px;
+        }
+
+        /* Floating 3D elements */
+        .float-element {
+            position: absolute;
+            transition: transform 0.15s ease-out;
+            will-change: transform;
+            pointer-events: none;
+        }
+        .float-el-code {
+            top: 10%; right: -40px;
+            background: rgba(37, 99, 235, 0.9);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 14px;
+            font-family: 'Space Mono', monospace;
+            font-size: 13px; font-weight: 700;
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.3);
+            z-index: 20;
+        }
+        .float-el-ai {
+            bottom: 25%; left: -50px;
+            background: rgba(124, 58, 237, 0.9);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 14px;
+            font-size: 13px; font-weight: 800;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.3);
+            z-index: 20;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .float-el-star {
+            top: -20px; left: 20%;
+            width: 48px; height: 48px;
+            background: var(--warm);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 8px 25px rgba(244, 162, 97, 0.4);
+            z-index: 20;
+        }
+        .float-el-check {
+            bottom: 10%; right: -30px;
+            background: rgba(34, 197, 94, 0.9);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 12px; font-weight: 700;
+            box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+            z-index: 20;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .float-el-circle {
+            top: 40%; right: -70px;
+            width: 80px; height: 80px;
+            border: 2px solid rgba(37, 99, 235, 0.15);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .float-el-dots {
+            bottom: 5%; left: 10%;
+            display: flex; gap: 6px;
+            z-index: 1;
+        }
+        .float-el-dots span {
+            width: 8px; height: 8px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 50%;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--accent);
+            color: white; padding: 16px 40px;
+            border-radius: 100px; font-size: 15px;
+            font-weight: 700; text-decoration: none;
+            border: none; cursor: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-primary:hover { transform: scale(1.05); box-shadow: 0 20px 40px rgba(37, 99, 235, 0.3); }
+        .btn-outline {
+            background: transparent; border: 2px solid rgba(0,0,0,0.15);
+            color: var(--text); padding: 14px 40px;
+            border-radius: 100px; font-size: 15px;
+            font-weight: 700; text-decoration: none; cursor: none;
+            transition: all 0.3s;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-outline:hover { border-color: var(--text); background: rgba(0,0,0,0.03); }
+
+        /* === MARQUEE === */
+        .marquee-section {
+            padding: 40px 0;
+            background: var(--bg);
+            overflow: hidden;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        .marquee-track {
+            display: flex; gap: 60px; white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+        .marquee-item {
+            font-size: 14px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 4px;
+            color: rgba(0,0,0,0.15);
+            display: flex; align-items: center; gap: 16px;
+            flex-shrink: 0;
+        }
+        .marquee-item .sep {
+            width: 8px; height: 8px;
+            background: var(--accent);
+            border-radius: 50%; opacity: 0.5;
+        }
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* === SECTIONS COMMON === */
+        .section {
+            padding: 120px 48px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-family: 'Space Mono', monospace;
+            font-size: 12px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 4px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-size: clamp(36px, 5vw, 64px);
+            font-weight: 900; line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+        .section-desc {
+            font-size: 18px; color: rgba(0,0,0,0.5);
+            max-width: 600px; line-height: 1.7;
+        }
+
+        /* === ABOUT === */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px; align-items: center;
+        }
+        .about-image {
+            position: relative;
+            aspect-ratio: 4/5;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        .about-image img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .about-image:hover img { transform: scale(1.05); }
+        .about-image .overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(10,22,40,0.6), transparent);
+        }
+        .about-stats {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 24px; margin-top: 48px;
+        }
+        .stat {
+            background: rgba(0,0,0,0.03);
+            padding: 24px; border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .stat-number {
+            font-size: 36px; font-weight: 900;
+            color: var(--accent); letter-spacing: -2px;
+        }
+        .stat-label {
+            font-size: 12px; font-weight: 600;
+            text-transform: uppercase; letter-spacing: 2px;
+            color: rgba(0,0,0,0.4); margin-top: 4px;
+        }
+
+        /* === SERVICES === */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px; margin-top: 64px;
+        }
+        .service-card {
+            background: white;
+            padding: 48px 36px;
+            border-radius: 24px;
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative; overflow: hidden;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0;
+            height: 4px;
+            background: var(--accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-card:hover::before { transform: scaleX(1); }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.08);
+        }
+        .service-icon {
+            width: 64px; height: 64px;
+            border-radius: 20px;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 24px;
+            font-size: 28px;
+        }
+        .service-icon.blue { background: rgba(37, 99, 235, 0.1); color: var(--accent); }
+        .service-icon.purple { background: rgba(124, 58, 237, 0.1); color: var(--purple); }
+        .service-icon.coral { background: rgba(231, 111, 81, 0.1); color: var(--coral); }
+        .service-card h3 {
+            font-size: 22px; font-weight: 800;
+            margin-bottom: 12px; letter-spacing: -0.5px;
+        }
+        .service-card p {
+            font-size: 15px; color: rgba(0,0,0,0.5);
+            line-height: 1.7;
+        }
+        .service-tags {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px;
+        }
+        .service-tag {
+            font-size: 11px; font-weight: 600;
+            padding: 6px 14px; border-radius: 100px;
+            background: rgba(0,0,0,0.04);
+            text-transform: uppercase; letter-spacing: 1px;
+            color: rgba(0,0,0,0.5);
+        }
+
+        /* === WHY US (HORIZONTAL SCROLL) === */
+        .why-section {
+            background: var(--bg-dark);
+            color: white;
+            padding: 120px 0;
+            overflow: hidden;
+        }
+        .why-header {
+            max-width: 1400px; margin: 0 auto;
+            padding: 0 48px 64px;
+        }
+        .why-track {
+            display: flex; gap: 24px;
+            padding: 0 48px;
+        }
+        .why-card {
+            min-width: 350px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 48px 36px;
+            border-radius: 24px;
+            flex-shrink: 0;
+            transition: all 0.4s;
+        }
+        .why-card:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
+        }
+        .why-card .number {
+            font-family: 'Space Mono', monospace;
+            font-size: 48px; font-weight: 700;
+            color: var(--accent); opacity: 0.3;
+            margin-bottom: 24px;
+        }
+        .why-card h3 {
+            font-size: 22px; font-weight: 800;
+            margin-bottom: 12px;
+        }
+        .why-card p {
+            font-size: 15px; color: rgba(255,255,255,0.4);
+            line-height: 1.7;
+        }
+
+        /* === PROCESS === */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0; margin-top: 80px;
+            position: relative;
+        }
+        .process-step {
+            text-align: center; padding: 48px 24px;
+            position: relative;
+        }
+        .process-step::after {
+            content: '→';
+            position: absolute; right: -12px; top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px; color: var(--accent); opacity: 0.3;
+        }
+        .process-step:last-child::after { display: none; }
+        .step-number {
+            font-family: 'Space Mono', monospace;
+            font-size: 64px; font-weight: 700;
+            color: var(--accent); opacity: 0.15;
+            line-height: 1;
+        }
+        .process-step h3 {
+            font-size: 20px; font-weight: 800;
+            margin: 16px 0 12px;
+        }
+        .process-step p {
+            font-size: 14px; color: rgba(0,0,0,0.4);
+            line-height: 1.6;
+        }
+
+        /* === PORTFOLIO === */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px; margin-top: 64px;
+        }
+        .portfolio-card {
+            position: relative;
+            aspect-ratio: 16/10;
+            border-radius: 24px;
+            overflow: hidden;
+            background: var(--bg-dark);
+        }
+        .portfolio-card img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0.8;
+        }
+        .portfolio-card:hover img { transform: scale(1.08); opacity: 1; }
+        .portfolio-card .info {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            padding: 32px;
+            background: linear-gradient(to top, rgba(10,22,40,0.9), transparent);
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .portfolio-card:hover .info { transform: translateY(0); opacity: 1; }
+        .portfolio-card .info h3 {
+            color: white; font-size: 22px; font-weight: 800;
+        }
+        .portfolio-card .info p {
+            color: rgba(255,255,255,0.5); font-size: 14px; margin-top: 4px;
+        }
+
+        /* === TESTIMONIALS === */
+        .testimonials-section { background: rgba(0,0,0,0.02); }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px; margin-top: 64px;
+        }
+        .testimonial {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .testimonial-stars { color: var(--warm); font-size: 18px; margin-bottom: 16px; }
+        .testimonial q {
+            font-size: 16px; line-height: 1.7;
+            color: rgba(0,0,0,0.6);
+            display: block; margin-bottom: 24px;
+            font-style: italic;
+        }
+        .testimonial-author {
+            display: flex; align-items: center; gap: 12px;
+        }
+        .testimonial-avatar {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            color: white; font-weight: 800; font-size: 16px;
+        }
+        .testimonial-name { font-weight: 700; font-size: 15px; }
+        .testimonial-role { font-size: 12px; color: rgba(0,0,0,0.4); }
+
+        /* === CTA === */
+        .cta-section {
+            background: var(--bg-dark);
+            color: white;
+            text-align: center;
+            padding: 160px 48px;
+            position: relative; overflow: hidden;
+        }
+        .cta-section .shape {
+            position: absolute; border-radius: 50%; filter: blur(100px);
+        }
+        .cta-section h2 {
+            font-size: clamp(40px, 6vw, 80px);
+            font-weight: 900; letter-spacing: -3px;
+            margin-bottom: 24px; position: relative; z-index: 2;
+        }
+        .cta-section p {
+            font-size: 18px; color: rgba(255,255,255,0.4);
+            max-width: 500px; margin: 0 auto 48px;
+            line-height: 1.7; position: relative; z-index: 2;
+        }
+        .cta-section .btn-primary { position: relative; z-index: 2; display: inline-block; font-size: 16px; }
+
+        /* === FOOTER === */
+        .footer {
+            background: var(--bg-dark);
+            color: white;
+            padding: 80px 48px 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .footer-grid {
+            max-width: 1400px; margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+        }
+        .footer-brand p {
+            font-size: 14px; color: rgba(255,255,255,0.3);
+            margin-top: 16px; line-height: 1.7;
+        }
+        .footer h4 {
+            font-size: 13px; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 2px;
+            margin-bottom: 20px; color: rgba(255,255,255,0.5);
+        }
+        .footer ul { list-style: none; }
+        .footer ul li { margin-bottom: 12px; }
+        .footer ul a {
+            color: rgba(255,255,255,0.4);
+            text-decoration: none; font-size: 14px;
+            transition: color 0.3s;
+        }
+        .footer ul a:hover { color: white; }
+        .footer-bottom {
+            max-width: 1400px; margin: 60px auto 0;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex; justify-content: space-between;
+            font-size: 13px; color: rgba(255,255,255,0.2);
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; padding: 0 24px; padding-top: 120px; }
+            .hero-text { padding-bottom: 40px; text-align: center; }
+            .hero-badge { display: inline-block; }
+            .hero-illustration { max-height: 50vh; }
+            .hero-illustration img { max-width: 500px; }
+            .about { grid-template-columns: 1fr; gap: 40px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+            .process-step::after { display: none; }
+            .portfolio-grid { grid-template-columns: 1fr; }
+            .testimonials-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .nav-center a { font-size: 12px; padding: 8px 16px; }
+            .section { padding: 80px 24px; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { letter-spacing: -2px; font-size: 56px; }
+            .nav { padding: 16px 24px; }
+            .nav-right { top: 16px; right: 16px; }
+            .nav-cta { padding: 8px 16px; font-size: 11px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .process-grid { grid-template-columns: 1fr; }
+            .cursor, .cursor-dot { display: none; }
+            body { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-dot"></div>
+
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-logo">DUO<span>TECH</span></div>
+        <div class="preloader-bar"><div class="preloader-bar-fill"></div></div>
+    </div>
+
+    <!-- Navigation (David Heckhoff Style - Centered Pill) -->
+    <nav class="nav">
+        <div class="nav-center">
+            <a href="#about" data-hover>About</a>
+            <a href="#portfolio" data-hover>Projects</a>
+            <a href="#contact" data-hover>Contact</a>
+        </div>
+    </nav>
+    <div class="nav-right">
+        <a href="#contact" class="nav-cta" data-hover>GET IN TOUCH</a>
+        <button class="nav-audio" data-hover title="Toggle Audio">🔊</button>
+    </div>
+
+    <!-- Hero Section (David Heckhoff Style — Interactive 3D) -->
+    <section class="hero" id="hero">
+        <div class="hero-text">
+            <h1>
+                <span class="line"><span class="line-inner">Duo</span></span>
+                <span class="line"><span class="line-inner">Tech</span></span>
+            </h1>
+            <div class="hero-badge">TECH STUDIO</div>
+        </div>
+        <div class="hero-3d-scene" id="hero3dScene" data-hover>
+            <div class="hero-3d-container" id="hero3dContainer">
+                <img src="/hero-3d-desk.png" alt="DUO TECH 3D Workspace">
+                
+                <!-- Floating 3D Elements -->
+                <div class="float-element float-el-code" data-speed="3">{ } Next.js</div>
+                <div class="float-element float-el-ai" data-speed="4">
+                    <span>🤖</span> AI Powered
+                </div>
+                <div class="float-element float-el-star" data-speed="5">⭐</div>
+                <div class="float-element float-el-check" data-speed="2.5">
+                    <span>✓</span> 100+ Projects
+                </div>
+                <div class="float-element float-el-circle" data-speed="1.5"></div>
+                <div class="float-element float-el-dots" data-speed="2">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-section">
+        <div class="marquee-track">
+            <span class="marquee-item">Web Development <span class="sep"></span></span>
+            <span class="marquee-item">AI Solutions <span class="sep"></span></span>
+            <span class="marquee-item">UI/UX Design <span class="sep"></span></span>
+            <span class="marquee-item">N8N Automation <span class="sep"></span></span>
+            <span class="marquee-item">Cloud Infrastructure <span class="sep"></span></span>
+            <span class="marquee-item">Digital Strategy <span class="sep"></span></span>
+            <span class="marquee-item">Web Development <span class="sep"></span></span>
+            <span class="marquee-item">AI Solutions <span class="sep"></span></span>
+            <span class="marquee-item">UI/UX Design <span class="sep"></span></span>
+            <span class="marquee-item">N8N Automation <span class="sep"></span></span>
+            <span class="marquee-item">Cloud Infrastructure <span class="sep"></span></span>
+            <span class="marquee-item">Digital Strategy <span class="sep"></span></span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="about">
+            <div class="about-image" data-hover>
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" alt="DUO TECH Team">
+                <div class="overlay"></div>
+            </div>
+            <div>
+                <span class="section-label">// Về chúng tôi</span>
+                <h2 class="section-title">Đồng hành cùng<br>giấc mơ số hóa</h2>
+                <p class="section-desc">DUO TECH ra đời từ khát vọng mang công nghệ đỉnh cao đến gần hơn với startup và doanh nghiệp vừa và nhỏ tại Việt Nam. Mỗi dòng code chúng tôi viết đều mở ra một cơ hội kinh doanh mới.</p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="stat-number">5+</div>
+                        <div class="stat-label">Năm kinh nghiệm</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">Dự án hoàn thành</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">50+</div>
+                        <div class="stat-label">Đối tác tin cậy</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">98%</div>
+                        <div class="stat-label">Khách hàng hài lòng</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+        <span class="section-label">// Dịch vụ</span>
+        <h2 class="section-title">Giải pháp toàn diện<br>cho doanh nghiệp</h2>
+        <p class="section-desc">Từ ý tưởng đến sản phẩm hoàn chỉnh, chúng tôi đồng hành cùng bạn trong mọi giai đoạn.</p>
+
+        <div class="services-grid">
+            <div class="service-card" data-hover>
+                <div class="service-icon blue">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                </div>
+                <h3>Lập trình Web & App</h3>
+                <p>Website hiện đại, ứng dụng di động đa nền tảng với hiệu năng tối ưu và giao diện tinh tế.</p>
+                <div class="service-tags">
+                    <span class="service-tag">React / Next.js</span>
+                    <span class="service-tag">E-commerce</span>
+                    <span class="service-tag">Landing Page</span>
+                </div>
+            </div>
+            <div class="service-card" data-hover>
+                <div class="service-icon purple">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 014 4c0 1.95-1.4 3.58-3.25 3.93V14h2.75a2.5 2.5 0 010 5H8.5a2.5 2.5 0 010-5h2.25V9.93A4.001 4.001 0 0112 2z"/></svg>
+                </div>
+                <h3>Giải pháp AI & LLM</h3>
+                <p>Chatbot thông minh, hệ thống RAG, phân tích dữ liệu, AI agent — tăng 40% hiệu suất doanh nghiệp.</p>
+                <div class="service-tags">
+                    <span class="service-tag">GPT-4o / Claude</span>
+                    <span class="service-tag">RAG Pipeline</span>
+                    <span class="service-tag">N8N Workflow</span>
+                </div>
+            </div>
+            <div class="service-card" data-hover>
+                <div class="service-icon coral">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+                <h3>Tư vấn chuyển đổi số</h3>
+                <p>Xây dựng lộ trình công nghệ tinh gọn, tiết kiệm chi phí và tăng tốc tăng trưởng cho mọi quy mô.</p>
+                <div class="service-tags">
+                    <span class="service-tag">Digital Strategy</span>
+                    <span class="service-tag">Cloud / DevOps</span>
+                    <span class="service-tag">System Design</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section (Horizontal Scroll) -->
+    <section class="why-section">
+        <div class="why-header">
+            <span class="section-label" style="color:var(--accent-light)">// Tại sao chọn DUO TECH</span>
+            <h2 class="section-title" style="color:white">Khác biệt tạo nên<br>giá trị bền vững</h2>
+        </div>
+        <div class="why-track" id="whyTrack">
+            <div class="why-card" data-hover>
+                <div class="number">01</div>
+                <h3>Chất lượng là vàng</h3>
+                <p>Code sạch, kiến trúc chuẩn, sản phẩm không chỉ chạy được mà phải chạy tốt nhất.</p>
+            </div>
+            <div class="why-card" data-hover>
+                <div class="number">02</div>
+                <h3>Đúng tiến độ cam kết</h3>
+                <p>Chúng tôi tôn trọng thời gian của bạn — giao hàng đúng hẹn là nguyên tắc bất di bất dịch.</p>
+            </div>
+            <div class="why-card" data-hover>
+                <div class="number">03</div>
+                <h3>Hỗ trợ tận tâm 24/7</h3>
+                <p>Luôn đồng hành ngay cả khi dự án đã hoàn thành — bảo trì, nâng cấp, tối ưu liên tục.</p>
+            </div>
+            <div class="why-card" data-hover>
+                <div class="number">04</div>
+                <h3>Công nghệ tiên phong</h3>
+                <p>Luôn cập nhật và áp dụng stack mới nhất: AI, WebGL, Next.js 15, Serverless, Edge Functions.</p>
+            </div>
+            <div class="why-card" data-hover>
+                <div class="number">05</div>
+                <h3>Giá cả minh bạch</h3>
+                <p>Báo giá chi tiết, không phát sinh — bạn biết rõ mình đang đầu tư vào điều gì.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="section" id="process">
+        <div style="text-align:center">
+            <span class="section-label">// Quy trình làm việc</span>
+            <h2 class="section-title" style="margin:0 auto 16px">4 bước đơn giản<br>từ ý tưởng đến sản phẩm</h2>
+        </div>
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">01</div>
+                <h3>Tư vấn & Phân tích</h3>
+                <p>Lắng nghe yêu cầu, phân tích nghiệp vụ và đề xuất giải pháp phù hợp nhất.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">02</div>
+                <h3>Thiết kế & Prototype</h3>
+                <p>Wireframe, UI/UX mockup, xác nhận giao diện trước khi bắt tay vào code.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">03</div>
+                <h3>Phát triển & Testing</h3>
+                <p>Code sạch, unit test, tích hợp CI/CD — đảm bảo sản phẩm ổn định tuyệt đối.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">04</div>
+                <h3>Bàn giao & Hỗ trợ</h3>
+                <p>Deploy production, đào tạo sử dụng, bảo trì và nâng cấp liên tục.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section" id="portfolio">
+        <span class="section-label">// Dự án tiêu biểu</span>
+        <h2 class="section-title">Sản phẩm thực tế<br>nói lên tất cả</h2>
+
+        <div class="portfolio-grid">
+            <div class="portfolio-card" data-hover>
+                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="EZ Travel">
+                <div class="info">
+                    <h3>EZ Travel — Booking Platform</h3>
+                    <p>Java Web · AI Chatbot · Payment Gateway</p>
+                </div>
+            </div>
+            <div class="portfolio-card" data-hover>
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="EZ Luyen Thi">
+                <div class="info">
+                    <h3>EZ Luyện Thi — AI EdTech</h3>
+                    <p>React · AI Tutor · Voice Recognition</p>
+                </div>
+            </div>
+            <div class="portfolio-card" data-hover>
+                <img src="https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80" alt="DUO TECH Corp">
+                <div class="info">
+                    <h3>DUO TECH Corporate</h3>
+                    <p>Next.js 15 · Framer Motion · Vercel</p>
+                </div>
+            </div>
+            <div class="portfolio-card" data-hover>
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80" alt="N8N System">
+                <div class="info">
+                    <h3>N8N Automation System</h3>
+                    <p>Workflow · HubSpot · Telegram Bot</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section" id="testimonials">
+        <div style="text-align:center">
+            <span class="section-label">// Đánh giá khách hàng</span>
+            <h2 class="section-title" style="margin:0 auto 16px">Khách hàng nói gì<br>về DUO TECH</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial">
+                <div class="testimonial-stars">★★★★★</div>
+                <q>DUO TECH giúp chúng tôi số hóa toàn bộ quy trình quản lý trong vòng 3 tuần. Sản phẩm vượt xa kỳ vọng!</q>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">M</div>
+                    <div>
+                        <div class="testimonial-name">Minh Tuấn</div>
+                        <div class="testimonial-role">CEO, GreenTech JSC</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-stars">★★★★★</div>
+                <q>Chatbot AI mà DUO TECH xây dựng đã giảm 60% thời gian trả lời khách hàng. Rất ấn tượng!</q>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">L</div>
+                    <div>
+                        <div class="testimonial-name">Lan Anh</div>
+                        <div class="testimonial-role">Marketing Director, Nova Corp</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial">
+                <div class="testimonial-stars">★★★★★</div>
+                <q>Đội ngũ chuyên nghiệp, luôn đúng deadline và hỗ trợ tận tình. Chắc chắn sẽ hợp tác lâu dài.</q>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">H</div>
+                    <div>
+                        <div class="testimonial-name">Hoàng Phúc</div>
+                        <div class="testimonial-role">Founder, StartupVN</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="shape" style="width:500px;height:500px;background:var(--accent);top:-20%;right:-10%;opacity:0.15;"></div>
+        <div class="shape" style="width:300px;height:300px;background:var(--purple);bottom:-10%;left:10%;opacity:0.1;"></div>
+        <h2>Sẵn sàng bắt đầu<br>dự án tiếp theo?</h2>
+        <p>Hãy để DUO TECH biến ý tưởng của bạn thành sản phẩm công nghệ đột phá. Nhận tư vấn miễn phí ngay hôm nay.</p>
+        <a href="mailto:contact@duotech.vn" class="btn-primary" data-hover>Liên hệ ngay →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="nav-logo" style="font-size:24px" data-hover>DUO<span>TECH</span></a>
+                <p>Kiến tạo giải pháp công nghệ đột phá cho doanh nghiệp Việt Nam. Chuyên Web, AI, và phần mềm quản trị.</p>
+            </div>
+            <div>
+                <h4>Dịch vụ</h4>
+                <ul>
+                    <li><a href="#" data-hover>Lập trình Web</a></li>
+                    <li><a href="#" data-hover>Giải pháp AI</a></li>
+                    <li><a href="#" data-hover>N8N Automation</a></li>
+                    <li><a href="#" data-hover>Tư vấn công nghệ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Công ty</h4>
+                <ul>
+                    <li><a href="#about" data-hover>Giới thiệu</a></li>
+                    <li><a href="#portfolio" data-hover>Dự án</a></li>
+                    <li><a href="#" data-hover>Blog</a></li>
+                    <li><a href="#contact" data-hover>Liên hệ</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Liên hệ</h4>
+                <ul>
+                    <li><a href="mailto:contact@duotech.vn" data-hover>contact@duotech.vn</a></li>
+                    <li><a href="tel:0335111783" data-hover>033 5111 783</a></li>
+                    <li><a href="#" data-hover>Facebook</a></li>
+                    <li><a href="#" data-hover>Zalo</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 DUO TECH. All rights reserved.</span>
+            <span>Crafted with 💙 in Vietnam</span>
+        </div>
+    </footer>
+
+    <!-- JavaScript: GSAP Animations + 3D Interactive Hero -->
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // === PRELOADER ===
+        const preloaderTl = gsap.timeline();
+        preloaderTl
+            .to('.preloader-bar-fill', { width: '100%', duration: 1.5, ease: 'power2.inOut' })
+            .to('.preloader', { yPercent: -100, duration: 0.8, ease: 'power4.inOut', delay: 0.2 })
+            .from('.hero .line-inner', {
+                yPercent: 100, duration: 1.2, stagger: 0.2,
+                ease: 'power4.out'
+            }, '-=0.4')
+            .from('.hero-badge', { opacity: 0, y: 20, rotate: -5, duration: 0.8, ease: 'back.out(2)' }, '-=0.6')
+            .from('.hero-3d-container img', { opacity: 0, y: 80, scale: 0.9, duration: 1.2, ease: 'power3.out' }, '-=0.8')
+            .from('.float-element', { 
+                opacity: 0, scale: 0, duration: 0.6, stagger: 0.1, 
+                ease: 'back.out(2)' 
+            }, '-=0.5')
+            .from('.nav-center', { opacity: 0, y: -20, duration: 0.6 }, '-=0.6')
+            .from('.nav-right', { opacity: 0, x: 20, duration: 0.6 }, '-=0.4');
+
+        // === 3D INTERACTIVE HERO ===
+        const scene = document.getElementById('hero3dScene');
+        const container = document.getElementById('hero3dContainer');
+        const floatEls = document.querySelectorAll('.float-element');
+
+        if (scene && container) {
+            // Mouse tracking for 3D tilt
+            scene.addEventListener('mousemove', (e) => {
+                const rect = scene.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                // Normalized -1 to 1
+                const xNorm = (e.clientX - centerX) / (rect.width / 2);
+                const yNorm = (e.clientY - centerY) / (rect.height / 2);
+                
+                // Tilt the main container (subtle)
+                const rotateY = xNorm * 12;  // max 12deg
+                const rotateX = -yNorm * 8;  // max 8deg
+                
+                gsap.to(container, {
+                    rotateY: rotateY,
+                    rotateX: rotateX,
+                    duration: 0.4,
+                    ease: 'power2.out',
+                    transformPerspective: 1200
+                });
+
+                // Move floating elements at different speeds (parallax depth)
+                floatEls.forEach(el => {
+                    const speed = parseFloat(el.dataset.speed) || 2;
+                    const moveX = xNorm * speed * 15;
+                    const moveY = yNorm * speed * 10;
+                    
+                    gsap.to(el, {
+                        x: moveX,
+                        y: moveY,
+                        duration: 0.4,
+                        ease: 'power2.out'
+                    });
+                });
+            });
+
+            // Reset on mouse leave
+            scene.addEventListener('mouseleave', () => {
+                gsap.to(container, {
+                    rotateY: 0, rotateX: 0,
+                    duration: 0.8, ease: 'elastic.out(1, 0.5)',
+                    transformPerspective: 1200
+                });
+                floatEls.forEach(el => {
+                    gsap.to(el, {
+                        x: 0, y: 0,
+                        duration: 0.8, ease: 'elastic.out(1, 0.5)'
+                    });
+                });
+            });
+
+            // Continuous floating animation for elements
+            floatEls.forEach((el, i) => {
+                gsap.to(el, {
+                    y: `+=${8 + i * 3}`,
+                    duration: 2 + i * 0.3,
+                    repeat: -1,
+                    yoyo: true,
+                    ease: 'sine.inOut',
+                    delay: i * 0.2
+                });
+            });
+        }
+
+        // === CUSTOM CURSOR ===
+        const cursor = document.querySelector('.cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+        let mouseX = 0, mouseY = 0, cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            gsap.to(cursorDot, { x: mouseX - 3, y: mouseY - 3, duration: 0.1 });
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+            cursor.style.left = cursorX - 10 + 'px';
+            cursor.style.top = cursorY - 10 + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        document.querySelectorAll('[data-hover]').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('is-hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('is-hover'));
+        });
+
+        // === SCROLL ANIMATIONS ===
+        gsap.utils.toArray('.section-label, .section-title, .section-desc').forEach(el => {
+            gsap.from(el, {
+                opacity: 0, y: 40, duration: 0.8,
+                scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none none' }
+            });
+        });
+
+        gsap.utils.toArray('.stat').forEach((el, i) => {
+            gsap.from(el, {
+                opacity: 0, y: 30, duration: 0.6, delay: i * 0.1,
+                scrollTrigger: { trigger: el, start: 'top 85%' }
+            });
+        });
+
+        gsap.utils.toArray('.service-card').forEach((el, i) => {
+            gsap.from(el, {
+                opacity: 0, y: 50, duration: 0.7, delay: i * 0.15,
+                scrollTrigger: { trigger: el, start: 'top 85%' }
+            });
+        });
+
+        const whyTrack = document.getElementById('whyTrack');
+        if (whyTrack && window.innerWidth > 768) {
+            gsap.to(whyTrack, {
+                x: () => -(whyTrack.scrollWidth - window.innerWidth + 96),
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.why-section',
+                    start: 'top top',
+                    end: () => '+=' + (whyTrack.scrollWidth - window.innerWidth),
+                    scrub: 1, pin: true, anticipatePin: 1
+                }
+            });
+        }
+
+        gsap.utils.toArray('.process-step').forEach((el, i) => {
+            gsap.from(el, {
+                opacity: 0, y: 40, duration: 0.6, delay: i * 0.15,
+                scrollTrigger: { trigger: el, start: 'top 85%' }
+            });
+        });
+
+        gsap.utils.toArray('.portfolio-card').forEach((el, i) => {
+            gsap.from(el, {
+                opacity: 0, scale: 0.9, duration: 0.8, delay: i * 0.1,
+                scrollTrigger: { trigger: el, start: 'top 85%' }
+            });
+        });
+
+        gsap.utils.toArray('.testimonial').forEach((el, i) => {
+            gsap.from(el, {
+                opacity: 0, y: 40, duration: 0.6, delay: i * 0.15,
+                scrollTrigger: { trigger: el, start: 'top 85%' }
+            });
+        });
+
+        gsap.from('.cta-section h2', {
+            opacity: 0, y: 60, duration: 1,
+            scrollTrigger: { trigger: '.cta-section', start: 'top 70%' }
+        });
+
+        // Hero parallax on scroll
+        gsap.to('.hero-3d-container', {
+            y: -60,
+            scrollTrigger: { trigger: '.hero', scrub: 1 }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(a.getAttribute('href'));
+                if (target) {
+                    gsap.to(window, { scrollTo: { y: target, offsetY: 80 }, duration: 1, ease: 'power2.inOut' });
+                }
+            });
+        });
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+</body>
+</html>

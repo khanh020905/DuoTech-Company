@@ -1,48 +1,31 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
+import I18nProvider from "@/lib/I18nProvider";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin", "vietnamese"],
   display: "swap",
-});
-
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin", "vietnamese"],
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
-  title:
-    "DuoTechCompany – Dịch vụ AI, Automation & Web Development | Sinh viên FPT University",
+  title: "DuoTech Company – Giải pháp IT & AI | Web, Automation, AI Solutions",
   description:
-    "DuoTechCompany cung cấp giải pháp AI thông minh, tự động hóa quy trình N8N, tài khoản số premium và phát triển web/app tùy chỉnh. Đội ngũ sinh viên FPT University đầy nhiệt huyết.",
+    "DuoTech Company cung cấp giải pháp AI thông minh, tự động hóa N8N, phát triển web/app tùy chỉnh. Đối tác công nghệ đáng tin cậy cho doanh nghiệp.",
   keywords: [
-    "DuoTechCompany",
-    "AI solutions",
-    "N8N automation",
-    "tài khoản số",
-    "phát triển web",
-    "AI agents",
-    "chatbot",
-    "tự động hóa",
-    "FPT University",
+    "DuoTechCompany", "DuoTech", "AI solutions", "N8N automation", "web development",
+    "IT services", "Vietnam", "Da Nang", "phát triển web", "giải pháp AI", "gia công phần mềm",
   ],
-  authors: [{ name: "DuoTechCompany" }],
+  authors: [{ name: "DuoTech Company" }],
   openGraph: {
-    title: "DuoTechCompany – Dịch vụ AI, Automation & Web Development",
-    description: "Đưa doanh nghiệp Việt vươn tầm quốc tế với AI & Automation.",
+    title: "DuoTech Company – Giải pháp IT & AI",
+    description: "Đối tác công nghệ đáng tin cậy — AI, Automation & Web Development.",
     type: "website",
     locale: "vi_VN",
-    siteName: "DuoTechCompany",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "DuoTechCompany – Dịch vụ AI, Automation & Web Development",
-    description: "Đưa doanh nghiệp Việt vươn tầm quốc tế với AI & Automation.",
+    alternateLocale: "en_US",
+    siteName: "DuoTech Company",
   },
   robots: { index: true, follow: true },
 };
@@ -51,15 +34,13 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" className="dark w-full">
+    <html lang="vi" className="w-full" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#020617" />
+        <meta name="theme-color" content="#ffffff" />
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body
-        className={`${inter.variable} ${spaceGrotesk.variable} antialiased w-full`}
-      >
-        {children}
+      <body className={`${inter.variable} antialiased w-full`}>
+        <I18nProvider>{children}</I18nProvider>
       </body>
     </html>
   );
