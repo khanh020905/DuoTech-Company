@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "CommonJS",
+    "lib": ["ES2022"],
+    "skipLibCheck": true,
+    "strict": false,
+    "forceConsistentCasingInFileNames": true,
+    "esModuleInterop": true,
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "checkJs": false,
+    "allowJs": true,
+    "outDir": "dist",
+    "rootDir": "."
+  },
+  "include": ["./src/**/*.js", "./src/**/*.ts", "./config/**/*.js"],
+  "exclude": ["node_modules", "build", ".cache", "dist", ".tmp"]
+}
