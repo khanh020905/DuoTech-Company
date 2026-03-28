@@ -8,6 +8,7 @@ import {
   Mail, Users, Award, Zap, ExternalLink,
 } from "lucide-react";
 import DuoTechLogo from "@/components/DuoTechLogo";
+import CircularGallery from "@/components/ui/CircularGallery";
 
 /* ═══════════════════════════════════════════════
    INFO TICKER DATA
@@ -229,22 +230,32 @@ const SERVICES = [
     ),
   },
   {
-    title: "Du lịch thông minh",
-    desc: "Triển khai hệ thống du lịch thông minh nhanh chóng và hiệu quả dựa trên các nền tảng công nghệ mạnh mẽ: thực tế ảo(VR), chatbot, AI agent.",
-    detail: "Hệ thống đặt tour trực tuyến, quản lý booking, tích hợp bản đồ thông minh, thanh toán đa kênh. Hỗ trợ VR tour 360°, chatbot tư vấn tự động, hệ thống gợi ý AI dựa trên sở thích người dùng.",
-    features: ["Đặt tour trực tuyến", "VR Tour 360°", "AI Recommendation", "Chatbot tư vấn"],
-    img: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=400&q=80",
+    title: "Automation",
+    desc: "Tự động hóa các quy trình kinh doanh lặp đi lặp lại. Tiết kiệm tối đa thời gian và chi phí vận hành với sức mạnh của N8N và AI.",
+    detail: "Tích hợp liền mạch hệ sinh thái đa nền tảng, thiết kế luồng công việc (workflows) phức tạp từ Sale, Marketing đến quản lý và vận hành nội bộ. Xây dựng hệ thống Chatbot AI có khả năng tự động phản hồi và phân loại khách hàng dựa trên N8N.",
+    features: ["Quy trình tự động hóa", "Tích hợp nền tảng N8N", "Tối ưu hóa vận hành", "Tiết kiệm 80% thời gian"],
+    img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80",
     svg: (
       <svg viewBox="0 0 80 80" fill="none" className="w-full h-full">
-        <circle cx="40" cy="40" r="24" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF"/>
-        <ellipse cx="40" cy="40" rx="24" ry="10" stroke="#93C5FD" strokeWidth="1.5" fill="none"/>
-        <ellipse cx="40" cy="40" rx="10" ry="24" stroke="#93C5FD" strokeWidth="1.5" fill="none"/>
-        <circle cx="40" cy="40" r="4" fill="#2563EB" opacity="0.5"/>
-        <circle cx="54" cy="28" r="3" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1"/>
-        <circle cx="26" cy="52" r="3" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1"/>
-        <path d="M62 18L72 12" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M66 14L70 16" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round"/>
-        <circle cx="12" cy="24" r="4" fill="none" stroke="#C4B5A0" strokeWidth="1.5"/>
+        {/* Main triggering node */}
+        <rect x="16" y="32" width="16" height="16" rx="4" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF"/>
+        <circle cx="24" cy="40" r="3" fill="#2563EB" opacity="0.5"/>
+        
+        {/* Branching nodes */}
+        <rect x="48" y="14" width="16" height="16" rx="4" stroke="#93C5FD" strokeWidth="1.5" fill="none"/>
+        <circle cx="56" cy="22" r="2" fill="#2563EB" opacity="0.5"/>
+        
+        <rect x="48" y="50" width="16" height="16" rx="4" stroke="#93C5FD" strokeWidth="1.5" fill="none"/>
+        <circle cx="56" cy="58" r="2" fill="#2563EB" opacity="0.5"/>
+        
+        {/* Connecting lines */}
+        <path d="M32 40H40V22H48" stroke="#2563EB" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M32 40H40V58H48" stroke="#2563EB" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
+        
+        {/* Decorative elements */}
+        <path d="M68 18L74 12" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round"/>
+        <path d="M66 50L72 56" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" opacity="0.5"/>
+        <circle cx="12" cy="18" r="4" fill="none" stroke="#C4B5A0" strokeWidth="1.5"/>
       </svg>
     ),
   },
@@ -298,10 +309,19 @@ function ServicesSection() {
 
   return (
     <section id="services" className="pt-0 pb-20 bg-white">
+      <style>{`
+        @keyframes float-icon {
+          0%, 100% { transform: translateY(0); }
+          50% { transform: translateY(-12px); }
+        }
+        .group:hover .hover-float {
+          animation: float-icon 2s ease-in-out infinite;
+        }
+      `}</style>
       {/* Hero Branding */}
-      <div className="bg-gradient-to-b from-[#f0f4ff] to-white pt-10 pb-16 mb-10">
+      <div className="bg-gradient-to-b from-[#f0f4ff] to-white pt-8 pb-8 mb-6">
         <div className="max-w-[1200px] mx-auto px-6 text-center">
-          <div className="mb-4"><DuoTechLogo size="lg" /></div>
+          <div className="mb-2"><DuoTechLogo size="lg" /></div>
           <p className="text-sm md:text-base text-gray-500 max-w-[600px] mx-auto leading-relaxed">
             Gia công phần mềm & cung cấp giải pháp công nghệ cho doanh nghiệp Việt
           </p>
@@ -315,12 +335,12 @@ function ServicesSection() {
             <div
               key={s.title}
               onClick={() => setSelected(i)}
-              className="group bg-white rounded-xl border border-gray-100 p-8 text-center hover:shadow-lg transition-all duration-300 flex flex-col items-center cursor-pointer"
+              className="group bg-white rounded-xl border border-gray-100 p-8 text-center hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] hover:-translate-y-2 transition-all duration-300 flex flex-col items-center cursor-pointer"
             >
-              <div className="w-24 h-24 mb-6">
+              <div className="w-20 h-20 mb-4 hover-float transition-transform duration-300">
                 {s.svg}
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-3">{s.title}</h3>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">{s.title}</h3>
               <p className="text-sm text-gray-500 leading-relaxed mb-6 flex-1">{s.desc}</p>
               <button className="w-11 h-11 rounded-full bg-gray-100 group-hover:bg-[#2563EB] flex items-center justify-center transition-colors">
                 <ArrowRight size={18} className="text-gray-400 group-hover:text-white transition-colors" />
@@ -480,6 +500,9 @@ function AboutSection() {
    PORTFOLIO SECTION — Infinite Horizontal Scroll
    ═══════════════════════════════════════════════ */
 const PROJECTS = [
+  { title: "Học Kỳ Quân Đội", desc: "Landing page trại hè quân đội cho trẻ 6-16 tuổi", url: "https://camping-website-ecru.vercel.app/", color: "from-[#2d5016] to-[#4a7c23]" },
+  { title: "Cờ Tướng Pro", desc: "Nền tảng học tập & thi đấu cờ tướng chuyên nghiệp", url: "https://chinese-chess-eight.vercel.app/", color: "from-[#4a3728] to-[#7c5a3c]" },
+  { title: "MGC Asia", desc: "Hệ sinh thái Media Commerce doanh nghiệp", url: "https://mgc-asia-company.vercel.app/", color: "from-[#1a2744] to-[#c13f3f]" },
   { title: "EZ Travel", desc: "Đặt tour du lịch thông minh, AI Chatbot", url: "https://prj301-java-web.onrender.com/", color: "from-blue-500 to-cyan-400" },
   { title: "Uni Buddy Campus", desc: "Nền tảng hỗ trợ sinh viên đại học", url: "https://uni-buddy-campus.vercel.app/", color: "from-violet-500 to-purple-400" },
   { title: "Finder Campus", desc: "Tìm kiếm tài nguyên campus thông minh", url: "https://finder-campus.lovable.app/", color: "from-emerald-500 to-teal-400" },
@@ -505,49 +528,25 @@ function PortfolioSection() {
         </h2>
       </div>
 
-      {/* Infinite Marquee */}
-      <div className="relative">
-        {/* Gradient fade edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
-
-        {/* Track */}
-        <div className="flex gap-6 animate-marquee hover:[animation-play-state:paused]">
-          {[...PROJECTS, ...PROJECTS].map((p, idx) => (
-            <a
-              key={`${p.title}-${idx}`}
-              href={p.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-shrink-0 w-[340px] bg-white rounded-xl border border-gray-100 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
-            >
-              {/* Real screenshot thumbnail */}
-              <div className={`aspect-[16/10] relative overflow-hidden bg-gradient-to-br ${p.color}`}>
-                <img
-                  src={`https://s.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=680&h=425`}
-                  alt={p.title}
-                  loading="lazy"
-                  onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
-                  className="w-full h-full object-cover object-top relative z-[1] group-hover:scale-105 transition-transform duration-500"
-                />
-                {/* Fallback gradient overlay with title */}
-                <div className="absolute inset-0 flex items-center justify-center z-0">
-                  <div className="text-white text-center px-4">
-                    <div className="w-10 h-10 mx-auto mb-2 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl">🌐</div>
-                    <p className="text-xs font-medium text-white/80">{new URL(p.url).hostname}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-5 text-left">
-                <h3 className="text-base font-bold text-gray-900 mb-1 group-hover:text-[#2563EB] transition-colors">{p.title}</h3>
-                <p className="text-sm text-gray-400 leading-relaxed mb-3">{p.desc}</p>
-                <span className="text-[#2563EB] text-xs font-semibold inline-flex items-center gap-1">
-                  Xem dự án <ArrowRight size={12} />
-                </span>
-              </div>
-            </a>
-          ))}
+      {/* Circular 3D WebGL Gallery */}
+      <div className="w-full relative shadow-[inset_0_0_80px_rgba(0,0,0,0.02)] rounded-3xl border border-gray-100" style={{ height: '700px', backgroundColor: '#ffffff' }}>
+        <CircularGallery 
+          items={PROJECTS.map(p => ({
+            image: `https://wsrv.nl/?url=${encodeURIComponent(`s.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=800&h=500`)}`,
+            text: p.title,
+            url: p.url
+          }))}
+          bend={3} 
+          textColor="#111827" 
+          borderRadius={0.05} 
+          scrollEase={0.02}
+          scrollSpeed={2}
+        />
+        {/* Helper text overlay */}
+        <div className="absolute bottom-6 left-0 right-0 text-center pointer-events-none z-10">
+          <span className="bg-gray-100/80 backdrop-blur-md px-4 py-2 rounded-full text-gray-600 text-sm border border-gray-200">
+            Kéo để xoay • Click trên ảnh để xem dự án
+          </span>
         </div>
       </div>
 

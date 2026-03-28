@@ -30,6 +30,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
+import Navbar from "@/components/ui/Navbar";
+
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -39,7 +41,8 @@ export default function RootLayout({
         <meta name="theme-color" content="#ffffff" />
         <link rel="icon" href="/favicon.ico" />
       </head>
-      <body className={`${inter.variable} antialiased w-full`}>
+      <body className={`${inter.variable} antialiased w-full relative`}>
+        <Navbar />
         <I18nProvider>{children}</I18nProvider>
       </body>
     </html>
