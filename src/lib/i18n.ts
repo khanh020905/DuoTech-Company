@@ -743,7 +743,7 @@ export const translations = {
   },
 } as const;
 
-export type Translations = (typeof translations)["vi"];
+export type Translations = (typeof translations)[Locale];
 
 export const I18nContext = createContext<{
   locale: Locale;

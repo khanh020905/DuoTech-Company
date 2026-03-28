@@ -99,7 +99,7 @@ export default function Navbar() {
                   {link.hasSub && (
                     <div className="absolute top-full left-0 mt-2 opacity-0 invisible group-hover/nav:opacity-100 group-hover/nav:visible transition-all duration-300">
                       <div className="bg-[#1a1d23] border border-white/10 rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.5)] overflow-hidden p-3 min-w-[240px]">
-                        {link.subItems.map((sub, i) => (
+                        {link.subItems?.map((sub, i) => (
                           <a key={i} href={sub.href} className="group/sub flex flex-col px-4 py-3 rounded-xl hover:bg-white/5 transition-all">
                             <span className="text-[14px] font-bold text-white group-hover/sub:text-[#f5c542] transition-colors">{sub.label}</span>
                             <span className="text-[11px] text-white/40 mt-0.5">{sub.subtitle}</span>
