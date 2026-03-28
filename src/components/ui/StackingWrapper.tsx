@@ -72,11 +72,16 @@ function StackCard({
   // Detect screen size for responsive behavior
   useEffect(() => {
     const media = window.matchMedia("(min-width: 1024px)");
-    setIsDesktop(media.matches);
+    
+    // Use an effect to sync state only after mount
+    if (media.matches !== isDesktop) {
+      setTimeout(() => setIsDesktop(media.matches), 0);
+    }
+
     const listener = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
     media.addEventListener("change", listener);
     return () => media.removeEventListener("change", listener);
-  }, []);
+  }, [isDesktop]);
 
   // Spring-smoothed scale for buttery stacking transitions
   const scale = useSpring(rawScale, {

@@ -77,7 +77,7 @@ export default function WhyUs() {
                 {t.whyUs.founders.missionTitle}
               </h4>
               <p className="text-white font-medium italic text-xl leading-relaxed opacity-80 group-hover:opacity-100 transition-opacity">
-                "{t.whyUs.founders.missionDesc}"
+                &quot;{t.whyUs.founders.missionDesc}&quot;
               </p>
             </div>
 

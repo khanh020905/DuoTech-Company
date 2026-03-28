@@ -13,7 +13,7 @@ export default function I18nProvider({
   useEffect(() => {
     const saved = localStorage.getItem("duotech-locale") as Locale | null;
     if (saved && (saved === "vi" || saved === "en")) {
-      setLocaleState(saved);
+      if (saved !== locale) setTimeout(() => setLocaleState(saved), 0);
     } else {
       // Auto-detect: if user's browser language is not Vietnamese, default to English
       const browserLang = navigator.language?.toLowerCase() || "";
@@ -21,7 +21,7 @@ export default function I18nProvider({
         setLocaleState("en");
       }
     }
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const setLocale = useCallback((l: Locale) => {
     setLocaleState(l);

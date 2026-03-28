@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-import Navbar from "@/components/ui/Navbar";
+import MainNavbar from "@/components/ui/Navbar";
 
 export default function RootLayout({
   children,
@@ -42,7 +42,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.ico" />
       </head>
       <body className={`${inter.variable} antialiased w-full relative`}>
-        <Navbar />
+        <MainNavbar />
         <I18nProvider>{children}</I18nProvider>
       </body>
     </html>

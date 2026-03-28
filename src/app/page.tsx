@@ -436,7 +436,7 @@ function AboutSection() {
         <div className="text-center mb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gray-400 mb-3">Giới thiệu công ty</p>
           <h2 className="text-3xl md:text-[38px] font-bold text-gray-900 leading-tight">
-            Sinh viên FPT — <em className="not-italic text-[#2563EB] font-bold italic">Nhà vô địch</em> tạo nên DUO TECH
+            {"Sinh viên FPT — "}<em className="not-italic text-[#2563EB] font-bold italic">Nhà vô địch</em>{" tạo nên DUO TECH"}
           </h2>
         </div>
 
@@ -524,7 +524,7 @@ function PortfolioSection() {
       <div className="max-w-[1200px] mx-auto px-6 text-center mb-12">
         <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gray-400 mb-3">Sản phẩm</p>
         <h2 className="text-3xl md:text-[38px] font-bold text-gray-900 leading-tight">
-          Phần mềm <em className="not-italic text-[#2563EB] font-bold italic">nổi bật</em>
+          {"Phần mềm "}<em className="not-italic text-[#2563EB] font-bold italic">nổi bật</em>
         </h2>
       </div>
 
