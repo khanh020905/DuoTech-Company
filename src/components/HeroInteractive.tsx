@@ -167,7 +167,7 @@ export default function HeroInteractive() {
     hidden: { y: "100%" },
     visible: (i: number) => ({
       y: "0%",
-      transition: { delay: 0.8 + i * 0.15, duration: 1, ease: [0.22, 1, 0.36, 1] },
+      transition: { delay: 0.8 + i * 0.15, duration: 1, ease: [0.22, 1, 0.36, 1] as any },
     }),
   };
 
@@ -264,7 +264,7 @@ export default function HeroInteractive() {
           onMouseLeave={handleMouseLeave}
           initial={{ opacity: 0, y: 80, scale: 0.9 }}
           animate={isLoaded ? { opacity: 1, y: 0, scale: 1 } : {}}
-          transition={{ delay: 1, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ delay: 1, duration: 1.2, ease: [0.22, 1, 0.36, 1] as any }}
         >
           <motion.div
             className="relative"
