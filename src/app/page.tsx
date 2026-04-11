@@ -1,14 +1,19 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   MapPin, Clock, Phone, Search, ChevronDown, ArrowRight,
   Monitor, Smartphone, Brain, Globe, ShoppingCart, Box,
   CheckCircle2, Play, ChevronLeft, ChevronRight,
   Mail, Users, Award, Zap, ExternalLink,
+  Facebook, Linkedin, Github,
 } from "lucide-react";
 import DuoTechLogo from "@/components/DuoTechLogo";
 import CircularGallery from "@/components/ui/CircularGallery";
+import { HeaderTop, MainNav } from "@/components/navigation/LandingNav";
+import HeroMain from "@/components/HeroMain";
+import ProjectCarousel3D from "@/components/ProjectCarousel3D";
 
 /* ═══════════════════════════════════════════════
    INFO TICKER DATA
@@ -29,138 +34,10 @@ const INFO_ITEMS = [
 /* ═══════════════════════════════════════════════
    HEADER TOP BAR — with ticker
    ═══════════════════════════════════════════════ */
-function HeaderTop() {
-  const [current, setCurrent] = useState(0);
-  const [isSliding, setIsSliding] = useState(false);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIsSliding(true);
-      setTimeout(() => {
-        setCurrent((prev) => (prev + 1) % INFO_ITEMS.length);
-        setIsSliding(false);
-      }, 400);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
-
-  // Show 3 items at a time
-  const visible = [
-    INFO_ITEMS[current % INFO_ITEMS.length],
-    INFO_ITEMS[(current + 1) % INFO_ITEMS.length],
-    INFO_ITEMS[(current + 2) % INFO_ITEMS.length],
-  ];
-
-  return (
-    <div className="bg-white border-b border-gray-100">
-      <div className="max-w-[1200px] mx-auto px-6 py-3 flex items-center justify-between">
-        {/* Logo */}
-        <DuoTechLogo size="md" />
-
-        {/* Info Ticker — shows 3 at a time, slides horizontally */}
-        <div className="hidden lg:flex items-center gap-8 overflow-hidden">
-          {visible.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <div
-                key={`${item.title}-${current}-${i}`}
-                className={`flex items-center gap-2.5 text-sm text-gray-600 transition-all duration-400 ${
-                  isSliding
-                    ? "-translate-x-full opacity-0"
-                    : "translate-x-0 opacity-100"
-                }`}
-                style={{ transitionDelay: `${i * 60}ms` }}
-              >
-                <div className="w-9 h-9 rounded-full bg-blue-50 flex items-center justify-center flex-shrink-0">
-                  <Icon size={16} className="text-[#2563EB]" />
-                </div>
-                <div className="min-w-0">
-                  <div className="font-semibold text-gray-800 text-[13px] whitespace-nowrap">{item.title}</div>
-                  <div className="text-xs text-gray-400 whitespace-nowrap">{item.sub}</div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Social — Real Platform Icons */}
-        <div className="hidden lg:flex items-center gap-2.5">
-          {/* Facebook */}
-          <a href="https://www.facebook.com/profile.php?id=61576532903836" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center hover:bg-[#1877F2] group transition-colors" title="Facebook">
-            <svg className="w-4 h-4 fill-gray-500 group-hover:fill-white transition-colors" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-          </a>
-          {/* Zalo */}
-          <a href="https://zalo.me/0335111783" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center hover:bg-[#0068FF] group transition-colors" title="Zalo">
-            <svg className="w-4 h-4 fill-gray-500 group-hover:fill-white transition-colors" viewBox="0 0 48 48"><path d="M24 4C12.954 4 4 12.954 4 24s8.954 20 20 20 20-8.954 20-20S35.046 4 24 4zm7.2 28.4h-3.6v-5.2h-7.2v5.2h-3.6V15.6h3.6v8h7.2v-8h3.6v16.8z"/></svg>
-          </a>
-          {/* Instagram */}
-          <a href="https://www.instagram.com/duotech.vn" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gradient-to-br hover:from-[#f09433] hover:via-[#e6683c] hover:to-[#bc1888] group transition-all" title="Instagram">
-            <svg className="w-4 h-4 fill-gray-500 group-hover:fill-white transition-colors" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
-          </a>
-          {/* LinkedIn */}
-          <a href="https://www.linkedin.com/company/duotech" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center hover:bg-[#0A66C2] group transition-colors" title="LinkedIn">
-            <svg className="w-4 h-4 fill-gray-500 group-hover:fill-white transition-colors" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 /* ═══════════════════════════════════════════════
    MAIN NAVIGATION
    ═══════════════════════════════════════════════ */
-function MainNav() {
-  const links = [
-    { label: "Trang chủ", href: "#" },
-    { label: "Sản phẩm", href: "#portfolio", hasSub: true },
-    { label: "Dịch vụ", href: "#services", hasSub: true },
-    { label: "Giới thiệu", href: "#about" },
-    { label: "Tin tức", href: "#" },
-    { label: "Liên hệ", href: "#contact" },
-  ];
-
-  return (
-    <nav className="bg-[#2563EB] sticky top-0 z-50">
-      <div className="max-w-[1200px] mx-auto px-6 flex items-center justify-between h-[52px]">
-        <ul className="hidden md:flex items-center gap-0">
-          {links.map((l) => (
-            <li key={l.label}>
-              <a
-                href={l.href}
-                className="flex items-center gap-1 px-5 h-[52px] text-white/90 hover:text-white hover:bg-white/10 transition-colors text-[14px] font-medium"
-              >
-                {l.label}
-                {l.hasSub && <ChevronDown size={14} className="opacity-60" />}
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center bg-white/10 rounded-md overflow-hidden">
-            <input
-              type="text"
-              placeholder="Tìm kiếm..."
-              className="bg-transparent text-white placeholder-white/40 px-3 py-1.5 text-sm w-[140px] outline-none"
-            />
-            <button className="px-3 py-1.5 text-white/70 hover:text-white transition-colors">
-              <Search size={16} />
-            </button>
-          </div>
-          <div className="flex items-center gap-1 bg-white/10 rounded-md px-2 py-1">
-            <button className="flex items-center gap-1 px-2 py-1 rounded hover:bg-white/15 transition-colors" title="Tiếng Việt">
-              <img src="https://flagcdn.com/w40/vn.png" alt="Tiếng Việt" className="w-5 h-3.5 object-cover rounded-sm" />
-            </button>
-            <button className="flex items-center gap-1 px-2 py-1 rounded hover:bg-white/15 transition-colors" title="English">
-              <img src="https://flagcdn.com/w40/gb.png" alt="English" className="w-5 h-3.5 object-cover rounded-sm" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </nav>
-  );
-}
 
 /* ═══════════════════════════════════════════════
    SERVICES SECTION — Halovi-style with illustrations
@@ -174,16 +51,16 @@ const SERVICES = [
     img: "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=400&q=80",
     svg: (
       <svg viewBox="0 0 80 80" fill="none" className="w-full h-full">
-        <rect x="8" y="12" width="48" height="36" rx="3" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF"/>
-        <rect x="12" y="16" width="40" height="26" rx="1" fill="#DBEAFE"/>
-        <rect x="16" y="20" width="14" height="3" rx="1" fill="#2563EB" opacity="0.6"/>
-        <rect x="16" y="26" width="20" height="2" rx="1" fill="#93C5FD"/>
-        <rect x="16" y="31" width="16" height="2" rx="1" fill="#93C5FD"/>
-        <rect x="16" y="36" width="10" height="2" rx="1" fill="#93C5FD"/>
-        <rect x="26" y="50" width="12" height="3" rx="1" fill="#2563EB" opacity="0.4"/>
-        <path d="M56 20L72 28L56 36" stroke="#C4B5A0" strokeWidth="2" fill="none" strokeLinecap="round"/>
-        <circle cx="64" cy="56" r="12" stroke="#C4B5A0" strokeWidth="1.5" fill="#FEF3C7" opacity="0.5"/>
-        <rect x="58" y="52" width="12" height="8" rx="1" fill="none" stroke="#C4B5A0" strokeWidth="1.5"/>
+        <rect x="8" y="12" width="48" height="36" rx="3" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF" />
+        <rect x="12" y="16" width="40" height="26" rx="1" fill="#DBEAFE" />
+        <rect x="16" y="20" width="14" height="3" rx="1" fill="#2563EB" opacity="0.6" />
+        <rect x="16" y="26" width="20" height="2" rx="1" fill="#93C5FD" />
+        <rect x="16" y="31" width="16" height="2" rx="1" fill="#93C5FD" />
+        <rect x="16" y="36" width="10" height="2" rx="1" fill="#93C5FD" />
+        <rect x="26" y="50" width="12" height="3" rx="1" fill="#2563EB" opacity="0.4" />
+        <path d="M56 20L72 28L56 36" stroke="#C4B5A0" strokeWidth="2" fill="none" strokeLinecap="round" />
+        <circle cx="64" cy="56" r="12" stroke="#C4B5A0" strokeWidth="1.5" fill="#FEF3C7" opacity="0.5" />
+        <rect x="58" y="52" width="12" height="8" rx="1" fill="none" stroke="#C4B5A0" strokeWidth="1.5" />
       </svg>
     ),
   },
@@ -195,17 +72,17 @@ const SERVICES = [
     img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80",
     svg: (
       <svg viewBox="0 0 80 80" fill="none" className="w-full h-full">
-        <rect x="22" y="8" width="36" height="64" rx="6" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF"/>
-        <rect x="26" y="16" width="28" height="44" rx="2" fill="#DBEAFE"/>
-        <circle cx="40" cy="66" r="3" fill="#2563EB" opacity="0.4"/>
-        <rect x="34" y="10" width="12" height="3" rx="1.5" fill="#93C5FD"/>
-        <rect x="30" y="22" width="20" height="10" rx="2" fill="#2563EB" opacity="0.15"/>
-        <rect x="30" y="36" width="12" height="3" rx="1" fill="#93C5FD"/>
-        <rect x="30" y="42" width="18" height="2" rx="1" fill="#93C5FD" opacity="0.5"/>
-        <rect x="30" y="47" width="14" height="2" rx="1" fill="#93C5FD" opacity="0.5"/>
-        <path d="M62 30L68 36L74 24" stroke="#C4B5A0" strokeWidth="1.5" fill="none" strokeLinecap="round"/>
-        <circle cx="14" cy="44" r="6" stroke="#C4B5A0" strokeWidth="1.5" fill="none"/>
-        <path d="M12 42L14 46L18 40" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round"/>
+        <rect x="22" y="8" width="36" height="64" rx="6" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF" />
+        <rect x="26" y="16" width="28" height="44" rx="2" fill="#DBEAFE" />
+        <circle cx="40" cy="66" r="3" fill="#2563EB" opacity="0.4" />
+        <rect x="34" y="10" width="12" height="3" rx="1.5" fill="#93C5FD" />
+        <rect x="30" y="22" width="20" height="10" rx="2" fill="#2563EB" opacity="0.15" />
+        <rect x="30" y="36" width="12" height="3" rx="1" fill="#93C5FD" />
+        <rect x="30" y="42" width="18" height="2" rx="1" fill="#93C5FD" opacity="0.5" />
+        <rect x="30" y="47" width="14" height="2" rx="1" fill="#93C5FD" opacity="0.5" />
+        <path d="M62 30L68 36L74 24" stroke="#C4B5A0" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+        <circle cx="14" cy="44" r="6" stroke="#C4B5A0" strokeWidth="1.5" fill="none" />
+        <path d="M12 42L14 46L18 40" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -217,15 +94,15 @@ const SERVICES = [
     img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80",
     svg: (
       <svg viewBox="0 0 80 80" fill="none" className="w-full h-full">
-        <circle cx="40" cy="32" r="18" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF"/>
-        <circle cx="34" cy="28" r="3" fill="#2563EB" opacity="0.5"/>
-        <circle cx="46" cy="28" r="3" fill="#2563EB" opacity="0.5"/>
-        <path d="M32 36C32 36 36 42 40 42C44 42 48 36 48 36" stroke="#2563EB" strokeWidth="1.5" strokeLinecap="round"/>
-        <circle cx="58" cy="18" r="5" fill="#DBEAFE" stroke="#93C5FD" strokeWidth="1.5"/>
-        <circle cx="58" cy="18" r="2" fill="#2563EB" opacity="0.6"/>
-        <path d="M30 52L40 56L50 52" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M24 58L40 64L56 58" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M20 64L40 72L60 64" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" opacity="0.5"/>
+        <circle cx="40" cy="32" r="18" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF" />
+        <circle cx="34" cy="28" r="3" fill="#2563EB" opacity="0.5" />
+        <circle cx="46" cy="28" r="3" fill="#2563EB" opacity="0.5" />
+        <path d="M32 36C32 36 36 42 40 42C44 42 48 36 48 36" stroke="#2563EB" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="58" cy="18" r="5" fill="#DBEAFE" stroke="#93C5FD" strokeWidth="1.5" />
+        <circle cx="58" cy="18" r="2" fill="#2563EB" opacity="0.6" />
+        <path d="M30 52L40 56L50 52" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M24 58L40 64L56 58" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M20 64L40 72L60 64" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
       </svg>
     ),
   },
@@ -238,24 +115,24 @@ const SERVICES = [
     svg: (
       <svg viewBox="0 0 80 80" fill="none" className="w-full h-full">
         {/* Main triggering node */}
-        <rect x="16" y="32" width="16" height="16" rx="4" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF"/>
-        <circle cx="24" cy="40" r="3" fill="#2563EB" opacity="0.5"/>
-        
+        <rect x="16" y="32" width="16" height="16" rx="4" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF" />
+        <circle cx="24" cy="40" r="3" fill="#2563EB" opacity="0.5" />
+
         {/* Branching nodes */}
-        <rect x="48" y="14" width="16" height="16" rx="4" stroke="#93C5FD" strokeWidth="1.5" fill="none"/>
-        <circle cx="56" cy="22" r="2" fill="#2563EB" opacity="0.5"/>
-        
-        <rect x="48" y="50" width="16" height="16" rx="4" stroke="#93C5FD" strokeWidth="1.5" fill="none"/>
-        <circle cx="56" cy="58" r="2" fill="#2563EB" opacity="0.5"/>
-        
+        <rect x="48" y="14" width="16" height="16" rx="4" stroke="#93C5FD" strokeWidth="1.5" fill="none" />
+        <circle cx="56" cy="22" r="2" fill="#2563EB" opacity="0.5" />
+
+        <rect x="48" y="50" width="16" height="16" rx="4" stroke="#93C5FD" strokeWidth="1.5" fill="none" />
+        <circle cx="56" cy="58" r="2" fill="#2563EB" opacity="0.5" />
+
         {/* Connecting lines */}
-        <path d="M32 40H40V22H48" stroke="#2563EB" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M32 40H40V58H48" stroke="#2563EB" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round"/>
-        
+        <path d="M32 40H40V22H48" stroke="#2563EB" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M32 40H40V58H48" stroke="#2563EB" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+
         {/* Decorative elements */}
-        <path d="M68 18L74 12" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M66 50L72 56" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" opacity="0.5"/>
-        <circle cx="12" cy="18" r="4" fill="none" stroke="#C4B5A0" strokeWidth="1.5"/>
+        <path d="M68 18L74 12" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M66 50L72 56" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
+        <circle cx="12" cy="18" r="4" fill="none" stroke="#C4B5A0" strokeWidth="1.5" />
       </svg>
     ),
   },
@@ -267,17 +144,17 @@ const SERVICES = [
     img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80",
     svg: (
       <svg viewBox="0 0 80 80" fill="none" className="w-full h-full">
-        <rect x="16" y="16" width="32" height="40" rx="3" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF"/>
-        <rect x="20" y="24" width="24" height="16" rx="2" fill="#DBEAFE"/>
-        <path d="M26 32L32 32" stroke="#2563EB" strokeWidth="2" strokeLinecap="round"/>
-        <path d="M26 36L38 36" stroke="#93C5FD" strokeWidth="1.5" strokeLinecap="round"/>
-        <rect x="20" y="44" width="10" height="6" rx="1" fill="#2563EB" opacity="0.2"/>
-        <rect x="34" y="44" width="10" height="6" rx="1" fill="#2563EB" opacity="0.2"/>
-        <path d="M52 28H64C66 28 68 30 68 32V52C68 54 66 56 64 56H52" stroke="#C4B5A0" strokeWidth="1.5" fill="none"/>
-        <path d="M56 36L62 36" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M56 42L60 42" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round"/>
-        <circle cx="60" cy="20" r="5" fill="#FEF3C7" stroke="#C4B5A0" strokeWidth="1.5"/>
-        <path d="M58 20L60 22L64 18" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round"/>
+        <rect x="16" y="16" width="32" height="40" rx="3" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF" />
+        <rect x="20" y="24" width="24" height="16" rx="2" fill="#DBEAFE" />
+        <path d="M26 32L32 32" stroke="#2563EB" strokeWidth="2" strokeLinecap="round" />
+        <path d="M26 36L38 36" stroke="#93C5FD" strokeWidth="1.5" strokeLinecap="round" />
+        <rect x="20" y="44" width="10" height="6" rx="1" fill="#2563EB" opacity="0.2" />
+        <rect x="34" y="44" width="10" height="6" rx="1" fill="#2563EB" opacity="0.2" />
+        <path d="M52 28H64C66 28 68 30 68 32V52C68 54 66 56 64 56H52" stroke="#C4B5A0" strokeWidth="1.5" fill="none" />
+        <path d="M56 36L62 36" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M56 42L60 42" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="60" cy="20" r="5" fill="#FEF3C7" stroke="#C4B5A0" strokeWidth="1.5" />
+        <path d="M58 20L60 22L64 18" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -289,15 +166,15 @@ const SERVICES = [
     img: "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=400&q=80",
     svg: (
       <svg viewBox="0 0 80 80" fill="none" className="w-full h-full">
-        <path d="M40 10L68 26V58L40 74L12 58V26L40 10Z" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF"/>
-        <path d="M40 10V42M40 42L68 26M40 42L12 26" stroke="#93C5FD" strokeWidth="1.5"/>
-        <path d="M40 42V74" stroke="#2563EB" strokeWidth="1.5" opacity="0.4"/>
-        <circle cx="40" cy="42" r="4" fill="#2563EB" opacity="0.3"/>
-        <circle cx="40" cy="10" r="3" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1"/>
-        <circle cx="68" cy="26" r="3" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1"/>
-        <circle cx="12" cy="26" r="3" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1"/>
-        <path d="M70 60L76 56" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round"/>
-        <path d="M72 64L76 62" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" opacity="0.5"/>
+        <path d="M40 10L68 26V58L40 74L12 58V26L40 10Z" stroke="#2563EB" strokeWidth="2" fill="#EFF6FF" />
+        <path d="M40 10V42M40 42L68 26M40 42L12 26" stroke="#93C5FD" strokeWidth="1.5" />
+        <path d="M40 42V74" stroke="#2563EB" strokeWidth="1.5" opacity="0.4" />
+        <circle cx="40" cy="42" r="4" fill="#2563EB" opacity="0.3" />
+        <circle cx="40" cy="10" r="3" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1" />
+        <circle cx="68" cy="26" r="3" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1" />
+        <circle cx="12" cy="26" r="3" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1" />
+        <path d="M70 60L76 56" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M72 64L76 62" stroke="#C4B5A0" strokeWidth="1.5" strokeLinecap="round" opacity="0.5" />
       </svg>
     ),
   },
@@ -388,12 +265,12 @@ function ServicesSection() {
               </div>
 
               <div className="flex gap-3">
-                <a href="#contact" onClick={() => setSelected(null)} className="px-6 py-3 bg-[#2563EB] text-white text-sm font-bold rounded-lg hover:bg-blue-700 transition-colors">
-                  Liên hệ tư vấn
+                <a href="#contact" className="px-10 py-5 bg-[#DFFF1A] text-black font-black uppercase tracking-widest rounded-full flex items-center gap-3 hover:scale-110 hover:shadow-[0_0_30px_rgba(223,255,26,0.5)] transition-all">
+                  Bắt đầu ngay <ArrowRight size={20} />
                 </a>
-                <button onClick={() => setSelected(null)} className="px-6 py-3 border-2 border-gray-200 text-gray-600 text-sm font-semibold rounded-lg hover:border-gray-300 transition-colors">
-                  Đóng
-                </button>
+                <a href="#portfolio" className="px-10 py-5 bg-white/5 backdrop-blur-md text-white border border-white/20 font-black uppercase tracking-widest rounded-full flex items-center gap-3 hover:bg-white/10 hover:scale-110 transition-all">
+                  Xem dự án <ArrowRight size={20} className="rotate-45" />
+                </a>
               </div>
             </div>
           </div>
@@ -520,40 +397,45 @@ const PROJECTS = [
 
 function PortfolioSection() {
   return (
-    <section id="portfolio" className="py-20 bg-white overflow-hidden">
-      <div className="max-w-[1200px] mx-auto px-6 text-center mb-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gray-400 mb-3">Sản phẩm</p>
-        <h2 className="text-3xl md:text-[38px] font-bold text-gray-900 leading-tight">
-          {"Phần mềm "}<em className="not-italic text-[#2563EB] font-bold italic">nổi bật</em>
-        </h2>
-      </div>
+    <section id="portfolio" className="relative min-h-screen w-full bg-white text-gray-900 overflow-hidden flex flex-col items-center justify-center py-24 md:py-32">
+      {/* Background Glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-blue-600/5 blur-[120px] rounded-full pointer-events-none"></div>
 
-      {/* Circular 3D WebGL Gallery */}
-      <div className="w-full relative shadow-[inset_0_0_80px_rgba(0,0,0,0.02)] rounded-3xl border border-gray-100" style={{ height: '700px', backgroundColor: '#ffffff' }}>
-        <CircularGallery 
-          items={PROJECTS.map(p => ({
-            image: `https://wsrv.nl/?url=${encodeURIComponent(`s.wordpress.com/mshots/v1/${encodeURIComponent(p.url)}?w=800&h=500`)}`,
-            text: p.title,
-            url: p.url
-          }))}
-          bend={3} 
-          textColor="#111827" 
-          borderRadius={0.05} 
-          scrollEase={0.02}
-          scrollSpeed={2}
-        />
-        {/* Helper text overlay */}
-        <div className="absolute bottom-6 left-0 right-0 text-center pointer-events-none z-10">
-          <span className="bg-gray-100/80 backdrop-blur-md px-4 py-2 rounded-full text-gray-600 text-sm border border-gray-200">
-            Kéo để xoay • Click trên ảnh để xem dự án
-          </span>
+      <div className="max-w-[1200px] mx-auto px-6 text-center mb-16 relative z-10">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[100px] md:text-[180px] font-black text-gray-900/[0.03] tracking-widest select-none pointer-events-none uppercase">
+          Projects
         </div>
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
+          <p className="text-[11px] font-black uppercase tracking-[0.6em] text-blue-600/60 mb-6 ml-2">Sản phẩm tiêu biểu</p>
+          <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-gray-900 leading-[1.1] tracking-tighter mb-8">
+            CÁC DỰ ÁN <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-[#2563EB] to-blue-600 bg-[length:200%_auto] animate-gradient-x">
+              ĐỘT PHÁ
+            </span>
+          </h2>
+          <div className="w-24 h-px bg-gradient-to-r from-transparent via-blue-500/50 to-transparent mx-auto"></div>
+        </motion.div>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-6 text-center mt-12">
-        <p className="text-sm text-gray-500">
-          Bạn muốn các sản phẩm tương tự ?{" "}
-          <a href="#contact" className="text-[#2563EB] font-semibold hover:underline">Liên hệ ngay!</a>
+      {/* 3D Carousel Implementation */}
+      <div className="relative z-10 w-full">
+        <ProjectCarousel3D
+          isLight={true}
+          projects={PROJECTS.map(p => ({
+            ...p,
+            category: p.desc?.split(' ')[0] || "Website"
+          }))}
+        />
+      </div>
+
+      <div className="max-w-[1200px] mx-auto px-6 text-center mt-8 relative z-10">
+        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
+          Scroll down for more details
         </p>
       </div>
     </section>
@@ -623,6 +505,123 @@ function StatsBar() {
         ))}
       </div>
     </div>
+  );
+}
+
+/* ═══════════════════════════════════════════════
+   TEAM SECTION
+   ═══════════════════════════════════════════════ */
+const TEAM = [
+  {
+    name: "TRẦN VĂN THUẦN",
+    role: "CEO & Founder",
+    bio: "Sinh viên xuất sắc tại ĐH FPT Đà Nẵng, Nhà vô địch cuộc thi Web Design Innovation 2026. Founder cộng đồng hơn 1.000 sinh viên IT và nền tảng EzLuyenThi. Thuần là người định hướng chiến lược và trực tiếp dẫn dắt các dự án trọng điểm tại DUO TECH.",
+    image: "/thuan.jpg",
+    social: {
+      fb: "https://www.facebook.com/tran.van.thuan.499718",
+      gh: "https://github.com/Tranvanthuan1805"
+    }
+  },
+  {
+    name: "LÊ NGUYÊN QUỐC KHÁNH",
+    role: "CTO & Co-founder",
+    bio: "Chuyên gia kiến trúc hệ thống và giải pháp công nghệ. Đồng sáng lập DUO TECH với đam mê tạo ra các sản phẩm phần mềm đột phá. Khánh chịu trách nhiệm về hạ tầng kỹ thuật, bảo mật và tối ưu hóa hiệu năng cho mọi giải pháp mà DUO TECH cung cấp.",
+    image: "/Khanh-removebg-preview.png",
+    social: {
+      fb: "https://www.facebook.com/khanh.kevin.144181",
+      gh: "https://github.com/khanh020905"
+    }
+  }
+];
+
+function TeamSection() {
+  return (
+    <section id="team" className="pt-12 pb-32 bg-[#FDFBF6] overflow-hidden">
+      <div className="max-w-[1200px] mx-auto px-6">
+        <div className="mb-16 flex flex-col items-center">
+          <div className="w-px h-12 bg-gray-200 mb-6"></div>
+          <p className="text-[11px] font-black uppercase tracking-[0.5em] text-blue-600/60 mb-4">The Founders</p>
+          <h2 className="text-4xl md:text-6xl font-black text-gray-900 tracking-tighter text-center leading-[1.1]">
+            ĐỘI NGŨ <br />
+            <span className="text-blue-600 uppercase">CHÚNG TÔI</span>
+          </h2>
+        </div>
+
+        <div className="space-y-32 md:space-y-48">
+          {TEAM.map((member, i) => (
+            <div
+              key={member.name}
+              className={`flex flex-col ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-16 md:gap-24`}
+            >
+              {/* Text Content */}
+              <motion.div
+                initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8 }}
+                className="flex-1 text-center md:text-left"
+              >
+                <h3 className="text-3xl md:text-5xl font-black text-gray-900 mb-6 leading-tight tracking-tighter">
+                  {member.name.split(' ').map((word, idx) => (
+                    <span key={idx} className={idx === member.name.split(' ').length - 1 ? "text-blue-600" : ""}>{word} </span>
+                  ))}
+                </h3>
+                <div className="flex flex-col md:flex-row md:items-center gap-4 mb-8">
+                  <span className="px-5 py-2 rounded-full border border-gray-200 text-xs font-bold uppercase tracking-widest text-gray-500 bg-white shadow-sm inline-block">
+                    {member.role}
+                  </span>
+                  <div className="flex gap-4 justify-center md:justify-start">
+                    <a href={member.social.fb} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center text-gray-400 hover:bg-[#1877F2] hover:text-white transition-all shadow-sm">
+                      <Facebook size={16} />
+                    </a>
+                    <a href={member.social.gh} target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white border border-gray-100 flex items-center justify-center text-gray-400 hover:bg-gray-900 hover:text-white transition-all shadow-sm">
+                      <Github size={16} />
+                    </a>
+                  </div>
+                </div>
+                <p className="text-lg md:text-xl text-gray-400 leading-relaxed font-medium italic">
+                  "{member.bio}"
+                </p>
+              </motion.div>
+
+              {/* Portrait with Blob */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8, rotate: i % 2 === 0 ? 5 : -5 }}
+                whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
+                className="flex-1 relative"
+              >
+                <div className="relative w-72 h-72 md:w-[480px] md:h-[480px] mx-auto">
+                  {/* Liquid Blob Background */}
+                  <motion.div
+                    animate={{
+                      borderRadius: ["60% 40% 30% 70%/60% 30% 70% 40%", "45% 55% 50% 50%/50% 50% 50% 50%", "60% 40% 30% 70%/60% 30% 70% 40%"],
+                      rotate: [0, 5, 0]
+                    }}
+                    transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+                    className={`absolute inset-0 ${i === 0 ? 'bg-[#7B61FF]' : 'bg-white shadow-xl'} opacity-90 shadow-2xl`}
+                  ></motion.div>
+
+                  {/* Portrait cutout (Image) */}
+                  <div className="absolute inset-4 overflow-hidden rounded-[40%_60%_70%_30%/40%_40%_60%_60%] group">
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-all duration-1000"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                  </div>
+
+                  {/* Accent Circle */}
+                  <div className="absolute -top-4 -right-4 w-12 h-12 bg-yellow-400 rounded-full animate-bounce-slow shadow-lg border-4 border-white"></div>
+                </div>
+              </motion.div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -717,8 +716,9 @@ function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 mb-4">Công ty</h4>
             <ul className="space-y-2.5">
               {["Giới thiệu", "Dự án", "Blog", "Tuyển dụng"].map((l) => (
-                <li key={l}><a href="#" className="text-sm text-gray-400 hover:text-white transition-colors">{l}</a></li>
+                <li key={l}><a href={l === "Giới thiệu" ? "#about" : (l === "Dự án" ? "#portfolio" : "#")} className="text-sm text-gray-400 hover:text-white transition-colors">{l}</a></li>
               ))}
+              <li><a href="/team" className="text-sm text-gray-400 hover:text-white transition-colors">Đội ngũ lãnh đạo</a></li>
             </ul>
           </div>
           <div>
@@ -743,10 +743,27 @@ function Footer() {
    SCROLL TO TOP BUTTON
    ═══════════════════════════════════════════════ */
 function ScrollToTop() {
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const toggleVisibility = () => {
+      if (window.pageYOffset > 400) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    };
+
+    window.addEventListener("scroll", toggleVisibility);
+    return () => window.removeEventListener("scroll", toggleVisibility);
+  }, []);
+
+  if (!isVisible) return null;
+
   return (
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      className="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-[#2563EB] text-white flex items-center justify-center shadow-lg hover:bg-blue-700 transition-colors z-50"
+      className="fixed bottom-6 right-6 w-12 h-12 rounded-full bg-[#2563EB] text-white flex items-center justify-center shadow-lg hover:bg-blue-700 transition-all z-50 animate-in fade-in zoom-in duration-300"
       aria-label="Scroll to top"
     >
       <ArrowRight size={18} className="-rotate-90" />
@@ -784,7 +801,7 @@ function FloatingContact() {
         className="group relative w-12 h-12 rounded-full bg-[#0068FF] text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform"
         title="Chat Zalo"
       >
-        <svg className="w-5 h-5 fill-white" viewBox="0 0 48 48"><path d="M24 4C12.954 4 4 12.954 4 24s8.954 20 20 20 20-8.954 20-20S35.046 4 24 4zm-3.2 28.4H17.2V20h3.6v12.4zm7.2 0H24.4V24h3.6v8.4zm7.2 0H31.6V15.6h3.6v16.8z"/></svg>
+        <svg className="w-5 h-5 fill-white" viewBox="0 0 48 48"><path d="M24 4C12.954 4 4 12.954 4 24s8.954 20 20 20 20-8.954 20-20S35.046 4 24 4zm-3.2 28.4H17.2V20h3.6v12.4zm7.2 0H24.4V24h3.6v8.4zm7.2 0H31.6V15.6h3.6v16.8z" /></svg>
         <span className="absolute right-14 bg-gray-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
           Chat Zalo
         </span>
@@ -808,10 +825,12 @@ function FloatingContact() {
 export default function Home() {
   return (
     <main className="w-full bg-white">
+      <HeroMain />
       <ServicesSection />
       <AboutSection />
       <PortfolioSection />
       <StatsBar />
+      <TeamSection />
       <ContactSection />
       <Footer />
       <FloatingContact />

@@ -2,21 +2,16 @@
 
 /**
  * DuoTechLogo — HALOVI-style geometric tech logo with animated spotlight effect
- *
- * Features:
- * - Custom SVG "D" letterform with geometric angular cuts (like HALOVI's "H")
- * - Light-to-dark blue gradient across the text
- * - Animated spotlight/shine sweep effect
- * - Configurable size for header vs footer usage
  */
 export default function DuoTechLogo({
   size = "md",
   className = "",
 }: {
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
   className?: string;
 }) {
   const sizeMap = {
+    xs: { text: "text-base", icon: 20, gap: "gap-1" },
     sm: { text: "text-xl", icon: 28, gap: "gap-1.5" },
     md: { text: "text-[28px]", icon: 34, gap: "gap-2" },
     lg: { text: "text-5xl md:text-6xl", icon: 56, gap: "gap-3" },
@@ -24,9 +19,8 @@ export default function DuoTechLogo({
   const s = sizeMap[size];
 
   return (
-    <a
-      href="#"
-      className={`group inline-flex items-center ${s.gap} select-none relative ${className}`}
+    <div
+      className={`group inline-flex items-center ${s.gap} relative ${className}`}
     >
       {/* Geometric "D" icon — HALOVI-H inspired */}
       <svg
@@ -85,6 +79,6 @@ export default function DuoTechLogo({
         {/* Spotlight / Shine sweep */}
         <span className="logo-shine" />
       </span>
-    </a>
+    </div>
   );
 }

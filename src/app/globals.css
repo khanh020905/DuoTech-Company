@@ -4,12 +4,14 @@
   --color-background: #f4f6f8;
   --color-background-alt: #ffffff;
   --color-foreground: #333333;
-  --color-primary: #f5c542; /* Main Yellow from image */
+  --color-primary: #f5c542;
+  /* Main Yellow from image */
   --color-primary-light: #fff3d6;
   --color-primary-lighter: #fff9e6;
   --color-primary-dark: #e5b632;
   --color-primary-darker: #c69b20;
-  --color-accent: #e11d48; /* Red for sales */
+  --color-accent: #e11d48;
+  /* Red for sales */
   --color-surface: #ffffff;
   --color-surface-light: #f9fafb;
   --color-surface-lighter: #f3f4f6;
@@ -37,10 +39,22 @@ body {
 }
 
 /* Scrollbar */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #f1f5f9; }
-::-webkit-scrollbar-thumb { background: #a0aec0; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #718096; }
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a0aec0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #718096;
+}
 
 /* Text blue highlight */
 .text-blue {
@@ -60,6 +74,7 @@ body {
   transition: all 0.3s ease;
   border: 1px solid transparent;
 }
+
 .halovi-card:hover {
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
   transform: translateY(-4px);
@@ -73,6 +88,7 @@ body {
   box-shadow: 0 1px 8px rgba(0, 0, 0, 0.04);
   transition: all 0.3s ease;
 }
+
 .pro-card:hover {
   border-color: #cbd5e0;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
@@ -82,6 +98,7 @@ body {
 .card-lift {
   transition: all 0.3s ease;
 }
+
 .card-lift:hover {
   transform: translateY(-5px);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
@@ -101,6 +118,7 @@ body {
   border-radius: 6px;
   transition: all 0.3s;
 }
+
 .btn-primary:hover {
   background: var(--color-primary-dark);
 }
@@ -119,6 +137,7 @@ body {
   border-radius: 6px;
   transition: all 0.3s;
 }
+
 .btn-secondary:hover {
   background: rgba(43, 108, 176, 0.05);
 }
@@ -160,44 +179,84 @@ body {
 
 /* Marquee — Portfolio */
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(calc(-340px * 13 - 24px * 13)); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(calc(-340px * 13 - 24px * 13));
+  }
 }
+
 .animate-marquee {
   animation: marquee 80s linear infinite;
   width: max-content;
 }
 
 /* Custom scrollbar */
-.custom-scrollbar { scroll-behavior: smooth; }
+.custom-scrollbar {
+  scroll-behavior: smooth;
+}
 
 /* Logo Spotlight / Shine Sweep */
 @keyframes shine-sweep {
-  0% { left: -100%; }
-  20% { left: 120%; }
-  100% { left: 120%; }
+  0% {
+    left: -100%;
+  }
+
+  20% {
+    left: 120%;
+  }
+
+  100% {
+    left: 120%;
+  }
 }
+
 .logo-shine {
   position: absolute;
   top: 0;
   left: -100%;
   width: 60%;
   height: 100%;
-  background: linear-gradient(
-    105deg,
-    transparent 30%,
-    rgba(255, 255, 255, 0.5) 50%,
-    transparent 70%
-  );
+  background: linear-gradient(105deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.5) 50%,
+      transparent 70%);
   animation: shine-sweep 3s ease-in-out infinite;
   pointer-events: none;
 }
 
 /* Floating contact — slow bounce */
 @keyframes bounce-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
 }
+
 .animate-bounce-slow {
   animation: bounce-slow 2s ease-in-out infinite;
+}
+
+/* Gradient Animation x */
+@keyframes gradient-x {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-x {
+  animation: gradient-x 6s ease infinite;
 }
