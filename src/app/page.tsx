@@ -426,17 +426,8 @@ function PortfolioSection() {
       <div className="relative z-10 w-full">
         <ProjectCarousel3D
           isLight={true}
-          projects={PROJECTS.map(p => ({
-            ...p,
-            category: p.desc?.split(' ')[0] || "Website"
-          }))}
+          projects={PROJECTS}
         />
-      </div>
-
-      <div className="max-w-[1200px] mx-auto px-6 text-center mt-8 relative z-10">
-        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">
-          Scroll down for more details
-        </p>
       </div>
     </section>
   );
@@ -515,7 +506,7 @@ const TEAM = [
   {
     name: "TRẦN VĂN THUẦN",
     role: "CEO & Founder",
-    bio: "Sinh viên xuất sắc tại ĐH FPT Đà Nẵng, Nhà vô địch cuộc thi Web Design Innovation 2026. Founder cộng đồng hơn 1.000 sinh viên IT và nền tảng EzLuyenThi. Thuần là người định hướng chiến lược và trực tiếp dẫn dắt các dự án trọng điểm tại DUO TECH.",
+    bio: "Sinh viên giỏi tại ĐH FPT Đà Nẵng, Nhà vô địch cuộc thi Web Design Innovation 2026. Founder cộng đồng hơn 1.000 sinh viên IT và nền tảng EzLuyenThi. Thuần là người định hướng chiến lược và trực tiếp dẫn dắt các dự án trọng điểm tại DUO TECH.",
     image: "/thuan.jpg",
     social: {
       fb: "https://www.facebook.com/tran.van.thuan.499718",

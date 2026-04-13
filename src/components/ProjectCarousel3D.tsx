@@ -2,12 +2,11 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { ArrowUpRight, Globe } from "lucide-react";
 
 interface Project {
     title: string;
     url: string;
-    category?: string;
+    desc?: string;
     [key: string]: any;
 }
 
@@ -26,14 +25,6 @@ export default function ProjectCarousel3D({ projects, isLight = false }: Project
         }, 4000); // Faster auto-rotate
         return () => clearInterval(timer);
     }, [projects.length]);
-
-    const handleCardClick = (i: number, url: string) => {
-        if (i === index) {
-            window.open(url, "_blank");
-        } else {
-            setIndex(i);
-        }
-    };
 
     return (
         <div className="relative w-full overflow-hidden flex flex-col items-center">
@@ -89,10 +80,10 @@ export default function ProjectCarousel3D({ projects, isLight = false }: Project
                                         transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
                                     }}
                                     exit={{ opacity: 0, scale: 0.5 }}
-                                    className="absolute w-[260px] md:w-[350px] cursor-pointer group"
-                                    onClick={() => handleCardClick(i, project.url)}
+                                    className="absolute w-[260px] md:w-[350px] group"
+                                    onClick={() => setIndex(i)}
                                 >
-                                    <div className={`rounded-[2rem] p-3 border overflow-hidden transition-all duration-500 hover:border-blue-500/50
+                                    <div className={`rounded-[2rem] p-3 border overflow-hidden transition-all duration-500
                                         ${isLight
                                             ? "bg-white border-gray-100 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.08)]"
                                             : "bg-[#16161D] border-white/10 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)]"}`}>
@@ -101,34 +92,22 @@ export default function ProjectCarousel3D({ projects, isLight = false }: Project
                                             <img
                                                 src={`https://wsrv.nl/?url=${encodeURIComponent(`s.wordpress.com/mshots/v1/${encodeURIComponent(project.url)}?w=800&h=800`)}`}
                                                 alt={project.title}
-                                                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
+                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
                                             />
 
-                                            <div className="absolute inset-0 bg-black/10 group-hover:bg-black/40 transition-colors duration-500"></div>
-
-                                            {/* Centered Icon on Hover (For center card) */}
-                                            {offset === 0 && (
-                                                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                                    <div className="w-16 h-16 bg-[#DFFF1A] rounded-full flex items-center justify-center shadow-2xl scale-75 group-hover:scale-100 transition-transform duration-300">
-                                                        <ArrowUpRight className="w-8 h-8 text-black" />
-                                                    </div>
-                                                </div>
-                                            )}
-
-                                            <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 to-transparent text-center">
-                                                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/10 backdrop-blur-md text-white text-[10px] font-bold rounded-full border border-white/10">
-                                                    <Globe className="w-3 h-3 text-blue-400" />
-                                                    Live Preview
-                                                </div>
-                                            </div>
+                                            <div className="absolute inset-0 bg-black/[0.02]"></div>
                                         </div>
 
                                         {/* Card Content */}
                                         <div className="px-4 pb-4">
-                                            <h3 className={`text-2xl font-black tracking-tight group-hover:text-blue-500 transition-colors
+                                            <h3 className={`text-2xl font-black tracking-tight mb-2
                                                 ${isLight ? "text-gray-900" : "text-white"}`}>
                                                 {project.title}
                                             </h3>
+                                            <p className={`text-sm font-medium leading-relaxed line-clamp-2
+                                                ${isLight ? "text-gray-500" : "text-gray-400"}`}>
+                                                {project.desc}
+                                            </p>
                                         </div>
                                     </div>
 
@@ -157,10 +136,7 @@ export default function ProjectCarousel3D({ projects, isLight = false }: Project
                 </div>
             </div>
 
-            <div className={`mt-8 text-[10px] font-black uppercase tracking-[0.5em] animate-pulse
-                ${isLight ? "text-blue-600/40" : "text-blue-400/40"}`}>
-                Click Center Card to open Website
-            </div>
+
         </div>
     );
 }
