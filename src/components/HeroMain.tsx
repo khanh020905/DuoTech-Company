@@ -1,9 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowRight, ChevronRight, Zap, Award, Users } from "lucide-react";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight, ChevronRight } from "lucide-react";
+import FooterSunMascot from "./ui/FooterSunMascot";
+import ChatInterface from "./chat/ChatInterface";
+import SunMascotSVG from "./ui/SunMascotSVG";
 
 export default function HeroMain() {
+    const [isChatMode, setIsChatMode] = useState(false);
+
     return (
         <section className="relative h-screen w-full bg-[#0B0B0F] text-white overflow-hidden flex flex-col items-center justify-center">
             {/* Background Decorations */}
@@ -17,68 +23,75 @@ export default function HeroMain() {
             </div>
 
             {/* Content Top */}
-            <div className="relative z-10 container mx-auto px-6 text-center max-w-5xl">
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 1, ease: "easeOut" }}
-                    className="mb-8"
-                >
-                    <motion.h1
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
-                        className="text-7xl md:text-9xl font-black tracking-tighter mb-6 select-none"
-                    >
-                        DUO <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-white to-blue-400">TECH</span>
-                    </motion.h1>
+            <div className="relative z-10 container mx-auto px-6 text-center max-w-5xl flex flex-col items-center justify-center min-h-[500px] -mt-100">
+                <AnimatePresence mode="wait">
+                    {!isChatMode ? (
+                        <motion.div
+                            key="logo"
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)" }}
+                            transition={{ duration: 0.8, ease: "easeInOut" }}
+                            className="flex flex-col items-center"
+                        >
+                            <div className="flex items-center justify-center gap-4 text-7xl md:text-9xl font-black tracking-tighter select-none mb-6">
+                                <motion.span
+                                    initial={{ x: -50, opacity: 0 }}
+                                    animate={{ x: 0, opacity: 1 }}
+                                    exit={{ x: -200, opacity: 0 }}
+                                    transition={{ duration: 0.8 }}
+                                >
+                                    DUO
+                                </motion.span>
+                                <motion.span
+                                    initial={{ x: 50, opacity: 0 }}
+                                    animate={{ x: 0, opacity: 1 }}
+                                    exit={{ x: 200, opacity: 0 }}
+                                    className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-white to-blue-400"
+                                    transition={{ duration: 0.8 }}
+                                >
+                                    TECH
+                                </motion.span>
+                            </div>
+                        </motion.div>
+                    ) : (
+                        <motion.div
+                            key="chat"
+                            initial={{ opacity: 0, scale: 0.8, filter: "blur(10px)" }}
+                            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+                            exit={{ opacity: 0, scale: 0.8, filter: "blur(10px)" }}
+                            transition={{ duration: 0.6, ease: "easeOut" }}
+                            className="w-full flex justify-center mt-140 relative"
+                        >
+                            {/* Sun Mascot positioned behind ChatInterface */}
+                            <div className="absolute -top-[50%] left-0 right-0 aspect-square z-0 pointer-events-none flex justify-center overflow-hidden">
+                                <div className="w-[40%] h-[40%] -translate-y-[10%] translate-y-[80px]">
+                                    <SunMascotSVG isHovered={false} />
+                                </div>
+                            </div>
 
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8, delay: 0.2 }}
-                        className="text-gray-400 max-w-2xl mx-auto text-lg md:text-xl mb-12 leading-relaxed font-bold tracking-wide"
-                    >
-                        KIẾN TẠO GIẢI PHÁP CÔNG NGHỆ ĐỘT PHÁ. <br className="hidden md:block" />
-                        PHÁT TRIỂN WEB, AI & TỰ ĐỘNG HÓA CHUYÊN NGHIỆP.
-                    </motion.p>
-                </motion.div>
-
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.4 }}
-                    className="flex flex-col sm:flex-row items-center justify-center gap-6"
-                >
-                    <a href="#contact" className="px-10 py-4 bg-[#DFFF1A] text-black font-black rounded-full hover:scale-105 transition-all text-base flex items-center gap-2 shadow-[0_0_40px_rgba(223,255,26,0.3)] group">
-                        Bắt đầu ngay <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                    </a>
-                    <a href="#portfolio" className="px-10 py-4 bg-white/5 border border-white/10 text-white font-black rounded-full hover:bg-white/10 transition-all text-base flex items-center gap-2 backdrop-blur-sm">
-                        Xem dự án <ChevronRight className="w-5 h-5" />
-                    </a>
-                </motion.div>
-
-                {/* Minimalist Stats at bottom of Hero */}
-                <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.8, duration: 1 }}
-                    className="mt-20 flex flex-wrap justify-center gap-12 text-blue-400/50"
-                >
-                    <div className="flex items-center gap-2">
-                        <Zap className="w-4 h-4" />
-                        <span className="text-xs font-black uppercase tracking-widest italic">Fast Delivery</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <Award className="w-4 h-4" />
-                        <span className="text-xs font-black uppercase tracking-widest italic">Premium Quality</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                        <Users className="w-4 h-4" />
-                        <span className="text-xs font-black uppercase tracking-widest italic">24/7 Support</span>
-                    </div>
-                </motion.div>
+                            <div className="relative z-10 w-full flex justify-center">
+                                <ChatInterface onClose={() => setIsChatMode(false)} />
+                            </div>
+                        </motion.div>
+                    )}
+                </AnimatePresence>
             </div>
+
+            {/* Mascot Integration */}
+            <AnimatePresence>
+                {!isChatMode && (
+                    <motion.div 
+                        initial={{ y: 100, opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        exit={{ y: 200, opacity: 0 }}
+                        transition={{ duration: 0.5 }}
+                        className="absolute bottom-0 left-0 right-0 z-30 pointer-events-auto"
+                    >
+                        <FooterSunMascot onChatOpen={() => setIsChatMode(true)} />
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </section>
     );
 }

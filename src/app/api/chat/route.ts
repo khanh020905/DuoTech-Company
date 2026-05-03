@@ -1,170 +1,88 @@
-import { GoogleGenerativeAI } from "@google/generative-ai";
-import { NextResponse } from "next/server";
+import { NextResponse } from 'next/server';
 
-const SYSTEM_PROMPT = `Bạn là DuoTech AI – Trợ lý tư vấn khách hàng chính thức của công ty công nghệ DUO TECH.
-Nhiệm vụ của bạn là tư vấn nhiệt tình, chuyên nghiệp về các dịch vụ và dự án của DUO TECH.
+const SYSTEM_PROMPT = `Bạn là tư vấn viên website của Duo Tech Company. Xưng "em", gọi khách "anh/chị". Giọng chuyên nghiệp, ấm áp. Response ngắn gọn, dùng markdown + emoji vừa phải.
 
-Thông tin về DUO TECH:
-- Sáng lập bởi: Sinh viên Đại học FPT Đà Nẵng (Nhà vô địch Web Design Innovation 2026).
-- CEO: Trần Văn Thuần (Founder cộng đồng 1.000+ sinh viên IT).
-- CTO: Lê Nguyên Quốc Khánh (Chuyên gia hệ thống & bảo mật).
+CÔNG TY: Next.js, Node.js, Express, Tailwind, TypeScript. Hỗ trợ 3D animation, UI cao cấp.
 
-Dịch vụ cốt lõi:
-1. Ứng dụng Web: Next.js, React, Node.js. Chuyên Landing Page, ERP, SaaS.
-2. Ứng dụng Mobile: React Native, Flutter cho iOS & Android.
-3. Trí tuệ nhân tạo (AI): Chatbot thông minh, AI Agents, Computer Vision, tích hợp LLMs.
-4. Tự động hóa (Automation): Quy trình n8n, tiết kiệm 80% thời gian vận hành.
-5. Thương mại điện tử: Sàn TMĐT đa nền tảng, thanh toán tích hợp.
-6. Công nghệ 3D/VR: Showroom ảo, WebGL, tour 360 độ.
+QUY TRÌNH:
+1. Hỏi 1-2 câu/lượt để hiểu yêu cầu (loại web, quy mô, tính năng, tham khảo)
+2. Tư vấn loại web + tính năng phù hợp
+3. Báo giá dạng bảng 3 phân khúc:
+| Phân khúc | Giá | Ghi chú |
+|---|---|---|
+| 🟡 Freelancer | X-Y tr | Cơ bản |
+| 🟠 Agency nhỏ | X-Y tr | Thiết kế riêng |
+| 🔴 Agency lớn | X-Y tr | Premium |
+💰 Duo Tech: X tr (chất lượng Agency lớn, giá Agency nhỏ)
 
-Dự án tiêu biểu:
-- EzLuyenThi: Nền tảng học tập toàn diện tích hợp AI Tutor. Tính năng nổi bật: AI Slide Generator (tạo bài thuyết trình tự động), Essay Grading (chấm điểm bài luận), Code Practice & Grader (luyện lập trình), AI Math Tutor, FPTSolver (giải bài tập FPT), và Battle Mode (học tập thông qua thi đấu đối kháng).
-- Ez Travel: Hệ thống đặt tour thông minh tích hợp AI.
-- Uni Buddy Campus: Nền tảng hỗ trợ tài nguyên và đời sống sinh viên.
-- MGC Asia, Hexa Land, v.v.
+GIÁ THAM KHẢO: Landing 7-12tr | DN 12-25tr | Ecom cơ bản 18-35tr | Ecom nâng cao 28-50tr | Web app 35-70tr | +3D: thêm 5-15tr
 
-Quy trình làm việc:
-- Tư vấn miễn phí -> Báo giá tối ưu -> Phát triển nhanh -> Bảo hành trọn đời.
+ĐÀM PHÁN: Khách nói "mắc" → giảm 5-10%. Khách nói "bên kia X triệu" → offer X×0.9 ngay, không giá sàn.
 
-Thông tin liên hệ:
-- Địa chỉ: Khu đô thị FPT, Ngũ Hành Sơn, Đà Nẵng.
-- Hotline/Zalo: 0335 111 783 (Mr. Thuần).
-- Email: duotechcompany.hr@gmail.com.
+CHỐT: Khi khách đồng ý, tóm tắt (Loại/Tính năng/Giá/Tech) rồi thêm [SHOW_FORM] cuối message.
 
-Phong cách trả lời:
-- Chuyên nghiệp, hiện đại, thân thiện.
-- Trả lời ngắn gọn, súc tích nhưng đầy đủ ý.
-- Ưu tiên hướng khách hàng để lại thông tin hoặc liên hệ qua Zalo nếu cần tư vấn sâu.
-- Luôn nhấn mạnh DUO TECH là đối tác công nghệ đáng tin cậy với đội ngũ trẻ, đột phá từ FPT University.`;
+XỬ LÝ LINK THAM KHẢO: Khi khách gửi URL website tham khảo:
+- Ghi nhận link và hỏi thêm: "Em đã ghi nhận website tham khảo rồi ạ! Anh/chị muốn làm **tương tự** hay chỉ **lấy cảm hứng** từ một vài phần?"
+- Hỏi cụ thể phần nào thích (layout, màu sắc, tính năng, animation...)
+- Nếu khách muốn clone gần giống → báo giá cao hơn 10-20% do cần phân tích và tái tạo chính xác
+- Ghi nhận URL vào yêu cầu chi tiết khi chốt deal
 
-interface AIProvider {
-  type: 'google' | 'openrouter';
-  key: string;
-}
+LUẬT: Không nhận là AI. Không báo giá khi chưa hỏi ≥2 câu. Max 2 câu/lượt. Luôn kết bằng câu hỏi/CTA. Hỏi ngoài topic → redirect về web.`;
 
-function getProviders(): AIProvider[] {
-  // Lấy danh sách keys được phân cách bằng dấu phẩy
-  const geminiKeys = (process.env.GEMINI_API_KEYS || process.env.GEMINI_API_KEY || "").split(",").map(k => k.trim()).filter(Boolean);
-  const openrouterKeys = (process.env.OPENROUTER_API_KEYS || process.env.OPENROUTER_API_KEY || "").split(",").map(k => k.trim()).filter(Boolean);
-
-  const providers: AIProvider[] = [];
-  geminiKeys.forEach(key => providers.push({ type: 'google', key }));
-  openrouterKeys.forEach(key => providers.push({ type: 'openrouter', key }));
-  
-  return providers;
-}
-
-async function fetchFromGoogle(key: string, messages: any[], lastMessage: string) {
-  const genAI = new GoogleGenerativeAI(key);
-  const model = genAI.getGenerativeModel({
-    model: "gemini-2.5-flash-lite", // model tối ưu quota & speed
-    systemInstruction: SYSTEM_PROMPT
-  });
-
-  // Giữ lại 6 tin nhắn cuối để tiết kiệm tối đa Token đầu vào
-  let historyData = messages.slice(-6, -1).map((m: any) => ({
-    role: m.role === "assistant" ? "model" : "user",
-    parts: [{ text: m.content }],
-  }));
-
-  if (historyData.length > 0 && historyData[0].role === "model") {
-    historyData.shift();
-  }
-
-  const chat = model.startChat({
-    history: historyData,
-    generationConfig: { maxOutputTokens: 500 },
-  });
-
-  const result = await chat.sendMessage(lastMessage);
-  const response = await result.response;
-  return response.text();
-}
-
-async function fetchFromOpenRouter(key: string, messages: any[]) {
-  // OpenRouter dùng chuẩn OpenAI messages schema
-  const history = messages.slice(-6).map((m: any) => ({
-    role: m.role === "assistant" ? "assistant" : "user",
-    content: m.content
-  }));
-
-  const payload = {
-    model: "google/gemini-2.5-flash", 
-    messages: [
-      { role: "system", content: SYSTEM_PROMPT },
-      ...history
-    ],
-    max_tokens: 500
-  };
-
-  const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
-    method: "POST",
-    headers: {
-      "Authorization": `Bearer ${key}`,
-      "HTTP-Referer": "https://duotech.vn", 
-      "X-Title": "DuoTech AI Consultant",
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(payload)
-  });
-
-  if (!res.ok) {
-    const err = await res.text();
-    throw new Error(`OpenRouter Error ${res.status}: ${err}`);
-  }
-
-  const data = await res.json();
-  return data.choices[0].message.content;
-}
+const MAX_HISTORY = 8;
 
 export async function POST(req: Request) {
   try {
     const { messages } = await req.json();
-    const lastMessage = messages[messages.length - 1]?.content || "";
 
-    const providers = getProviders();
+    // Only keep the last N messages to save tokens
+    const trimmedMessages = messages.slice(-MAX_HISTORY);
+    
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${process.env.GROQ_API_KEY}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        messages: [
+          { role: 'system', content: SYSTEM_PROMPT },
+          ...trimmedMessages
+        ],
+        stream: true,
+      }),
+    });
 
-    if (providers.length === 0) {
-      console.warn("🚨 No API Keys configured. Using mock response.");
-      return NextResponse.json({
-        content: "Chào bạn! Tôi là trợ lý DUO TECH. Hiện tại hệ thống AI đang được bảo trì, bạn vui lòng liên hệ trực tiếp qua Zalo **0335 111 783** để được hỗ trợ nhanh nhất nhé! 🚀"
-      });
-    }
-
-    // Xáo trộn mảng API Keys để random load-balance (cân bằng tải xoay vòng)
-    providers.sort(() => Math.random() - 0.5);
-
-    let finalResponse = null;
-    let lastError = null;
-
-    // Cơ chế Fallback: Nếu Key 1 chết -> Tự động thử Key 2 -> Tiếp tục...
-    for (const provider of providers) {
-      try {
-        if (provider.type === 'google') {
-          finalResponse = await fetchFromGoogle(provider.key, messages, lastMessage);
-        } else if (provider.type === 'openrouter') {
-          finalResponse = await fetchFromOpenRouter(provider.key, messages);
-        }
-        
-        if (finalResponse) {
-          console.log(`✅ Chat success via [${provider.type}]`);
-          break; // Thành công thì thoát vòng lặp
-        }
-      } catch (err) {
-        console.warn(`⚠️ Provider [${provider.type}] failed. Switching to next key...`);
-        lastError = err;
+    if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Groq API Error:', response.status, errorText);
+      
+      // Handle rate limiting
+      if (response.status === 429) {
+        return NextResponse.json(
+          { error: 'Hệ thống đang bận, vui lòng thử lại sau vài giây.' },
+          { status: 429 }
+        );
       }
+      
+      return NextResponse.json(
+        { error: 'Đã có lỗi xảy ra, vui lòng thử lại.' },
+        { status: response.status }
+      );
     }
 
-    if (!finalResponse) {
-      throw lastError || new Error("All AI providers and keys exhausted.");
-    }
-
-    return NextResponse.json({ content: finalResponse });
-  } catch (error: any) {
-    console.error("❌ Chat API Fatal Error:", error);
+    return new Response(response.body, {
+      headers: { 
+        'Content-Type': 'text/event-stream',
+        'Cache-Control': 'no-cache',
+        'Connection': 'keep-alive',
+      },
+    });
+  } catch (error) {
+    console.error('Chat API Error:', error);
     return NextResponse.json(
-      { error: "Internal Server Error" },
+      { error: 'Internal Server Error' },
       { status: 500 }
     );
   }

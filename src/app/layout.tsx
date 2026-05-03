@@ -31,7 +31,6 @@ export const metadata: Metadata = {
 };
 
 import ModernNavbar from "@/components/navigation/ModernNavbar";
-import ChatWidget from "@/components/chat/ChatWidget";
 
 
 export default function RootLayout({
@@ -47,7 +46,6 @@ export default function RootLayout({
         <I18nProvider>
           <ModernNavbar />
           {children}
-          <ChatWidget />
         </I18nProvider>
       </body>
     </html>
