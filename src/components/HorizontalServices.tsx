@@ -36,7 +36,7 @@ const SERVICES = [
   }
 ];
 
-export default function HorizontalServices(): JSX.Element {
+export default function HorizontalServices() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
