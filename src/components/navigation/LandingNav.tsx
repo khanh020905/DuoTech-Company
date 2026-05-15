@@ -85,13 +85,12 @@ export function HeaderTop() {
 
 export function MainNav() {
     const links = [
-        { label: "Trang chủ", href: "#" },
-        { label: "Sản phẩm", href: "#portfolio", hasSub: true },
-        { label: "Dịch vụ", href: "#services", hasSub: true },
-        { label: "Giới thiệu", href: "#about" },
-        { label: "Đội ngũ", href: "/team" },
-        { label: "Tin tức", href: "#" },
-        { label: "Liên hệ", href: "#contact" },
+        { label: "Trang chủ", href: "/" },
+        { label: "Marketplace", href: "/store" },
+        { label: "Dịch vụ", href: "/#services", hasSub: true },
+        { label: "Giới thiệu", href: "/#about" },
+        { label: "Client Portal", href: "/client/login" },
+        { label: "Liên hệ", href: "/#contact" },
     ];
 
     return (
