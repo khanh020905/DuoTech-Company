@@ -6,6 +6,7 @@ import { LogOut, ExternalLink, FileText, LayoutDashboard, MessageSquare } from '
 import { useRouter } from 'next/navigation';
 import WarrantyCard from '@/components/warranty/WarrantyCard';
 import TicketForm from '@/components/warranty/TicketForm';
+import TicketHistory from '@/components/warranty/TicketHistory';
 
 export default function ClientDashboard() {
   const router = useRouter();
@@ -13,24 +14,38 @@ export default function ClientDashboard() {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // In a real app, we'd fetch this from /api/client/me
-    // For now, let's simulate the data based on the requirements
-    setTimeout(() => {
-      setClientData({
-        companyName: 'My Awesome Shop',
-        domain: 'myshop.vn',
-        plan: 'premium',
-        warrantyExpiry: new Date(Date.now() + 1000 * 60 * 60 * 24 * 45).toISOString(), // 45 days from now
-        status: 'active',
-        deliverables: [
-          { name: 'Source Code (GitHub)', url: '#' },
-          { name: 'Design Files (Figma)', url: '#' },
-          { name: 'Handover Document', url: '#' },
-        ]
-      });
-      setIsLoading(false);
-    }, 1000);
-  }, []);
+    const fetchData = async () => {
+      try {
+        const [meRes, ticketsRes] = await Promise.all([
+          fetch('/api/client/me'),
+          fetch('/api/tickets')
+        ]);
+
+        if (meRes.ok && ticketsRes.ok) {
+          const meData = await meRes.json();
+          const ticketsData = await ticketsRes.json();
+          
+          setClientData({
+            ...meData,
+            tickets: ticketsData,
+            deliverables: meData.deliverables || [
+              { name: 'Source Code (GitHub)', url: '#' },
+              { name: 'Design Files (Figma)', url: '#' },
+              { name: 'Handover Document', url: '#' },
+            ]
+          });
+        } else {
+          router.push('/client/login');
+        }
+      } catch (err) {
+        console.error('Failed to fetch dashboard data:', err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchData();
+  }, [router]);
 
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
@@ -102,6 +117,11 @@ export default function ClientDashboard() {
                   </a>
                 ))}
               </div>
+            </section>
+
+            <section>
+              <h3 className="text-sm font-bold text-gray-500 uppercase tracking-widest mb-4">Lịch sử yêu cầu hỗ trợ</h3>
+              <TicketHistory tickets={clientData.tickets} />
             </section>
           </div>
 

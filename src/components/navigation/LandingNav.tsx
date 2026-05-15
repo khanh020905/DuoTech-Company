@@ -97,11 +97,6 @@ export function MainNav() {
         <nav className="bg-[#2563EB] z-50">
             <div className="max-w-[1240px] mx-auto px-6 flex items-center justify-between h-[64px]">
                 <div className="flex items-center gap-8">
-                    {/* Integrated Logo */}
-                    <div className="bg-white px-4 py-1.5 rounded-lg mr-4">
-                        <DuoTechLogo size="sm" />
-                    </div>
-
                     <ul className="hidden md:flex items-center gap-0">
                         {links.map((l) => (
                             <li key={l.label}>

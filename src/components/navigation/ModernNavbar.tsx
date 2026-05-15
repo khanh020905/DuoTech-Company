@@ -22,6 +22,11 @@ export default function ModernNavbar() {
     const [lastScrollY, setLastScrollY] = useState(0);
     const pathname = usePathname();
 
+    // Hide navbar on store and management portals
+    if (pathname.startsWith('/store') || pathname.startsWith('/admin') || pathname.startsWith('/client')) {
+        return null;
+    }
+
     useEffect(() => {
         const handleScroll = () => {
             const currentScrollY = window.scrollY;

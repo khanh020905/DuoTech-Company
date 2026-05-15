@@ -2,14 +2,30 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ShieldCheck, Users, Ticket, LayoutDashboard, LogOut, Settings, Bell } from 'lucide-react';
+import { ShieldCheck, Users, Ticket, LogOut, FolderKanban, MessageSquare, Bell, ShoppingBag } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import ClientAccountManager from '@/components/admin/ClientAccountManager';
 import TicketQueue from '@/components/admin/TicketQueue';
 
 export default function AdminWarrantyPage() {
   const [activeTab, setActiveTab] = useState<'accounts' | 'tickets'>('accounts');
+  const [ticketCount, setTicketCount] = useState(0);
   const router = useRouter();
+
+  React.useEffect(() => {
+    const fetchTicketCount = async () => {
+      try {
+        const res = await fetch('/api/tickets');
+        if (res.ok) {
+          const tickets = await res.json();
+          setTicketCount(tickets.length);
+        }
+      } catch (err) {
+        console.error('Failed to fetch ticket count:', err);
+      }
+    };
+    fetchTicketCount();
+  }, []);
 
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
@@ -29,9 +45,10 @@ export default function AdminWarrantyPage() {
 
         <nav className="flex-1 px-4 space-y-2">
           {[
-            { id: 'dashboard', icon: LayoutDashboard, label: 'Tổng quan', path: '/admin/dashboard' },
             { id: 'warranty', icon: ShieldCheck, label: 'Bảo hành', path: '/admin/warranty', active: true },
-            { id: 'projects', icon: Settings, label: 'Dự án (Kanban)', path: '/admin/projects' },
+            { id: 'projects', icon: FolderKanban, label: 'Dự án', path: '/admin/projects' },
+            { id: 'leads', icon: MessageSquare, label: 'Leads / Chat', path: '/admin/leads' },
+            { id: 'store', icon: ShoppingBag, label: 'Cửa hàng', path: '/admin/store' },
           ].map((item) => (
             <button
               key={item.id}
@@ -96,7 +113,9 @@ export default function AdminWarrantyPage() {
             >
               <Ticket size={16} />
               Yêu cầu hỗ trợ
-              <span className="bg-blue-600 text-white text-[10px] px-1.5 py-0.5 rounded-md ml-1">3</span>
+              {ticketCount > 0 && (
+                <span className="bg-blue-600 text-white text-[10px] px-1.5 py-0.5 rounded-md ml-1">{ticketCount}</span>
+              )}
             </button>
           </div>
 

@@ -10,18 +10,55 @@ export default function TicketForm() {
   const [severity, setSeverity] = useState('medium');
   const [isLoading, setIsLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [attachment, setAttachment] = useState<File | null>(null);
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      setAttachment(e.target.files[0]);
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     
-    // Simulate API call for now
-    setTimeout(() => {
+    try {
+      let attachmentData = '';
+      if (attachment) {
+        // Convert to base64 for preview
+        attachmentData = await new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onloadend = () => resolve(reader.result as string);
+          reader.readAsDataURL(attachment);
+        });
+      }
+
+      const res = await fetch('/api/tickets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ 
+          title, 
+          description, 
+          severity,
+          attachments: attachmentData ? [attachmentData] : [] 
+        }),
+      });
+
+      if (res.ok) {
+        setSuccess(true);
+        setTitle('');
+        setDescription('');
+        setAttachment(null);
+      } else {
+        const data = await res.json();
+        alert(data.error || 'Có lỗi xảy ra khi gửi yêu cầu');
+      }
+    } catch (err) {
+      console.error('Ticket submission error:', err);
+    } finally {
       setIsLoading(false);
-      setSuccess(true);
-      setTitle('');
-      setDescription('');
-    }, 1500);
+    }
   };
 
   if (success) {
@@ -86,13 +123,36 @@ export default function TicketForm() {
           </div>
           <div className="space-y-1.5">
             <label className="text-xs font-semibold text-gray-500 uppercase tracking-wider">Tệp đính kèm</label>
-            <button
-              type="button"
-              className="w-full bg-white/[0.03] border border-white/10 border-dashed rounded-2xl py-3 px-4 text-gray-500 flex items-center justify-center gap-2 hover:bg-white/[0.05] transition-all"
-            >
-              <Paperclip size={18} />
-              <span className="text-sm">Chọn ảnh</span>
-            </button>
+            <input
+              type="file"
+              ref={fileInputRef}
+              onChange={handleFileChange}
+              className="hidden"
+              accept="image/*"
+            />
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className={`flex-1 bg-white/[0.03] border border-white/10 border-dashed rounded-2xl py-3 px-4 text-sm flex items-center justify-center gap-2 hover:bg-white/[0.05] transition-all ${
+                  attachment ? 'text-purple-400 border-purple-500/30' : 'text-gray-500'
+                }`}
+              >
+                <Paperclip size={18} />
+                <span className="truncate max-w-[150px]">
+                  {attachment ? attachment.name : 'Chọn ảnh'}
+                </span>
+              </button>
+              {attachment && (
+                <button
+                  type="button"
+                  onClick={() => setAttachment(null)}
+                  className="p-3 bg-red-400/10 border border-red-400/20 rounded-2xl text-red-400 hover:bg-red-400/20 transition-all"
+                >
+                  <X size={18} />
+                </button>
+              )}
+            </div>
           </div>
         </div>
 

@@ -6,9 +6,9 @@ import { comparePassword, signToken } from '@/lib/auth';
 export async function POST(request: Request) {
   try {
     await dbConnect();
-    const { email, password } = await request.json();
+    const { username, password } = await request.json();
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({ username });
     if (!user) {
       return NextResponse.json({ error: 'Thông tin đăng nhập không chính xác' }, { status: 401 });
     }
